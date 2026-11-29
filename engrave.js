@@ -235,3 +235,53 @@ function plate(s, a, fonts) {
   return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${DEFS}<rect width="100%" height="100%" fill="${PAPER}"/><svg x="0" y="0" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><clipPath id="inner"><rect x="30" y="30" width="${W - 60}" height="${H - 60}"/></clipPath><g clip-path="url(#inner)"><g transform="translate(0,46)">${sky(r)}${ground()}${body}</g></g></svg>${band}${over}${frame}</svg>`, motif: m };
 }
 module.exports = { plate, pick, W, H };
+
+// ---------- Second generation: tonal scene -> engraving engine ----------
+// The motif is rendered as a shaded grayscale scene (light from the left, gradient sky and ground),
+// then engraver.js cuts it into ink lines in one of five styles. Accent shapes are re-laid in burnt orange.
+const STYLE_OF = { factory: "technical", datacenter: "technical", road: "technical", bridge: "copperplate", construction: "architectural", homes: "architectural", courthouse: "architectural", mainstreet: "architectural", school: "architectural", markets: "technical", stadium: "copperplate", hills: "woodcut" };
+const GRAY = { "url(#h1)": "#c9c9c9", "url(#h2)": "#8f8f8f", "url(#h3)": "#383838", "url(#hv)": "#a6a6a6", "url(#hh)": "#b9b9b9", "url(#hx)": "#d6d6d6" };
+function tonalScene(s) {
+  const r = rng(s.id), [m, opt] = pick(s);
+  let body = M[m](r, opt);
+  const accents = (body.match(/<(rect|path|circle)[^>]*fill="#b54c17"[^>]*\/>/g) || []).join("");
+  for (const [k, v] of Object.entries(GRAY)) body = body.split(`"${k}"`).join(`"${v}"`);
+  body = body.split(`fill="${PAPER}"`).join(`fill="#efefef"`).split(`"${ACC}"`).join(`"#2a2a2a"`);
+  const sky = `<linearGradient id="tsky" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset="0.65" stop-color="#e2e2e2"/><stop offset="1" stop-color="#f4f4f4"/></linearGradient><linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#6e6e6e"/></linearGradient>`;
+  let clouds = ""; for (let i = 0; i < 4; i++) { const cx = 120 + r() * 960, cy = 40 + r() * 150, w = 140 + r() * 180; for (let k = 0; k < 6; k++) clouds += `<ellipse cx="${f(cx + (k - 2.5) * w / 7)}" cy="${f(cy + Math.sin(k * 1.3) * 8)}" rx="${f(w / 5)}" ry="${f(16 + r() * 10)}" fill="#f7f7f7"/>`; }
+  const shadow = `<ellipse cx="640" cy="${HOR + 14}" rx="520" ry="22" fill="#000" opacity="0.18"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${sky}</defs><rect width="${W}" height="${HOR}" fill="url(#tsky)"/>${clouds}<rect y="${HOR}" width="${W}" height="${H - HOR}" fill="url(#tgr)"/>${shadow}${body}</svg>`;
+  return { svg, accents, motif: m, style: STYLE_OF[m] || "copperplate" };
+}
+const CAT_STYLE = { government: "architectural", education: "architectural", "we-the-people": "architectural", sports: "copperplate", "things-to-do": "woodcut", business: "copperplate", growth: "copperplate", "real-estate": "architectural", markets: "technical" };
+// Final composition. layouts: "plate" (framed, caption band), "vignette" (oval fade, caption below), "bleed" (soft edges, no frame).
+async function makePlate(s, a, fonts, photoBuf) {
+  const sharp = require("sharp"), { engrave } = require("./engraver.js");
+  const { serif, serifB } = fonts, r = rng(s.id + "L");
+  const tp = (font, str, x, y, size, fill, anchor) => { const w = font.getAdvanceWidth(str, size); const xx = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x; return `<path d="${font.getPath(str, xx, y, size).toPathData(1)}" fill="${fill}"/>`; };
+  const SEC = { business: "Business", markets: "Markets", growth: "Growth & Development", "real-estate": "Real Estate", education: "Education", government: "Government", "we-the-people": "We the People", sports: "Sports", "things-to-do": "Things to Do" };
+  let src, style, motif, accents = "", layout;
+  if (photoBuf) { src = photoBuf; style = (a && a.style) || CAT_STYLE[s.cat] || "copperplate"; motif = "photo"; layout = "bleed"; }
+  else { const t = tonalScene(s); src = await sharp(Buffer.from(t.svg)).png().toBuffer(); style = (a && a.style) || t.style; motif = t.motif; accents = t.accents; layout = r() < 0.5 ? "plate" : "vignette"; }
+  const showNum = a && a.big && /markets|real-estate|growth|business/.test(s.cat);
+  if (showNum && layout === "vignette") layout = "plate";
+  const frameKind = layout === "vignette" ? "oval" : "soft";
+  let svg = await engrave(src, { style, frame: frameKind, pos: a && a.pos, seed: s.id.length * 13 });
+  const capTxt = ((SEC[s.cat] || s.cat) + "  ·  " + (s.city || "Central Texas")).toUpperCase().split("").join(" ");
+  let over = photoBuf ? "" : `<g opacity="0.92">${accents}</g>`;
+  if (layout === "plate") over += `<rect x="0" y="${H - 66}" width="${W}" height="66" fill="#fff"/>` + L(40, H - 66, W - 40, H - 66, 1.4) + L(40, H - 61, W - 40, H - 61, 0.5) + tp(serif, capTxt, W / 2, H - 26, 18, "#16243d", "middle") + `<rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="#16243d" stroke-width="2"/>`;
+  else if (layout === "vignette") over += tp(serif, capTxt, W / 2, H - 22, 17, "#16243d", "middle");
+  if (showNum) {
+    let size = 116; while (serifB.getAdvanceWidth(a.big, size) > 430 && size > 60) size -= 6;
+    const bw = Math.max(serifB.getAdvanceWidth(a.big, size), 250) + 70, bh = size + 90;
+    over += `<rect x="40" y="40" width="${f(bw)}" height="${f(bh)}" fill="#fff" stroke="#16243d" stroke-width="2"/><rect x="47" y="47" width="${f(bw - 14)}" height="${f(bh - 14)}" fill="none" stroke="#16243d" stroke-width="0.8"/>`;
+    over += tp(serifB, a.big, 40 + bw / 2, 40 + size + 20, size, ACC, "middle");
+    let lab = a.label || "", ls = 21; while (serif.getAdvanceWidth(lab, ls) > bw - 40 && ls > 14) ls -= 1;
+    if (serif.getAdvanceWidth(lab, ls) > bw - 40) { while (lab.length > 8 && serif.getAdvanceWidth(lab + "…", ls) > bw - 40) lab = lab.slice(0, -1); lab += "…"; }
+    over += tp(serif, lab, 40 + bw / 2, 40 + bh - 24, ls, "#16243d", "middle");
+  }
+  svg = svg.replace("</svg>", over + "</svg>");
+  return { svg, motif, style, layout };
+}
+module.exports.makePlate = makePlate;
+module.exports.tonalScene = tonalScene;

@@ -28,7 +28,8 @@ const hasArt = id => fs.existsSync(path.join(ROOT, "assets/art", id + ".webp"));
 const ACACHE = path.join(ROOT, ".art-cache");
 const AMAN = fs.existsSync(path.join(ACACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(ACACHE, "manifest.json"), "utf8")) : {};
 const hasGen = id => AMAN[id] && fs.existsSync(path.join(ACACHE, id + ".webp"));
-ALL.forEach(s => { s.url = "/news/" + s.id + "/"; s.art = hasArt(s.id) || hasGen(s.id) ? "/assets/art/" + s.id + ".webp" : null; s.artInfo = hasArt(s.id) ? { kind: "illustration" } : (AMAN[s.id] || null); });
+const hasSm = id => fs.existsSync(path.join(ACACHE, id + "-sm.webp"));
+ALL.forEach(s => { s.url = "/news/" + s.id + "/"; s.art = hasArt(s.id) || hasGen(s.id) ? "/assets/art/" + s.id + ".webp" : null; s.thumb = s.art && hasGen(s.id) && hasSm(s.id) ? "/assets/art/" + s.id + "-sm.webp" : s.art; s.artInfo = hasGen(s.id) ? AMAN[s.id] : hasArt(s.id) ? { kind: "illustration" } : null; });
 const BIZ = ["business", "growth", "real-estate"];
 const inCat = k => ALL.filter(s => s.cat === k);
 const inSec = k => k === "business" ? ALL.filter(s => BIZ.includes(s.cat))
@@ -1362,6 +1363,15 @@ ${isBell(x.city) ? GROWTH_PARTNER(x.city, false) : ""}
 // ---------- Top 254 Companies in the 254 ----------
 const cosb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/companies.js"), "utf8"), cosb); } catch (e) { console.log("companies.js:", e.message); }
 const CO = cosb.window.COMPANIES || { updated: "", items: [] };
+// The 254 Portrait
+const ppsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/people.js"), "utf8"), ppsb); } catch (e) { }
+const PPL = (ppsb.window.PEOPLE || { items: [] }).items || [];
+const PMAN = fs.existsSync(path.join(ACACHE, "portraits/manifest.json")) ? JSON.parse(fs.readFileSync(path.join(ACACHE, "portraits/manifest.json"), "utf8")) : {};
+PPL.forEach(p => { p.img = PMAN[p.id] ? "/assets/portraits/" + p.id + ".webp" : null; p.symbolic = !PMAN[p.id] || PMAN[p.id].symbolic; });
+const PBY = Object.fromEntries(PPL.map(p => [p.id, p]));
+const ptLabel = p => p.symbolic ? "254 Portrait: symbolic editorial illustration, not a likeness" : "254 Portrait: editorial illustration drawn from an authorized photo" + (p.credit ? " (photo: " + p.credit + ")" : "");
+const ptFig = p => `<figure class="pt pt-${esc(p.kind || "community")}">${p.img ? `<img src="${p.img}" width="200" height="200" loading="lazy" alt="${esc(p.symbolic ? "Symbolic illustration for " + p.name : "Engraved editorial illustration of " + p.name)}">` : ""}<figcaption><b>${esc(p.name)}</b><span>${esc([p.title, p.org].filter(Boolean).join(", "))}</span><small>${esc(ptLabel(p))}</small></figcaption></figure>`;
+const ptStrip = (list, title) => { list = list.filter(Boolean); return list.length ? `<section class="pt-strip"><h2 class="rp-h">${title}</h2><div class="pt-row">${list.map(ptFig).join("")}</div></section>` : ""; };
 const CO_COUNTIES = ["Bell", "McLennan", "Coryell", "Erath", "Hill", "Bosque", "Hamilton", "Somervell", "Eastland", "Falls", "Limestone", "Milam"];
 const coKey = x => x.kw || x.n.replace(/\s*\(.*?\)/g, "").replace(/,? (Inc\.|Co\.|LLP|P\.C\.|PC|N\.A\.|Ltd\.)$/, "");
 CO.items.forEach(x => {
@@ -1418,7 +1428,7 @@ ${x.promo ? `<div class="co-promo"><div class="gp-kick"><span class="sp-tag">Spo
 <h3>Request service</h3><p class="pros-sub">Tell us about your equipment and the issue. A dispatcher will reach back out to schedule an in-person evaluation. For emergencies, call the 24/7 service line.</p>
 <div class="pf-row"><label>First name <input name="first-name" required></label><label>Last name <input name="last-name" required></label><label>Company <input name="company"></label><label>Phone <input name="phone" type="tel" required></label><label>Email <input name="email" type="email" required></label><label>Jobsite name <input name="jobsite-name"></label><label>Jobsite address <input name="jobsite-address" required></label><label>City <input name="city" required></label><label>Zip <input name="zip" inputmode="numeric"></label></div>
 <label class="pf-msg">Equipment and service needs <textarea name="message" rows="4" required></textarea></label><button class="btn" type="submit">Send service request</button></form>` : ""}</div>` : ""}
-${st.length ? `<h2>Our coverage of ${esc(x.n)}</h2><div class="rows">${st.map(s => row(s, false, "side")).join("")}</div>` : `<p>We haven't written about ${esc(x.n)} yet. Have news about this company? <a href="/contact/?topic=tip">Send us a tip</a>.</p>`}
+${ptStrip(PPL.filter(p => p.co === x.id), "Leadership")}${st.length ? `<h2>Our coverage of ${esc(x.n)}</h2><div class="rows">${st.map(s => row(s, false, "side")).join("")}</div>` : `<p>We haven't written about ${esc(x.n)} yet. Have news about this company? <a href="/contact/?topic=tip">Send us a tip</a>.</p>`}
 ${tr.length ? `<h2>On the Coming to the 254 tracker</h2><div class="cm-grid">${tr.map(cmCard).join("")}</div>` : ""}
 ${sameInd.length ? `<h2>More ${esc(x.ind)} companies in the 254</h2><ul class="city-list">${sameInd.map(y => `<li><a href="${y.url}">${esc(y.n)}</a><span>${esc(y.city)}</span></li>`).join("")}</ul>` : ""}
 ${sameTown.length ? `<h2>More top companies in ${esc(x.city)}</h2><ul class="city-list">${sameTown.map(y => `<li><a href="${y.url}">${esc(y.n)}</a><span>${esc(y.ind)}</span></li>`).join("")}</ul>` : ""}
@@ -1686,10 +1696,12 @@ const rpTimeline = s => s.timeline && s.timeline.length ? `<section class="rp-se
 const rpText = (t, x) => x ? `<section class="rp-sec">${rpHead("", t)}<p>${x}</p></section>` : "";
 const figCap = s => { const a = s.artInfo; if (!a) return "";
   if (a.kind === "illustration") return `<figcaption class="fig-cap"><span class="fig-tag">AI-generated illustration</span> Made for ${esc(NAME)} with an AI image tool. Conceptual: not a photograph or an official project rendering.</figcaption>`;
+  if (a.kind === "ai-engraving") return `<figcaption class="fig-cap"><span class="fig-tag">AI-generated illustration</span> Made with an AI image tool and engraved by ${esc(NAME)}. Conceptual: not a photograph or an official project rendering.</figcaption>`;
+  if (a.kind === "photo-engraving") return `<figcaption class="fig-cap"><span class="fig-tag">Engraved illustration</span> By ${esc(NAME)}, adapted from a file photo by ${a.page ? `<a href="${a.page}" target="_blank" rel="noopener">${esc(a.by || "a photographer")}</a>` : esc(a.by || "a photographer")}${a.lic ? ` (${a.licUrl ? `<a href="${a.licUrl}" target="_blank" rel="noopener">${esc(a.lic)}</a>` : esc(a.lic)})` : ""}. Not a current photograph of the project.</figcaption>`;
   if (a.kind === "engraving" || a.kind === "graphic") return `<figcaption class="fig-cap"><span class="fig-tag">Editorial illustration</span> Drawn by ${esc(NAME)}. Conceptual: not a photograph or an official project rendering.</figcaption>`;
   if (a.kind === "photo") return `<figcaption class="fig-cap">Photo: ${a.page ? `<a href="${a.page}" target="_blank" rel="noopener">${esc(a.by || "file photo")}</a>` : esc(a.by || "file photo")}${a.lic ? ` / ${a.licUrl ? `<a href="${a.licUrl}" target="_blank" rel="noopener">${esc(a.lic)}</a>` : esc(a.lic)}` : ""}${a.via ? ` via ${esc(a.via)}` : ""}. File photo.</figcaption>`;
   return ""; };
-const art = (s, cls, eager) => s.art ? `<img class="${cls}" src="${s.art}" alt="${esc(s.title)}" width="1200" height="675"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>` : "";
+const art = (s, cls, eager) => { if (!s.art) return ""; const big = cls === "hero-img" || cls === "lead-img" || cls === "city-lead-img"; const src = big ? s.art : (s.thumb || s.art); return `<img class="${cls}" src="${src}"${big && s.thumb && s.thumb !== s.art ? ` srcset="${s.thumb} 600w, ${s.art} 1200w" sizes="(max-width: 640px) 100vw, 760px"` : ""} alt="${esc(s.title)}" width="${src === s.art ? 1200 : 600}" height="${src === s.art ? 675 : 338}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`; };
 function row(s, noDek, pic) {
   return `<a class="row${pic && s.art ? " pic" : ""}" href="${s.url}">${pic === "top" ? art(s, "row-top") : ""}<span class="row-txt"><span class="cat">${esc(catLabel(s.cat))}</span><h3>${esc(s.title)}</h3>${noDek ? "" : `<p>${esc(s.dek)}</p>`}<time datetime="${s.date}">${fmt(s.date)}${s.city ? " · " + esc(s.city) : ""}</time></span>${pic === "side" ? art(s, "row-side") : ""}</a>`;
 }
@@ -1792,8 +1804,8 @@ ${faqHtml("Common <span>questions</span>", BUILD_FAQ)}
 // sections
 SECTIONS.forEach(([k]) => {
   const sec = SEC[k], list = k === "latest" ? ALL : inSec(k), url = secUrl(k);
-  const body = list.length ? `<div class="rows">${list.map(s => row(s, false, "side")).join("")}</div>` :
-    `<p class="empty">${k === "podcast" ? 'New episodes are on the way. Want to be a guest? <a href="/contact/?topic=podcast">Pitch us</a>.' : 'Stories are on the way. Have a tip? <a href="/contact/">Send it in</a>.'}</p>`;
+  const body = (k === "podcast" ? ptStrip(PPL.filter(p => p.kind === "guest"), "Our Guests") : "") + (list.length ? `<div class="rows">${list.map(s => row(s, false, "side")).join("")}</div>` :
+    `<p class="empty">${k === "podcast" ? 'New episodes are on the way. Want to be a guest? <a href="/contact/?topic=podcast">Pitch us</a>.' : 'Stories are on the way. Have a tip? <a href="/contact/">Send it in</a>.'}</p>`);
   const crumbs = [["Home", "/"], [sec.name, url]];
   pages[k + "/index.html"] = head({
     title: `${sec.name} | Central Texas News | ${NAME}`, ogTitle: `${sec.name} | ${NAME}`, desc: sec.desc, url, noindex: !list.length,
@@ -1826,6 +1838,7 @@ ALL.forEach(s => {
 <div class="art-meta">By ${authorOf(s) ? `<a href="${authorOf(s).url}">${esc(authorOf(s).name)}</a>` : NAME + " Staff"} · <time datetime="${iso(s.date)}">${fmt(s.date)}</time>${s.city ? " · " + esc(s.city) : ""}<span class="views" data-views hidden></span></div>
 ${s.art ? `<figure class="hero-fig">${art(s, "hero-img", true)}${figCap(s)}</figure>` : ""}
 ${basisHtml(s)}${isReport(s) ? rpNumbers(s) + `<section class="rp-sec rp-story">${rpHead("", "The Story")}` : ""}<div class="body">${s.body.map(p => p.indexOf("<ul") === 0 ? p : "<p>" + p + "</p>").join("")}</div>${isReport(s) ? "</section>" + rpLoc(s) + rpTimeline(s) + rpText("Why It Matters", s.why) + rpText("What\u2019s Next", s.next) : ""}
+${ptStrip((s.people || []).map(id => PBY[id]), "People in This Story")}
 ${src ? `<aside class="sources${isReport(s) ? " rp-record" : ""}">${isReport(s) ? `<h2 class="rp-h">The Record</h2><p class="rp-note">Original documents and the reporting this story relies on.</p>` : "<b>Sources</b>"}<ul>${src}</ul><small>Links marked Public record go to the original document. <a href="/standards/">How we report and correct</a>.</small></aside>` : ""}
 ${gpStory(s)}
 <div class="share">Share: <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(abs(s.url))}" target="_blank" rel="noopener">Facebook</a> · <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(abs(s.url))}&text=${encodeURIComponent(s.title)}" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(abs(s.url))}" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:?subject=${encodeURIComponent(s.title)}&body=${encodeURIComponent(abs(s.url))}">Email</a> · <button type="button" class="share-copy" data-url="${abs(s.url)}" data-title="${esc(s.title)}">Copy link</button></div>
@@ -1954,7 +1967,7 @@ simple("standards/index.html", "/standards/", `Editorial Standards and Correctio
 <h2>Fair and nonpartisan</h2><p>We don't endorse candidates, parties or ballot measures. Government coverage sticks to what was proposed, decided and what it means for residents.</p>
 <h2 id="corrections">Corrections</h2><p>If we get something wrong, we fix it and note the correction at the bottom of the story. Spotted an error? Email <a href="mailto:jake.ruse@254txinsider.com">jake.ruse@254txinsider.com</a> or use our <a href="/contact/">contact form</a>, and include the story link.</p>
 <h2>Sponsors and advertising</h2><p>Sponsored spots are always labeled "Sponsor spot." Sponsors never pay for coverage, never see stories before they run, and never affect what we report. Lead pages like 254 Home Pros and 254 Build &amp; Facilities are separate from our news coverage.</p>
-<h2>Photos, illustrations and graphics</h2><p>Every image is labeled. <b>Photos</b> are freely licensed file photos, credited under each image with their license. <b>Editorial illustrations</b> are engraving-style drawings made by ${NAME}; they are conceptual and never show a real site, building or person as it actually looks. <b>AI-generated illustrations</b> are labeled as AI-generated. Neither kind is a photograph or an official project rendering. We don't publish AI-generated images made to look like real photos.</p>
+<h2>Photos, illustrations and graphics</h2><p>Every image is labeled. <b>Photos</b> are freely licensed file photos, credited under each image with their license. <b>Editorial illustrations</b> are engraving-style drawings made by ${NAME}; they are conceptual and never show a real site, building or person as it actually looks. <b>AI-generated illustrations</b> are labeled as AI-generated. Neither kind is a photograph or an official project rendering. We don't publish AI-generated images made to look like real photos.</p><h2>The 254 Portrait</h2><p>Our engraved portraits of people are editorial illustrations, not photographs. We draw a real person\u2019s likeness only from a reference photo they or their organization authorized, and we keep their actual features. When we don\u2019t have an authorized photo, we use a symbolic illustration (a microphone for a podcast guest, a courthouse for an official) instead of inventing a face. Every portrait is labeled under the image.</p>
 </div></section>`, false, null);
 const latest = ALL[0].date;
 const urls = [["/", latest, "daily", "1.0"]].concat(SECTIONS.filter(([k]) => k === "latest" || inCat(k).length).map(([k]) => [secUrl(k), (k === "latest" ? ALL : inCat(k))[0].date, "daily", "0.8"]),
@@ -2091,7 +2104,8 @@ pages[INDEXNOW_KEY + ".txt"] = INDEXNOW_KEY;
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const [f, c] of Object.entries(pages)) { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); }
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
-for (const id of Object.keys(AMAN)) { const f = path.join(ACACHE, id + ".webp"); if (fs.existsSync(f) && !hasArt(id)) fs.copyFileSync(f, path.join(OUT, "assets/art", id + ".webp")); }
+if (Object.keys(PMAN).length) { fs.mkdirSync(path.join(OUT, "assets/portraits"), { recursive: true }); for (const id of Object.keys(PMAN)) { const f = path.join(ACACHE, "portraits", id + ".webp"); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, "assets/portraits", id + ".webp")); } }
+for (const id of Object.keys(AMAN)) { const f = path.join(ACACHE, id + ".webp"), sm = path.join(ACACHE, id + "-sm.webp"); if (fs.existsSync(f) && (!hasArt(id) || AMAN[id].kind === "ai-engraving")) fs.copyFileSync(f, path.join(OUT, "assets/art", id + ".webp")); if (fs.existsSync(sm)) fs.copyFileSync(sm, path.join(OUT, "assets/art", id + "-sm.webp")); }
 console.log("Built", Object.keys(pages).length, "files,", ALL.length, "stories");
 // Tell Bing and other IndexNow search engines about new and updated pages (Netlify production builds only).
 if (process.env.NETLIFY === "true" && process.env.CONTEXT === "production") {

@@ -990,3 +990,13 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
   .article h1 { font-size: 30px; }
   .home-hero > .wrap > p.home-lede { font-size: 16px; }
 }
+/* The 254 Portrait */
+.pt-strip{margin:28px 0;border-top:3px double var(--navy,#16243d);padding-top:14px}
+.pt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.pt{margin:0;text-align:center}
+.pt img{width:100%;max-width:200px;height:auto;aspect-ratio:1;display:block;margin:0 auto 8px;border-radius:50%}
+.pt figcaption b{display:block;font-family:var(--serif,Georgia,serif);font-size:1.05rem;color:var(--navy,#16243d)}
+.pt figcaption span{display:block;font-size:.88rem;color:#3d4a60}
+.pt figcaption small{display:block;font-size:.72rem;color:#6b7280;margin-top:4px;font-style:italic}
+@media(max-width:600px){.pt-row{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media(max-width:600px){.hdr-right{min-width:0;flex-shrink:1}.hdr-right .btn{padding:9px 12px;font-size:.78rem;white-space:nowrap}}

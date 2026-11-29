@@ -71,20 +71,61 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     return sharp(buf).rotate().resize(W, H, { fit: "cover", position: a.pos || "attention" }).webp({ quality: 80 }).toBuffer();
   }
 
-  let made = 0, photos = 0;
+  const { makePlate } = require("./engrave.js"), { engrave } = require("./engraver.js");
+  const CAT_STYLE = { government: "architectural", education: "architectural", "we-the-people": "architectural", sports: "copperplate", "things-to-do": "woodcut", business: "copperplate", growth: "technical", "real-estate": "architectural", markets: "technical" };
+  const lgBig = await sharp(logo).resize(64, 64).toBuffer(), lgSm = await sharp(logo).resize(40, 40).toBuffer();
+  // Engrave a source image (AI illustration or file photo) at full size and as a bolder thumbnail.
+  async function engraveSet(id, buf, style, extra) {
+    const big = await engrave(buf, Object.assign({ style, frame: "soft" }, extra));
+    fs.writeFileSync(path.join(OUT, id + ".webp"), await sharp(Buffer.from(big)).composite([{ input: lgBig, left: 1200 - 92, top: 675 - 90 }]).webp({ quality: 82 }).toBuffer());
+    const sm = await engrave(buf, Object.assign({ style, frame: "soft", W: 600, H: 338 }, extra));
+    fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm)).composite([{ input: lgSm, left: 600 - 54, top: 338 - 54 }]).webp({ quality: 80 }).toBuffer());
+  }
+  let made = 0, photos = 0, ai = 0;
   for (const s of STORIES) {
-    if (fs.existsSync(path.join(ROOT, "assets/art", s.id + ".webp"))) continue;
-    const a = ART[s.id], file = path.join(OUT, s.id + ".webp");
+    const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || CAT_STYLE[s.cat] || "copperplate";
+    const own = path.join(ROOT, "assets/art", s.id + ".webp");
+    if (fs.existsSync(own)) {
+      // Hand-made AI illustration: engrave it into the house style (its stamped logo corner is left out).
+      try { await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = { kind: "ai-engraving", style }; ai++; }
+      catch (e) { console.log("art: engraving failed for", s.id, e.message); }
+      continue;
+    }
     try {
       if (a && a.src) {
-        fs.writeFileSync(file, await photo(a));
-        manifest[s.id] = { kind: "photo", by: a.by || "", lic: a.lic || "", licUrl: a.licUrl || "", page: a.page || "", via: a.via || "Wikimedia Commons" };
+        const r = await fetch(a.src, { headers: { "User-Agent": "254TexasInsiderBuild/1.0 (https://254txinsider.com; news site)" } });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (a.engrave === false) fs.writeFileSync(file, await sharp(buf).rotate().resize(1200, 675, { fit: "cover", position: a.pos || "attention" }).webp({ quality: 80 }).toBuffer());
+        else await engraveSet(s.id, buf, style, { pos: a.pos });
+        manifest[s.id] = { kind: a.engrave === false ? "photo" : "photo-engraving", style, by: a.by || "", lic: a.lic || "", licUrl: a.licUrl || "", page: a.page || "", via: a.via || "Wikimedia Commons" };
         photos++; continue;
       }
-    } catch (e) { console.log("art: photo failed for", s.id, e.message, "- using a card"); }
-    try { const pl = plate(s, a, SERIF); const lg = await sharp(logo).resize(64, 64).toBuffer(); fs.writeFileSync(file, await sharp(Buffer.from(pl.svg)).composite([{ input: lg, left: 1200 - 112, top: 675 - 90 }]).webp({ quality: 84 }).toBuffer()); manifest[s.id] = { kind: "engraving", motif: pl.motif }; made++; }
-    catch (e) { console.log("art: card failed for", s.id, e.message); }
+    } catch (e) { console.log("art: photo failed for", s.id, e.message, "- using a plate"); }
+    try {
+      const pl = await makePlate(s, a && !a.src ? a : null, SERIF, null);
+      const png = await sharp(Buffer.from(pl.svg)).png().toBuffer();
+      fs.writeFileSync(file, await sharp(png).composite([{ input: lgBig, left: 1200 - 100, top: 675 - (pl.layout === "plate" ? 132 : 100) }]).webp({ quality: 84 }).toBuffer());
+      fs.writeFileSync(path.join(OUT, s.id + "-sm.webp"), await sharp(png).resize(600, 338).webp({ quality: 82 }).toBuffer());
+      manifest[s.id] = { kind: "engraving", motif: pl.motif, style: pl.style }; made++;
+    } catch (e) { console.log("art: plate failed for", s.id, e.message); }
   }
+  // The 254 Portrait: engraved portraits from authorized photos, symbolic emblems otherwise.
+  try {
+    const { portrait } = require("./portraits.js");
+    const PEOPLE = fs.existsSync(path.join(ROOT, "assets/people.js")) ? load("assets/people.js", "PEOPLE") : { items: [] };
+    const PD = path.join(OUT, "portraits"); fs.mkdirSync(PD, { recursive: true });
+    const pm = {}; let np = 0;
+    for (const p of (PEOPLE.items || [])) {
+      try {
+        const f = p.photo && p.auth ? path.join(ROOT, "assets/people", p.photo) : null;
+        const r = await portrait(p, f && fs.existsSync(f) ? fs.readFileSync(f) : null, 600);
+        fs.writeFileSync(path.join(PD, p.id + ".webp"), r.webp); pm[p.id] = { symbolic: r.symbolic }; np++;
+      } catch (e) { console.log("art: portrait failed for", p.id, e.message); }
+    }
+    fs.writeFileSync(path.join(PD, "manifest.json"), JSON.stringify(pm));
+    console.log(`art: ${np} portraits`);
+  } catch (e) { console.log("art: portraits skipped:", e.message); }
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest));
-  console.log(`art: ${photos} photos, ${made} engraved plates`);
+  console.log(`art: ${ai} AI illustrations engraved, ${photos} file photos engraved, ${made} engraved plates`);
 })().catch(e => { console.log("art: error", e.message); try { fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); } catch (_) {} });
