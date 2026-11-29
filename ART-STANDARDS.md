@@ -41,3 +41,8 @@ Create a wide 16:9 editorial illustration: a detailed pencil-and-ink drawing wit
 - The Netlify plugin in netlify/plugins/art-cache keeps the cache between builds.
 - Bump ENGINE_VERSION in engraver.js only when the house look changes; the next build then redraws everything once.
 - Output: 1200x675 WebP (q74) for article heroes and social cards, 600x338 WebP thumbnails (q72) for lists, lazy-loaded with width and height set, 7-day browser caching.
+
+## Social media (Facebook and Instagram)
+- Every card uses the story's engraving in the house look: white paper, the 254 Texas Insider nameplate, serif headline, burnt orange small-caps label, thin navy double rules, and the small art label. Made with `node social-cards.js` (formats: fb 1080x1350, ig 1080x1350 carousel cover, story 1080x1920).
+- Facebook link posts show the engraved 1200x630 share image (assets/og/<id>.jpg) automatically.
+- No flat orange or navy full-color backgrounds, no stock photos, no cartoons.
