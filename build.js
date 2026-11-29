@@ -1414,6 +1414,10 @@ function companyPage(x) {
 <p class="short-ans"><b>Short answer:</b> ${esc(ans)}</p>
 <div class="pj-facts"><div><span>City</span><b>${esc(x.city)}</b></div><div><span>County</span><b>${esc(x.county)}</b></div><div><span>Industry</span><b>${esc(x.ind)}</b></div><div><span>${x.official ? "Website" : "Source"}</span><b><a href="${esc(x.src[1])}" target="_blank" rel="noopener">${esc(x.official ? x.src[0] : "View source")}</a></b></div></div>
 <h2>Why it's on the list</h2><p>${esc(x.n)} is one of the businesses that shape the ${x.county === "Multiple" ? "Central Texas" : esc(x.county) + " County"} economy. ${CO_HOW.split(". ").slice(0, 1).join("")}. The list is not ranked and no company pays to be included.</p>
+${x.promo ? `<div class="co-promo"><div class="gp-kick"><span class="sp-tag">Sponsored</span> ${esc(x.n)}</div><h2>Need commercial HVAC service in the 254?</h2>${(x.phones || []).length ? `<div class="pj-facts">${x.phones.map(ph => `<div><span>${esc(ph[0])}</span><b><a href="tel:+1${ph[1].replace(/\D/g, "")}">${esc(ph[1])}</a></b></div>`).join("")}</div>` : ""}${x.form ? `<form class="pros-form" id="co-form" name="${esc(x.form)}" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/"><input type="hidden" name="form-name" value="${esc(x.form)}"><p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+<h3>Request service</h3><p class="pros-sub">Tell us about your equipment and the issue. A dispatcher will reach back out to schedule an in-person evaluation. For emergencies, call the 24/7 service line.</p>
+<div class="pf-row"><label>First name <input name="first-name" required></label><label>Last name <input name="last-name" required></label><label>Company <input name="company"></label><label>Phone <input name="phone" type="tel" required></label><label>Email <input name="email" type="email" required></label><label>Jobsite name <input name="jobsite-name"></label><label>Jobsite address <input name="jobsite-address" required></label><label>City <input name="city" required></label><label>Zip <input name="zip" inputmode="numeric"></label></div>
+<label class="pf-msg">Equipment and service needs <textarea name="message" rows="4" required></textarea></label><button class="btn" type="submit">Send service request</button></form>` : ""}</div>` : ""}
 ${st.length ? `<h2>Our coverage of ${esc(x.n)}</h2><div class="rows">${st.map(s => row(s, false, "side")).join("")}</div>` : `<p>We haven't written about ${esc(x.n)} yet. Have news about this company? <a href="/contact/?topic=tip">Send us a tip</a>.</p>`}
 ${tr.length ? `<h2>On the Coming to the 254 tracker</h2><div class="cm-grid">${tr.map(cmCard).join("")}</div>` : ""}
 ${sameInd.length ? `<h2>More ${esc(x.ind)} companies in the 254</h2><ul class="city-list">${sameInd.map(y => `<li><a href="${y.url}">${esc(y.n)}</a><span>${esc(y.city)}</span></li>`).join("")}</ul>` : ""}
@@ -1424,6 +1428,7 @@ ${faqHtml("Quick <span>answers</span>", faq)}
 </div></section>`;
   const org = { "@context": "https://schema.org", "@type": "Organization", name: x.n, description: x.d, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: "TX", addressCountry: "US" }, areaServed: { "@type": "AdministrativeArea", name: x.county + " County, Texas" } };
   if (x.official) { org.url = x.src[1]; org.sameAs = [x.src[1]]; }
+  if (x.phones && x.phones.length) org.telephone = "+1-" + x.phones[0][1];
   return { html, crumbs, faq, org };
 }
 function cityPage(c) {
