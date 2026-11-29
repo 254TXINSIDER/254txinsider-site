@@ -29,6 +29,7 @@ const ACACHE = path.join(ROOT, ".art-cache");
 const AMAN = fs.existsSync(path.join(ACACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(ACACHE, "manifest.json"), "utf8")) : {};
 const hasGen = id => AMAN[id] && fs.existsSync(path.join(ACACHE, id + ".webp"));
 const hasSm = id => fs.existsSync(path.join(ACACHE, id + "-sm.webp"));
+const hasOg = id => AMAN[id] && fs.existsSync(path.join(ACACHE, id + "-og.jpg"));
 ALL.forEach(s => { s.url = "/news/" + s.id + "/"; s.art = hasArt(s.id) || hasGen(s.id) ? "/assets/art/" + s.id + ".webp" : null; s.thumb = s.art && hasGen(s.id) && hasSm(s.id) ? "/assets/art/" + s.id + "-sm.webp" : s.art; s.artInfo = hasGen(s.id) ? AMAN[s.id] : hasArt(s.id) ? { kind: "illustration" } : null; });
 const BIZ = ["business", "growth", "real-estate"];
 const inCat = k => ALL.filter(s => s.cat === k);
@@ -1623,7 +1624,7 @@ const seoDesc = o => { let d = String(o.desc || "").replace(/\s+/g, " ").trim();
   else if (d.length < 70 && o.type === "article") d = (d ? d.replace(/\.?$/, ". ") : "") + "Central Texas local news from " + NAME + ".";
   return d; };
 function head(o) {
-  const img = o.image ? abs(o.image) : SITE + "/assets/logo.webp";
+  const img = o.ogImage ? abs(o.ogImage) : o.image ? abs(o.image) : SITE + "/assets/logo.webp";
   return `<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -1643,7 +1644,7 @@ function head(o) {
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${abs(o.url)}">
 <meta property="og:image" content="${img}">
-${o.image ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="675">\n' : ""}<meta property="og:image:alt" content="${esc(o.ogTitle || o.title)}">
+${o.ogImage ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:type" content="image/jpeg">\n' : o.image ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="675">\n' : ""}<meta property="og:image:alt" content="${esc(o.ogTitle || o.title)}">
 <meta name="twitter:card" content="${o.image ? "summary_large_image" : "summary"}">
 <meta name="twitter:title" content="${esc(o.ogTitle || o.title)}">
 <meta name="twitter:description" content="${esc(o.desc)}">
@@ -1827,7 +1828,7 @@ ALL.forEach(s => {
   const src = (s.sources || []).map(x => `<li><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>${x[2] === "record" ? ' <span class="src-tag">Public record</span>' : ""}</li>`).join("");
   const rel = related(s), nx = nextUp(s);
   pages["news/" + s.id + "/index.html"] = head({
-    title: `${s.seo || s.title} | ${NAME}`, ogTitle: s.title, desc: s.dek, url: s.url, type: "article", image: s.art, preload: s.art,
+    title: `${s.seo || s.title} | ${NAME}`, ogTitle: s.title, desc: s.dek, url: s.url, type: "article", image: s.art, ogImage: hasOg(s.id) ? "/assets/og/" + s.id + ".jpg" : null, preload: s.art,
     extraMeta: `<meta property="article:published_time" content="${iso(s.date)}">\n<meta property="article:modified_time" content="${iso(s.date)}">\n<meta property="article:section" content="${esc(sec.name)}">\n${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join("\n")}\n`,
     ld: [crumbsLd(crumbs), { "@context": "https://schema.org", "@type": "NewsArticle", "@id": abs(s.url) + "#article", mainEntityOfPage: abs(s.url), headline: s.title.slice(0, 110), alternativeHeadline: s.dek, description: s.dek,
       image: s.art ? [abs(s.art)] : [SITE + "/assets/logo.webp"], datePublished: iso(s.date), dateModified: iso(s.date), articleSection: sec.name, keywords: tags.join(", "), wordCount: words, inLanguage: "en-US",
@@ -2106,7 +2107,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 for (const [f, c] of Object.entries(pages)) { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); }
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
 if (Object.keys(PMAN).length) { fs.mkdirSync(path.join(OUT, "assets/portraits"), { recursive: true }); for (const id of Object.keys(PMAN)) { for (const sfx of ["", "-icon"]) { const f = path.join(ACACHE, "portraits", id + sfx + ".webp"); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, "assets/portraits", id + sfx + ".webp")); } } }
-for (const id of Object.keys(AMAN)) { const f = path.join(ACACHE, id + ".webp"), sm = path.join(ACACHE, id + "-sm.webp"); if (fs.existsSync(f) && (!hasArt(id) || AMAN[id].kind === "ai-engraving")) fs.copyFileSync(f, path.join(OUT, "assets/art", id + ".webp")); if (fs.existsSync(sm)) fs.copyFileSync(sm, path.join(OUT, "assets/art", id + "-sm.webp")); }
+for (const id of Object.keys(AMAN)) { const f = path.join(ACACHE, id + ".webp"), sm = path.join(ACACHE, id + "-sm.webp"); if (fs.existsSync(f) && (!hasArt(id) || AMAN[id].kind === "ai-engraving")) fs.copyFileSync(f, path.join(OUT, "assets/art", id + ".webp")); if (fs.existsSync(sm)) fs.copyFileSync(sm, path.join(OUT, "assets/art", id + "-sm.webp")); const og = path.join(ACACHE, id + "-og.jpg"); if (fs.existsSync(og)) { fs.mkdirSync(path.join(OUT, "assets/og"), { recursive: true }); fs.copyFileSync(og, path.join(OUT, "assets/og", id + ".jpg")); } }
 console.log("Built", Object.keys(pages).length, "files,", ALL.length, "stories");
 // Tell Bing and other IndexNow search engines about new and updated pages (Netlify production builds only).
 if (process.env.NETLIFY === "true" && process.env.CONTEXT === "production") {

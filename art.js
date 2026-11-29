@@ -172,6 +172,13 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     // Nothing relevant to draw from: no image rather than a generic diagram (house standard). Listed so art can be made.
     needs.push(s.id);
   }
+  // Social share images: 1200x630 JPG (the size Facebook, LinkedIn and X prefer) cut from each engraving.
+  let og = 0;
+  for (const id of Object.keys(manifest)) {
+    const f = path.join(OUT, id + ".webp"), o = path.join(OUT, id + "-og.jpg");
+    try { if (fs.existsSync(f) && (!fs.existsSync(o) || fs.statSync(o).mtimeMs < fs.statSync(f).mtimeMs)) { fs.writeFileSync(o, await sharp(f).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).flatten({ background: "#fff" }).jpeg({ quality: 84, mozjpeg: true }).toBuffer()); og++; } } catch (e) { console.log("art: og image failed for", id, e.message); }
+  }
+  if (og) console.log(`art: ${og} social share images`);
   // The 254 Portrait: engraved portraits from authorized photos, symbolic emblems otherwise.
   try {
     const { portrait } = require("./portraits.js");
