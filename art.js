@@ -1,7 +1,7 @@
 // Builds story images before build.js runs (Netlify: "node art.js; node build.js").
 // For each story without hand-made art in assets/art/<id>.webp:
 //   1. If assets/art-sources.js lists a photo (src), download it and crop to 1200x675 WebP, with a credit line.
-//   2. Otherwise make a branded graphic card (big number or headline) in the site's colors.
+//   2. Otherwise draw an original engraved editorial plate (engrave.js) chosen by subject, with the big number from art-sources.js when given.
 // Output: .art-cache/<id>.webp plus .art-cache/manifest.json ({id: {kind, credit}}). Never fails the build.
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = __dirname, OUT = path.join(ROOT, ".art-cache");
@@ -10,12 +10,15 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const manifest = {};
-  let sharp, opentype, FB, FR;
+  let sharp, opentype, FB, FR, SERIF;
+  const { plate } = require("./engrave.js");
   try {
     sharp = require("sharp"); opentype = require("opentype.js");
     const fdir = path.join(ROOT, "node_modules/@expo-google-fonts/oswald");
     FB = opentype.loadSync(path.join(fdir, "700Bold/Oswald_700Bold.ttf"));
     FR = opentype.loadSync(path.join(fdir, "500Medium/Oswald_500Medium.ttf"));
+    const cdir = path.join(ROOT, "node_modules/@expo-google-fonts/libre-caslon-text");
+    SERIF = { serif: opentype.loadSync(path.join(cdir, "400Regular/LibreCaslonText_400Regular.ttf")), serifB: opentype.loadSync(path.join(cdir, "700Bold/LibreCaslonText_700Bold.ttf")) };
   } catch (e) { console.log("art: image tools unavailable, skipping:", e.message); fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); return; }
 
   const STORIES = load("assets/stories.js", "STORIES");
@@ -79,9 +82,9 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
         photos++; continue;
       }
     } catch (e) { console.log("art: photo failed for", s.id, e.message, "- using a card"); }
-    try { fs.writeFileSync(file, await card(s, a)); manifest[s.id] = { kind: "graphic" }; made++; }
+    try { const pl = plate(s, a, SERIF); const lg = await sharp(logo).resize(64, 64).toBuffer(); fs.writeFileSync(file, await sharp(Buffer.from(pl.svg)).composite([{ input: lg, left: 1200 - 112, top: 675 - 90 }]).webp({ quality: 84 }).toBuffer()); manifest[s.id] = { kind: "engraving", motif: pl.motif }; made++; }
     catch (e) { console.log("art: card failed for", s.id, e.message); }
   }
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest));
-  console.log(`art: ${photos} photos, ${made} cards`);
+  console.log(`art: ${photos} photos, ${made} engraved plates`);
 })().catch(e => { console.log("art: error", e.message); try { fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); } catch (_) {} });
