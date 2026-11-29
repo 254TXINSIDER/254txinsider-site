@@ -31,7 +31,17 @@ async function draw(scene, seed) {
 async function fill({ ROOT, AIDIR, STORIES, load }) {
   const f = path.join(ROOT, "assets/art-prompts.js");
   if (!fs.existsSync(f)) return;
-  const P = load("assets/art-prompts.js", "ART_PROMPTS") || {};
+  const P = Object.assign({}, load("assets/art-prompts.js", "ART_PROMPTS") || {});
+  // Safety net so every story gets its own picture: a story with no commissioned art, no scene and no photo of its own
+  // (a photo already used by an older story doesn't count) gets a scene written from its headline and summary.
+  const ART = arguments[0].ART || {}, firstUse = {};
+  [...STORIES].sort((a, b) => a.date.localeCompare(b.date)).forEach(s => { const a = ART[s.id]; if (a && a.src && !firstUse[a.src]) firstUse[a.src] = s.id; });
+  const cutoff = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  for (const s of STORIES) {
+    if (P[s.id] || fs.existsSync(path.join(ROOT, "assets/art", s.id + ".webp")) || s.date < cutoff) continue;
+    const a = ART[s.id]; if (a && a.src && firstUse[a.src] === s.id) continue;
+    P[s.id] = ("A representative scene for a Central Texas local news story about: " + s.title + ". " + (s.dek || "")).replace(/["“”]/g, "").slice(0, 400) + " Show the setting and subject generically; no named people, no readable text or brand logos.";
+  }
   const sharp = require("sharp");
   const ids = new Set(STORIES.map(s => s.id));
   // Wanted: series:<name> keys, and story ids that exist and have no commissioned art.

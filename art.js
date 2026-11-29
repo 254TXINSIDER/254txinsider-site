@@ -117,6 +117,8 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   // AI drawings for stories with a scene in assets/art-prompts.js (Cloudflare Workers AI, free daily allowance).
   const AIDIR = path.join(OUT, "ai-src"); fs.mkdirSync(AIDIR, { recursive: true });
   try { await require("./ai-art.js").fill({ ROOT, AIDIR, STORIES, ART, load }); } catch (e) { console.log("art: AI drawings skipped:", e.message); }
+  // A photo belongs to the oldest story that used it; later stories get their own drawing instead of a repeat.
+  const SHARED = {}; [...STORIES].sort((x, y) => x.date.localeCompare(y.date)).forEach(st => { const v = ART[st.id]; if (v && v.src && !SHARED[v.src]) SHARED[v.src] = st.id; });
   let made = 0, photos = 0, ai = 0, borrowed = 0; const used = {}, needs = [];
   for (const s of STORIES) {
     const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || subjectOf(s);
@@ -140,6 +142,7 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
       continue;
     }
     try {
+      if (a && a.src && SHARED[a.src] && SHARED[a.src] !== s.id) throw new Error("photo already used by " + SHARED[a.src] + "; this story needs its own drawing");
       if (a && a.src) {
         const key = hash(ENGINE_VERSION, style, "photo", a.src, a.pos || "");
         if (reuse(s.id, key)) continue;
