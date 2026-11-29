@@ -1,0 +1,43 @@
+# 254 Texas Insider: house art standard
+
+Locked by Jake Ruse, November 2026. This is the permanent artistic identity of 254 Texas Insider. Every illustration, portrait and social card follows it. Do not experiment with other styles; refine this one.
+
+## The look
+- Deep navy ink (#16243d) on pure white. No parchment, aging, distressing, frames, boxes or color insets.
+- Engraving technique: intricate stippling, fine crosshatching and line work with real depth, perspective and light.
+- Burnt orange (#b54c17) only as a restrained accent inside the art, where the source has warm color.
+- Each picture should feel individually commissioned for a prestigious independent newspaper, recognizable as 254 Texas Insider even without the logo.
+- Contemporary Central Texas subjects: buildings, people at work, technology, landscapes, institutions. Authentic regional elements when relevant (limestone, live oaks, the Brazos and Leon rivers, courthouse squares, I-35, Fort Hood, lakes), but no repetitive cowboy imagery or regional stereotypes.
+- Never: generic vector graphics, simple architectural diagrams, stock-photo looks, cartoons, forced number callouts.
+
+## Subject styles (one engraving family, nine voices)
+business, government, manufacturing, infrastructure, sports, community, real estate, history, leadership. Defined in engraver.js; art.js picks one from the story's subject. Base styles: copperplate, woodcut, architectural, stipple, technical.
+
+## The 254 Portrait
+- Head-and-shoulders, stipple face, crosshatched clothing, ink line work, clean white background. Circles only for small profile icons.
+- A real person's likeness comes ONLY from an authorized reference photo (from the person, their organization's press kit, or written permission), recorded in assets/people.js with an `auth` note. Preserve the actual likeness; never invent a face.
+- No authorized photo: a symbolic emblem, labeled as such.
+- Every portrait is labeled as an editorial illustration.
+
+## Honesty and labels
+- Every image carries a label: AI-generated illustration, engraved file photo (with credit and license), representative illustration (does not depict this event, place or people), or 254 Portrait.
+- Never present an illustration as a photograph, an official rendering or a verified depiction of a real property, event or person.
+- When nothing relevant exists to draw from, run no image rather than a generic or wrong one.
+
+## Where art comes from (in order)
+1. A commissioned AI illustration made for the story: assets/art/<story-id>.webp
+2. A series image for a recurring column: assets/art/series/<name>.webp
+3. A freely licensed file photo listed in assets/art-sources.js (CC0, PD, CC BY, CC BY-SA only)
+4. A closely matching generic AI illustration from the library (strict keyword match, labeled representative)
+5. No image, and the story is listed in the build log as needing art
+
+All sources are engraved automatically by art.js into the house style.
+
+## AI image prompt (for ChatGPT or the OpenAI API)
+Create a wide 16:9 editorial illustration: a detailed pencil-and-ink drawing with a light watercolor wash on a pure white background. Realistic perspective, depth and lighting with strong lights and darks, contemporary Central Texas setting. People are generic and seen mostly from the side or behind; no recognizable real people. No text, lettering, logos, team marks or brand names. No border, frame or inset pictures. No cowboy hats or Western clichés unless the story is about them. Leave the bottom-right corner simple. Scene: [one or two sentences specific to the story].
+
+## Performance at scale
+- Engravings are cached by a key (engine version + style + source). Only new or changed stories are engraved; unchanged ones are reused (about 0.3 s for the whole archive).
+- The Netlify plugin in netlify/plugins/art-cache keeps the cache between builds.
+- Bump ENGINE_VERSION in engraver.js only when the house look changes; the next build then redraws everything once.
+- Output: 1200x675 WebP (q74) for article heroes and social cards, 600x338 WebP thumbnails (q72) for lists, lazy-loaded with width and height set, 7-day browser caching.

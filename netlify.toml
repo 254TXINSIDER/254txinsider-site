@@ -2,6 +2,9 @@
   command = "node art.js; node build.js"
   publish = "dist"
 
+[[plugins]]
+  package = "./netlify/plugins/art-cache"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -11,5 +14,9 @@
 [[headers]]
   for = "/assets/art/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/assets/portraits/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 # Deploys automatically from GitHub main.

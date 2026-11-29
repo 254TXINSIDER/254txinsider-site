@@ -5,6 +5,8 @@
 // Five base styles (copperplate, woodcut, architectural, stipple, technical) plus nine subject styles:
 // business, government, manufacturing, infrastructure, sports, community, real-estate, history, leadership.
 const sharp = require("sharp");
+// Bump when the house engraving changes; every cached engraving is then redrawn on the next build.
+const ENGINE_VERSION = "2026.11.29-2";
 const INK = "#16243d", ACC = "#b54c17", PAPER = "#ffffff";
 
 async function tones(buf, W, H, opt) {
@@ -152,4 +154,4 @@ async function engravePortrait(buf, { W = 800, H = 1000, mask, seed = 11, gamma 
   const lines = await sharp(ink, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
   return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="${PAPER}"/>${paths}</svg>`, lines };
 }
-module.exports = { engrave, engravePortrait, INK, ACC, PAPER };
+module.exports = { engrave, engravePortrait, ENGINE_VERSION, INK, ACC, PAPER };
