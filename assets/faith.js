@@ -858,6 +858,50 @@ window.FAITH = {
 "today": "Central Texas knows how fast water can rise after a heavy rain. Genesis 7 reminds us that in the storms of life, our real safety is not in our own planning but in the God who shuts the door and holds us. Whatever you are waiting through this week, you can trust that he has not forgotten you.",
 "prayer": "Lord God, thank you that you warn before you judge and that you give time to turn to you. Thank you for providing a place of safety, and for keeping those who trust you. When the storms in my life rise, help me remember that my safety rests in you, not in my own strength. Shut me in with your care, and help me wait patiently when I cannot see the end. Keep my family close to you. In Jesus' name, amen.",
 "next": "Genesis 8"
+},
+{
+"id": "genesis-8",
+"book": "Genesis",
+"ch": 8,
+"date": "2026-11-29",
+"title": "Genesis 8: God Remembers Noah",
+"dek": "Genesis 8 in the King James Version, the flood waters go down, the dove brings an olive leaf, God's promise, and a short prayer.",
+"key": "Genesis 8:22",
+"v": [
+"And God remembered Noah, and every living thing, and all the cattle that was with him in the ark: and God made a wind to pass over the earth, and the waters asswaged;",
+"The fountains also of the deep and the windows of heaven were stopped, and the rain from heaven was restrained;",
+"And the waters returned from off the earth continually: and after the end of the hundred and fifty days the waters were abated.",
+"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+"And the waters decreased continually until the tenth month: in the tenth month, on the first day of the month, were the tops of the mountains seen.",
+"And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made:",
+"And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth.",
+"Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground;",
+"But the dove found no rest for the sole of her foot, and she returned unto him into the ark, for the waters were on the face of the whole earth: then he put forth his hand, and took her, and pulled her in unto him into the ark.",
+"And he stayed yet other seven days; and again he sent forth the dove out of the ark;",
+"And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+"And he stayed yet other seven days; and sent forth the dove; which returned not again unto him any more.",
+"And it came to pass in the six hundredth and first year, in the first month, the first day of the month, the waters were dried up from off the earth: and Noah removed the covering of the ark, and looked, and, behold, the face of the ground was dry.",
+"And in the second month, on the seven and twentieth day of the month, was the earth dried.",
+"And God spake unto Noah, saying,",
+"Go forth of the ark, thou, and thy wife, and thy sons, and thy sons’ wives with thee.",
+"Bring forth with thee every living thing that is with thee, of all flesh, both of fowl, and of cattle, and of every creeping thing that creepeth upon the earth; that they may breed abundantly in the earth, and be fruitful, and multiply upon the earth.",
+"And Noah went forth, and his sons, and his wife, and his sons’ wives with him:",
+"Every beast, every creeping thing, and every fowl, and whatsoever creepeth upon the earth, after their kinds, went forth out of the ark.",
+"And Noah builded an altar unto the LORD; and took of every clean beast, and of every clean fowl, and offered burnt offerings on the altar.",
+"And the LORD smelled a sweet savour; and the LORD said in his heart, I will not again curse the ground any more for man’s sake; for the imagination of man’s heart is evil from his youth; neither will I again smite any more every thing living, as I have done.",
+"While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease."
+],
+"sum": "God remembers Noah, the waters slowly go down, and Noah sends out a raven and a dove until the earth is dry. Noah leaves the ark, builds an altar, and God promises that the seasons will keep their order as long as the earth remains.",
+"mean": [
+"The chapter turns on its first words: God remembered Noah. This does not mean God had forgotten. In the Bible, when God remembers someone, he acts for them. After the long months of rain and rising water, God sends a wind, stops the springs and the rain, and the waters begin to go down.",
+"The waiting is slow. The ark rests on the mountains of Ararat, but months pass before the mountaintops appear. Noah opens a window and sends out a raven, then a dove. The first time, the dove finds no place to land and comes back to his hand. Seven days later it returns with a fresh olive leaf. Seven days after that, it does not come back at all. Noah reads the signs patiently, one step at a time.",
+"Even when the ground looks dry, Noah does not leave until God tells him to. He went into the ark at God's word, and he comes out at God's word. Then his family and every animal step out onto a cleansed earth, with the same call to be fruitful and multiply that God gave at creation. It is a fresh start.",
+"Noah's first act on dry ground is worship. He builds an altar and offers burnt offerings from the clean animals and birds. The text says the LORD smelled a sweet savour, a way of saying God was pleased with Noah's thankful offering. God then resolves never again to curse the ground for man's sake or destroy every living thing as he had done, even though he knows the human heart still leans toward evil.",
+"The chapter ends with a promise many people know by heart: seedtime and harvest, cold and heat, summer and winter, day and night will not cease while the earth remains. Christians across traditions see this as God's steady faithfulness to all people. The dove and olive leaf have also become lasting signs of peace and hope, and many Christians connect the dove with the Holy Spirit at Jesus' baptism, though readers differ on how closely to link the two."
+],
+"today": "Most of us know what it is to wait for the water to go down, whether after a flood on the Brazos or a hard season at home or work. Genesis 8 reminds us that God has not forgotten us in the waiting. And every planting and harvest across Central Texas is a quiet reminder that he keeps his word.",
+"prayer": "Lord God, thank you for remembering me, even when I feel alone and the waiting seems long. Thank you that you are faithful to bring every storm to an end. Give me patience to watch for your signs and wisdom not to rush ahead of you. When you bring me through, help me answer first with thanks and worship, like Noah did. Thank you for the steady gift of seedtime and harvest, day and night. Help me trust your promises. In Jesus' name, amen.",
+"next": "Genesis 9"
 }
 ]
 };
