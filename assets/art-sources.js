@@ -90,4 +90,5 @@ window.ART = {
   "killeen-council-friends-in-crisis-shelter-400000-dec-1": {"src":"https://upload.wikimedia.org/wikipedia/commons/d/d7/City_of_Killeen_Public_Building.JPG","page":"https://commons.wikimedia.org/wiki/File:City_of_Killeen_Public_Building.JPG","by":"Victorenriqueagosto","lic":"CC BY-SA 3.0","licUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
   "hilton-waco-first-floor-remodel-state-filing": {"big":"$574K","label":"Hilton Waco first-floor remodel (state filing)"},
   "christmas-parades-tree-lightings-254-2026": {"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Downtown_Belton%2C_TX_IMG_2408.JPG/1920px-Downtown_Belton%2C_TX_IMG_2408.JPG","page":"https://commons.wikimedia.org/wiki/File:Downtown_Belton,_TX_IMG_2408.JPG","by":"Billy Hathorn","lic":"CC BY-SA 3.0","licUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
+  "wine-basics-serving-temperature": { big: "SERVING TEMP", label: "Sip the 254 with Jake Ruse" },
 };
