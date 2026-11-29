@@ -72,22 +72,56 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   }
 
   const { makePlate } = require("./engrave.js"), { engrave } = require("./engraver.js");
-  const CAT_STYLE = { government: "architectural", education: "architectural", "we-the-people": "architectural", sports: "copperplate", "things-to-do": "woodcut", business: "copperplate", growth: "technical", "real-estate": "architectural", markets: "technical" };
+  // House subject styles: the story's subject (not just its section) picks the engraving family.
+  const subjectOf = st => {
+    const t = (st.title + " " + (st.dek || "") + " " + (st.tags || []).join(" ")).toLowerCase();
+    if (/\b(history|historic|anniversary|century|heritage|museum|1800s|19th)\b/.test(t)) return "history";
+    if (st.cat === "sports" || /\b(playoff|football|basketball|volleyball|baseball|softball|stadium|bears|game|title)\b/.test(t)) return "sports";
+    if (/\b(plant|factory|manufactur\w*|industrial|warehouse|distribution|data center|assembly)\b/.test(t)) return "manufacturing";
+    if (/\b(bridge|highway|i-35|txdot|road|interchange|water|sewer|utility|airport|rail|loop|sh ?\d+)\b/.test(t)) return "infrastructure";
+    if (/\b(ceo|founder|president|superintendent|chief|named|appointed|hires|leader|leadership)\b/.test(t)) return "leadership";
+    if (st.cat === "government" || /\b(council|commissioners|county|city hall|election|runoff|charter|ordinance|courthouse|bond)\b/.test(t)) return "government";
+    if (st.cat === "real-estate" || /\b(home|housing|apartment|mortgage|subdivision|rent|listing)\b/.test(t)) return "real-estate";
+    if (st.cat === "things-to-do" || st.cat === "we-the-people" || st.cat === "education" || /\b(church|parade|festival|christmas|food drive|volunteer|school|community)\b/.test(t)) return "community";
+    return "business";
+  };
   const lgBig = await sharp(logo).resize(64, 64).toBuffer(), lgSm = await sharp(logo).resize(40, 40).toBuffer();
   // Engrave a source image (AI illustration or file photo) at full size and as a bolder thumbnail.
   async function engraveSet(id, buf, style, extra) {
     const big = await engrave(buf, Object.assign({ style, frame: "soft" }, extra));
-    fs.writeFileSync(path.join(OUT, id + ".webp"), await sharp(Buffer.from(big)).composite([{ input: lgBig, left: 1200 - 92, top: 675 - 90 }]).webp({ quality: 82 }).toBuffer());
+    fs.writeFileSync(path.join(OUT, id + ".webp"), await sharp(Buffer.from(big), { unlimited: true }).composite([{ input: lgBig, left: 1200 - 92, top: 675 - 90 }]).webp({ quality: 82 }).toBuffer());
     const sm = await engrave(buf, Object.assign({ style, frame: "soft", W: 600, H: 338 }, extra));
-    fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm)).composite([{ input: lgSm, left: 600 - 54, top: 338 - 54 }]).webp({ quality: 80 }).toBuffer());
+    fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm), { unlimited: true }).composite([{ input: lgSm, left: 600 - 54, top: 338 - 54 }]).webp({ quality: 80 }).toBuffer());
   }
-  let made = 0, photos = 0, ai = 0;
+  let made = 0, photos = 0, ai = 0, borrowed = 0; const used = {}, needs = [];
+  // Generic AI illustrations that can stand in for a subject (no identifiable real place or person).
+  const LIB = [
+    ["area-round-guide-254", "sports", ["sports"], /playoff|playoffs|area round|area-round|regional round|regional semifinals?|bi-district/],
+    ["belton-south-oak-cliff-area-round", "sports", ["sports"], /football|playoff|playoffs|area-round|regional semifinals?|fcs|senior day/],
+    ["valor-ctcs-title-games", "sports", ["sports"], /six-man|state title|state championship|title game|championship game/],
+    ["bell-county-justice-center-annex-price", "business", ["growth", "business", "government"], /construction|build-out|files plans|filing|filings|building permit|warehouse park|expansion/],
+    ["bell-county-new-home-prices", "real-estate", ["real-estate", "growth"], /housing market|housing report|home prices|homes|new homes|subdivision|homebuyers?/],
+    ["mortgage-rates-711", "real-estate", ["real-estate", "markets"], /mortgage|mortgages|mortgage rates/],
+    ["belton-amity-rose-closure", "infrastructure", ["growth", "government"], /road closure|road closures|lane closures?|txdot|detour|roadwork|road work|widening/],
+    ["sh6-twin-bridges-closures", "infrastructure", ["growth"], /bridge|bridges|i-35|interstate|highway/],
+    ["fed-december-rate-hike", "business", ["markets"], /federal reserve|the fed|interest rates|inflation|unemployment|jobs report/],
+    ["nasdaq-correction-chip-selloff", "business", ["markets"], /stocks?|nasdaq|dow|s&p 500|crypto|bitcoin/],
+    ["killeen-charter-amendments-pass", "government", ["government", "we-the-people"], /election|elections|runoff|runoffs|ballot|early voting|voters|charter amendments?/],
+    ["killeen-isd-calendar-food-drive", "community", ["education", "we-the-people", "things-to-do"], /food drive|food pantry|food bank|donations?/],
+    ["lacy-lakeview-data-center-explainer", "manufacturing", ["growth", "business"], /data center|data centers/],
+    ["temple-college-workforce-award", "manufacturing", ["education", "business"], /workforce|job training|welding|3d manufacturing|career and technical/],
+    ["temple-industrial-park-2026", "manufacturing", ["growth", "business"], /plant|industrial|warehouse|distribution center|factory|logistics|manufacturer/],
+    ["temple-merry-bright-contest", "community", ["things-to-do", "we-the-people"], /christmas lights|holiday lights|light display|lights contest|trail of lights|wild lights/]
+  ].map(([id, subj, cat, k]) => ({ id, subj, cat, k: [new RegExp("\\b(?:" + k.source + ")\\b")] })).filter(L => fs.existsSync(path.join(ROOT, "assets/art", L.id + ".webp")));
   for (const s of STORIES) {
-    const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || CAT_STYLE[s.cat] || "copperplate";
-    const own = path.join(ROOT, "assets/art", s.id + ".webp");
+    const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || subjectOf(s);
+    // Recurring columns share one series image (assets/art/series/<name>.webp) until a story gets its own.
+    const SERIES = [[/^wine-basics-/, "wine-series"], [/^golf-/, "golf-series"], [/^hike-/, "hike-series"], [/^baylor-.*(basketball|alabama|gonzaga|penn-state|tcu)/, "baylor-basketball"]];
+    const ser = (SERIES.find(([re]) => re.test(s.id)) || [])[1], serFile = ser && path.join(ROOT, "assets/art/series", ser + ".webp");
+    const own = fs.existsSync(path.join(ROOT, "assets/art", s.id + ".webp")) || !serFile || !fs.existsSync(serFile) ? path.join(ROOT, "assets/art", s.id + ".webp") : serFile;
     if (fs.existsSync(own)) {
       // Hand-made AI illustration: engrave it into the house style (its stamped logo corner is left out).
-      try { await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = { kind: "ai-engraving", style }; ai++; }
+      try { await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = own === serFile ? { kind: "ai-engraving", style, lib: ser } : { kind: "ai-engraving", style }; ai++; }
       catch (e) { console.log("art: engraving failed for", s.id, e.message); }
       continue;
     }
@@ -102,13 +136,25 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
         photos++; continue;
       }
     } catch (e) { console.log("art: photo failed for", s.id, e.message, "- using a plate"); }
+    // No own art and no photo: borrow the closest-matching generic AI illustration from the library,
+    // cropped differently each time so neighbors don't repeat. (Place-specific images are never borrowed.)
     try {
-      const pl = await makePlate(s, a && !a.src ? a : null, SERIF, null);
-      const png = await sharp(Buffer.from(pl.svg)).png().toBuffer();
-      fs.writeFileSync(file, await sharp(png).composite([{ input: lgBig, left: 1200 - 100, top: 675 - (pl.layout === "plate" ? 132 : 100) }]).webp({ quality: 84 }).toBuffer());
-      fs.writeFileSync(path.join(OUT, s.id + "-sm.webp"), await sharp(png).resize(600, 338).webp({ quality: 82 }).toBuffer());
-      manifest[s.id] = { kind: "engraving", motif: pl.motif, style: pl.style }; made++;
-    } catch (e) { console.log("art: plate failed for", s.id, e.message); }
+      const t = (s.title + " " + (s.dek || "")).toLowerCase();
+      let best = null, bs = -99;
+      for (const L of LIB) { if (!L.k.some(re => re.test(t))) continue; const sc = L.k.reduce((n, re) => n + (re.test(t) ? 3 : 0), 0) + (L.subj === style ? 2 : 0) + (L.cat.includes(s.cat) ? 1 : 0) - (used[L.id] || 0) * 0.8; if (sc > bs) { bs = sc; best = L; } }
+      if (best) { // only images that share a subject keyword with the story
+        const n = used[best.id] = (used[best.id] || 0) + 1;
+        const buf = fs.readFileSync(path.join(ROOT, "assets/art", best.id + ".webp")), m = await sharp(buf).metadata();
+        const cw = Math.round(m.width * 0.78), ch = Math.round(cw * 675 / 1200), ox = [0, 0.5, 1, 0.25, 0.75][n % 5], oy = [0.4, 0.2, 0.6, 0.3, 0.5][n % 5];
+        // keep the stamped logo corner (bottom right) out of the crop by erasing it before cropping
+        const clean = await sharp(buf).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${m.width}" height="${m.height}"><rect x="${m.width * 0.8}" y="${m.height * 0.68}" width="${m.width * 0.2}" height="${m.height * 0.32}" fill="#fff"/></svg>`) }]).toBuffer();
+        const crop = await sharp(clean).extract({ left: Math.round((m.width - cw) * ox), top: Math.round((m.height - ch) * oy), width: cw, height: Math.min(ch, m.height) }).toBuffer();
+        await engraveSet(s.id, crop, style, {});
+        manifest[s.id] = { kind: "ai-engraving", style, lib: best.id }; borrowed++; continue;
+      }
+    } catch (e) { console.log("art: library art failed for", s.id, e.message); }
+    // Nothing relevant to draw from: no image rather than a generic diagram (house standard). Listed so art can be made.
+    needs.push(s.id);
   }
   // The 254 Portrait: engraved portraits from authorized photos, symbolic emblems otherwise.
   try {
@@ -119,13 +165,14 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     for (const p of (PEOPLE.items || [])) {
       try {
         const f = p.photo && p.auth ? path.join(ROOT, "assets/people", p.photo) : null;
-        const r = await portrait(p, f && fs.existsSync(f) ? fs.readFileSync(f) : null, 600);
-        fs.writeFileSync(path.join(PD, p.id + ".webp"), r.webp); pm[p.id] = { symbolic: r.symbolic }; np++;
+        const r = await portrait(p, f && fs.existsSync(f) ? fs.readFileSync(f) : null, 640);
+        fs.writeFileSync(path.join(PD, p.id + ".webp"), r.webp); fs.writeFileSync(path.join(PD, p.id + "-icon.webp"), r.icon); pm[p.id] = { symbolic: r.symbolic }; np++;
       } catch (e) { console.log("art: portrait failed for", p.id, e.message); }
     }
     fs.writeFileSync(path.join(PD, "manifest.json"), JSON.stringify(pm));
     console.log(`art: ${np} portraits`);
   } catch (e) { console.log("art: portraits skipped:", e.message); }
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest));
-  console.log(`art: ${ai} AI illustrations engraved, ${photos} file photos engraved, ${made} engraved plates`);
+  if (needs.length) console.log(`art: ${needs.length} stories need source art (no image shown): ${needs.join(", ")}`);
+  console.log(`art: ${ai} AI illustrations engraved, ${borrowed} borrowed from the library, ${photos} file photos engraved, ${made} engraved plates`);
 })().catch(e => { console.log("art: error", e.message); try { fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); } catch (_) {} });

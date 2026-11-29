@@ -262,10 +262,10 @@ async function makePlate(s, a, fonts, photoBuf) {
   const SEC = { business: "Business", markets: "Markets", growth: "Growth & Development", "real-estate": "Real Estate", education: "Education", government: "Government", "we-the-people": "We the People", sports: "Sports", "things-to-do": "Things to Do" };
   let src, style, motif, accents = "", layout;
   if (photoBuf) { src = photoBuf; style = (a && a.style) || CAT_STYLE[s.cat] || "copperplate"; motif = "photo"; layout = "bleed"; }
-  else { const t = tonalScene(s); src = await sharp(Buffer.from(t.svg)).png().toBuffer(); style = (a && a.style) || t.style; motif = t.motif; accents = t.accents; layout = r() < 0.5 ? "plate" : "vignette"; }
-  const showNum = a && a.big && /markets|real-estate|growth|business/.test(s.cat);
+  else { const t = tonalScene(s); src = await sharp(Buffer.from(t.svg)).png().toBuffer(); style = (a && a.style) || t.style; motif = t.motif; accents = t.accents; layout = "clean"; }
+  const showNum = false; // house standard: no forced number callouts or decorative frames
   if (showNum && layout === "vignette") layout = "plate";
-  const frameKind = layout === "vignette" ? "oval" : "soft";
+  const frameKind = "soft";
   let svg = await engrave(src, { style, frame: frameKind, pos: a && a.pos, seed: s.id.length * 13 });
   const capTxt = ((SEC[s.cat] || s.cat) + "  ·  " + (s.city || "Central Texas")).toUpperCase().split("").join(" ");
   let over = photoBuf ? "" : `<g opacity="0.92">${accents}</g>`;

@@ -2,7 +2,8 @@
 // Turns any tonal image (a licensed file photo of a place, an authorized portrait photo, or a shaded scene)
 // into hand-engraved-looking ink work: line weight follows the image's light and shadow, the way a
 // copperplate engraver swells a burin line in shadow and thins it in light.
-// Five styles: copperplate, woodcut, architectural, stipple, technical.
+// Five base styles (copperplate, woodcut, architectural, stipple, technical) plus nine subject styles:
+// business, government, manufacturing, infrastructure, sports, community, real-estate, history, leadership.
 const sharp = require("sharp");
 const INK = "#16243d", ACC = "#b54c17", PAPER = "#ffffff";
 
@@ -27,7 +28,7 @@ function edges(T, W, H) {
   return E;
 }
 const at = (T, W, H, x, y) => { const xi = Math.max(0, Math.min(W - 1, Math.round(x))), yi = Math.max(0, Math.min(H - 1, Math.round(y))); return T[yi * W + xi]; };
-const f1 = n => Math.round(n * 10) / 10;
+const f1 = n => Math.round(n * 10) / 10, f2 = n => Math.round(n * 100) / 100;
 
 // One family of parallel, tone-modulated engraved lines. Lines can wave slightly (copperplate) or stay straight.
 function hatch(T, W, H, { angle, spacing, maxW, minT = 0, gain = 1, wave = 0, waveLen = 220, step = 2, mask }) {
@@ -51,13 +52,13 @@ function hatch(T, W, H, { angle, spacing, maxW, minT = 0, gain = 1, wave = 0, wa
 }
 // Stipple: dots on a jittered grid, dot size follows tone (hedcut / stipple portrait look).
 function stipple(T, W, H, { cell = 5, maxR = 2.4, minT = 0.04, jitter = 0.45, seed = 7, mask }) {
-  let h = seed >>> 0; const rnd = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
+  let h = seed >>> 0; const rnd = () => { h = (h + 0x6D2B79F5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // mulberry32
   let d = "";
   for (let y = 0; y < H; y += cell * 0.866) { const row = Math.round(y / (cell * 0.866)); for (let x = (row % 2) * cell / 2; x < W; x += cell) {
     const px = x + (rnd() - 0.5) * cell * jitter, py = y + (rnd() - 0.5) * cell * jitter;
     let t = at(T, W, H, px, py); if (mask) t *= at(mask, W, H, px, py);
     if (t < minT) continue; const r = maxR * Math.sqrt(t);
-    if (r < 0.35) continue; d += `M${f1(px - r)} ${f1(py)}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0Z`;
+    if (r < 0.35) continue; d += `M${f2(px - r)} ${f2(py)}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2 * r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2 * r)} 0Z`;
   } }
   return d;
 }
@@ -74,6 +75,25 @@ const STYLES = {
   architectural: T => [{ angle: 0, spacing: 3.8, maxW: 1.6, gain: 1.05 }, { angle: 90, spacing: 4.4, maxW: 1.15, minT: 0.55, gain: 1.3 }, { angle: 45, spacing: 6, maxW: 0.9, minT: 0.78, gain: 1.4 }],
   // Technical: even crosshatch at 45/-45 with strong contour lines, like a patent or engineering plate.
   technical: T => [{ angle: 45, spacing: 5, maxW: 1.25, minT: 0.12, gain: 1.1 }, { angle: -45, spacing: 5, maxW: 1.25, minT: 0.45, gain: 1.2 }, { angle: 0, spacing: 7, maxW: 0.8, minT: 0.75, gain: 1.3 }],
+  // Subject styles (house standard). Each is a variation of the same navy engraving family.
+  // Business: polished banknote copperplate, fine waving lines with a crossing set in shadow.
+  business: T => [{ angle: -22, spacing: 3.8, maxW: 1.7, gain: 1.05, wave: 1.8, waveLen: 300 }, { angle: 34, spacing: 4.2, maxW: 1.3, minT: 0.45, gain: 1.2, wave: 1.1 }, { angle: 84, spacing: 5, maxW: 1, minT: 0.7, gain: 1.4 }],
+  // Government: civic architecture; level horizontal hatching, plumb verticals in shadow.
+  government: T => [{ angle: 0, spacing: 3.6, maxW: 1.55, gain: 1.05 }, { angle: 90, spacing: 4.2, maxW: 1.15, minT: 0.5, gain: 1.3 }, { angle: 30, spacing: 5.6, maxW: 0.85, minT: 0.76, gain: 1.4 }],
+  // Manufacturing: heavier steel-plate cuts, strong diagonal with dense crosshatch in shadow.
+  manufacturing: T => [{ angle: 30, spacing: 4.4, maxW: 2.1, gain: 1.1 }, { angle: -40, spacing: 4.6, maxW: 1.6, minT: 0.4, gain: 1.25 }, { angle: 90, spacing: 5.5, maxW: 1.1, minT: 0.68, gain: 1.4 }],
+  // Infrastructure: engineering-plate crosshatch at 45/-45 with a level third set.
+  infrastructure: T => [{ angle: 45, spacing: 4.6, maxW: 1.3, minT: 0.08, gain: 1.1 }, { angle: -45, spacing: 4.6, maxW: 1.3, minT: 0.42, gain: 1.2 }, { angle: 0, spacing: 6.5, maxW: 0.85, minT: 0.72, gain: 1.3 }],
+  // Sports: energetic, steep waving strokes.
+  sports: T => [{ angle: -32, spacing: 4, maxW: 1.9, gain: 1.1, wave: 3, waveLen: 180 }, { angle: 28, spacing: 4.6, maxW: 1.4, minT: 0.5, gain: 1.25, wave: 2 }],
+  // Community: warm, softer copperplate with gentle wave.
+  community: T => [{ angle: -12, spacing: 4.2, maxW: 1.75, gain: 1, wave: 2.6, waveLen: 240 }, { angle: 50, spacing: 5, maxW: 1.2, minT: 0.55, gain: 1.2, wave: 1.6 }],
+  // Real estate: architectural with a light diagonal sky.
+  "real-estate": T => [{ angle: 0, spacing: 3.8, maxW: 1.5, gain: 1.05 }, { angle: 60, spacing: 4.6, maxW: 1.1, minT: 0.5, gain: 1.25 }, { angle: 90, spacing: 5.8, maxW: 0.9, minT: 0.74, gain: 1.4 }],
+  // History: 19th-century wood engraving, bolder curved strokes.
+  history: T => [{ angle: -8, spacing: 5.5, maxW: 2.6, gain: 1.15, wave: 3, waveLen: 160, step: 2.5 }, { angle: 66, spacing: 6.5, maxW: 2, minT: 0.58, gain: 1.4, step: 2.5 }],
+  // Leadership (non-portrait scenes about leaders): refined copperplate, close spacing.
+  leadership: T => [{ angle: -25, spacing: 3.4, maxW: 1.45, gain: 1.05, wave: 1.4, waveLen: 320 }, { angle: 30, spacing: 3.8, maxW: 1.1, minT: 0.46, gain: 1.2, wave: 1 }, { angle: 85, spacing: 4.6, maxW: 0.9, minT: 0.72, gain: 1.4 }],
   stipple: () => [],
   portrait: () => []
 };
@@ -90,7 +110,7 @@ async function accentMask(buf, W, H, pos) {
 }
 // buf: source image. Returns an SVG string of the engraving (W x H) on clean white.
 async function engrave(buf, { W = 1200, H = 675, style = "copperplate", pos, frame = "soft", gamma = 1.15, contourThr, accent, seed = 7, erase, colorAccent = true, scale = 1, normalize = true } = {}) {
-  const T = await tones(buf, W, H, { pos, gamma, blur: style === "woodcut" ? 1.6 : 0.6, normalize });
+  const T = await tones(buf, W, H, { pos, gamma, blur: style === "woodcut" || style === "history" ? 1.6 : 0.6, normalize });
   const mask = vignette(W, H, frame);
   if (erase) for (const [ex, ey, ew, eh] of erase) for (let y = Math.max(0, Math.round(ey * H)); y < Math.min(H, Math.round((ey + eh) * H)); y++) for (let x = Math.max(0, Math.round(ex * W)); x < Math.min(W, Math.round((ex + ew) * W)); x++) mask[y * W + x] = 0;
   const AM = colorAccent ? await accentMask(buf, W, H, pos) : null;
@@ -103,10 +123,33 @@ async function engrave(buf, { W = 1200, H = 675, style = "copperplate", pos, fra
   } else {
     for (const L of STYLES[style](T)) { paths += `<path d="${hatch(T, W, H, Object.assign({ mask: navyMask }, sc(L)))}" fill="${INK}"/>`; if (orangeMask) paths += `<path d="${hatch(T, W, H, Object.assign({}, sc(L), { mask: orangeMask, minT: 0, gain: (L.gain || 1) * 1.25 }))}" fill="${ACC}"/>`; }
   }
-  const cthr = contourThr != null ? contourThr : { copperplate: 0.85, woodcut: 1.2, architectural: 0.6, technical: 0.5, stipple: 0.9, portrait: 0.75 }[style];
+  const cthr = contourThr != null ? contourThr : ({ copperplate: 0.85, woodcut: 1.2, architectural: 0.6, technical: 0.5, stipple: 0.9, portrait: 0.75, business: 0.8, government: 0.6, manufacturing: 0.7, infrastructure: 0.55, sports: 0.9, community: 0.9, "real-estate": 0.65, history: 1.1, leadership: 0.8 }[style] || 0.85);
   const Tc = await tones(buf, W, H, { pos, gamma: 1, blur: 1.2 });
   for (let i = 0; i < Tc.length; i++) Tc[i] *= mask[i];
-  paths += `<path d="${contour(Tc, W, H, cthr, (style === "woodcut" ? 1.4 : 0.9) * scale)}" fill="${INK}" opacity="0.85"/>`;
+  paths += `<path d="${contour(Tc, W, H, cthr, (style === "woodcut" || style === "history" ? 1.4 : 0.9) * scale)}" fill="${INK}" opacity="0.85"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="${PAPER}"/>${paths}${accent || ""}</svg>`;
 }
-module.exports = { engrave, INK, ACC, PAPER };
+// The 254 Portrait: head-and-shoulders engraving. Stipple models the face, crosshatch models clothing and hair shadow.
+// mask: Float32Array (1 = draw, 0 = paper) isolating the person from the background.
+async function engravePortrait(buf, { W = 800, H = 1000, mask, seed = 11, gamma = 1.1, neck = 0.6 } = {}) {
+  // local contrast (like an engraver reading form) then a light tone curve so skin stays open and airy
+  buf = await sharp(buf).resize(W, H, { fit: "cover", position: "north" }).grayscale().clahe({ width: Math.round(W / 8), height: Math.round(H / 8), maxSlope: 3 }).toBuffer();
+  const T = await tones(buf, W, H, { pos: "north", gamma, blur: 0.5 });
+  const M = mask || new Float32Array(W * H).fill(1);
+  const body = new Float32Array(W * H), head = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) { const b = Math.max(0, Math.min(1, (y / H - neck) / 0.1)); for (let x = 0; x < W; x++) { const i = y * W + x; body[i] = M[i] * b; head[i] = M[i] * (1 - b * 0.75); } }
+  let paths = "";
+  paths += `<path d="${stipple(T, W, H, { cell: 3.0, maxR: 1.32, minT: 0.06, jitter: 0.6, seed, mask: head })}" fill="${INK}"/>`;
+  paths += `<path d="${hatch(T, W, H, { angle: -38, spacing: 3.2, maxW: 1.1, minT: 0.5, gain: 1.4, mask: head, wave: 0.8, waveLen: 140 })}" fill="${INK}"/>`;
+  paths += `<path d="${hatch(T, W, H, { angle: -40, spacing: 3.6, maxW: 1.4, minT: 0.12, gain: 1.1, mask: body, wave: 1.2, waveLen: 200 })}" fill="${INK}"/>`;
+  paths += `<path d="${hatch(T, W, H, { angle: 42, spacing: 3.6, maxW: 1.15, minT: 0.4, gain: 1.25, mask: body })}" fill="${INK}"/>`;
+  paths += `<path d="${hatch(T, W, H, { angle: 90, spacing: 4.4, maxW: 0.8, minT: 0.72, gain: 1.4, mask: body })}" fill="${INK}"/>`;
+  // Ink line work (XDoG, the "difference of Gaussians" line drawing): crisp eyes, mouth, hair and collar lines.
+  const b1 = await sharp(buf).extractChannel(0).blur(1.1).raw().toBuffer(), b2 = await sharp(buf).extractChannel(0).blur(1.9).raw().toBuffer();
+  const ink = Buffer.alloc(W * H * 4);
+  for (let i = 0; i < W * H; i++) { const D = (b1[i] - 0.985 * b2[i]) / 255, e = D >= -0.004 ? 1 : 1 + Math.tanh(90 * (D + 0.004)); const a = Math.max(0, Math.min(1, (1 - e) * 1.25)) * M[i];
+    ink[4 * i] = 0x16; ink[4 * i + 1] = 0x24; ink[4 * i + 2] = 0x3d; ink[4 * i + 3] = Math.round(a * 235); }
+  const lines = await sharp(ink, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
+  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="${PAPER}"/>${paths}</svg>`, lines };
+}
+module.exports = { engrave, engravePortrait, INK, ACC, PAPER };
