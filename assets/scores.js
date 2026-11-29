@@ -4,7 +4,7 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "sports": [
     {
       "k": "football",
@@ -12,40 +12,40 @@ window.SCORES = {
       "g": "Boys",
       "season": "August to December",
       "status": "playoffs",
-      "note": "UIL regional games are Friday, Nov. 27. Lorena and Cameron Yoe meet in an all-254 regional at 7:30 p.m. at Eagle Stadium in Salado (per KWTX's Nov. 23 slate). Tarleton State is the No. 2 FCS seed with a bye; UMHB hosts Trinity Nov. 28 (noon or 1 p.m.; sources differ); Tarleton hosts the Montana-UIW winner Dec. 5 at Memorial Stadium.",
+      "note": "UIL regional finals (4A, 3A, 2A) and six-man state semifinals are Friday, Dec. 4, at 7 p.m. UMHB plays at Wisconsin-Whitewater Dec. 5 at noon Central in the D-III third round. No. 2 seed Tarleton State hosts Montana Dec. 5 in the FCS second round. Baylor finished 6-6 after a 30-27 loss at Houston.",
       "tracker": {
-        "round": "Regional semifinals done (Nov. 27); regional finals next",
-        "next": "Regional finals and six-man state semifinals next week; times and sites not yet announced",
+        "round": "Regional finals and six-man state semifinals, Friday, Dec. 4",
+        "next": "All five games kick off at 7 p.m. Friday, Dec. 4 (Dave Campbell's, Tyler Morning Telegraph, AP pairings)",
         "alive": [
           {
             "t": "Stephenville",
             "c": "4A-I",
             "r": "13-0",
-            "n": "Region III final vs. Stafford (11-2); time and site TBA"
+            "n": "Region III final vs. Stafford (11-2), 7 p.m. Fri., Dec. 4, Reeves Stadium, Round Rock"
           },
           {
             "t": "Robinson",
             "c": "4A-II",
             "r": "11-2",
-            "n": "Region IV final vs. Wimberley (12-0); time and site TBA"
+            "n": "Region IV final vs. Wimberley (12-0), 7 p.m. Fri., Dec. 4, Hutto Memorial Stadium"
           },
           {
             "t": "Lorena",
             "c": "3A-I",
             "r": "11-2",
-            "n": "Region III final vs. Columbus (13-0); time and site TBA"
+            "n": "Region III final vs. Columbus (13-0), 7 p.m. Fri., Dec. 4, Tigerland Stadium, College Station"
           },
           {
             "t": "Bremond",
             "c": "2A-II",
             "r": "13-0",
-            "n": "Region IV final vs. La Villa (12-1); time and site TBA"
+            "n": "Region IV final vs. La Villa (12-1), 7 p.m. Fri., Dec. 4, Memorial Stadium, Victoria"
           },
           {
             "t": "Mount Calm",
             "c": "6-Man D-II",
             "r": "12-1",
-            "n": "State semifinal vs. Strawn (11-2); time and site TBA"
+            "n": "State semifinal vs. Strawn (11-2), 7 p.m. Fri., Dec. 4, Wildcat Stadium, Godley"
           }
         ],
         "out": [
@@ -155,6 +155,26 @@ window.SCORES = {
       },
       "games": [
         {
+          "d": "2026-11-28",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 35,
+          "t2": "Trinity",
+          "s2": 14,
+          "note": "NCAA D-III second round; UMHB 10-1, at Wisconsin-Whitewater next",
+          "where": "Crusader Stadium, Belton"
+        },
+        {
+          "d": "2026-11-28",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 27,
+          "t2": "No. 17 Houston",
+          "s2": 30,
+          "note": "50-yard FG as time expired; Baylor finishes 6-6, 4-5 Big 12",
+          "where": "TDECU Stadium, Houston"
+        },
+        {
           "d": "2026-11-27",
           "lv": "HS",
           "t1": "Stephenville",
@@ -253,52 +273,68 @@ window.SCORES = {
           "s2": 24,
           "note": "Finished 12-0, outright UAC champion; FCS bracket revealed Nov. 22 on ESPNU",
           "where": "Florence, Ala."
-        },
-        {
-          "d": "2026-11-21",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 10,
-          "t2": "No. 12 Texas Tech",
-          "s2": 20,
-          "note": "Senior Day; Baylor 6-5",
-          "where": "McLane Stadium, Waco"
-        },
-        {
-          "d": "2026-11-20",
-          "lv": "HS",
-          "t1": "La Vega",
-          "s1": 56,
-          "t2": "Geronimo Navarro",
-          "s2": 7,
-          "note": "4A-II area round",
-          "where": "Crusader Stadium, Belton"
         }
       ],
       "up": [
         {
-          "d": "2026-11-28",
-          "lv": "College",
-          "t1": "UMHB",
-          "t2": "Trinity",
-          "time": "Noon",
-          "where": "Crusader Stadium, Belton",
-          "note": "NCAA Division III second round"
+          "d": "2026-12-04",
+          "lv": "HS",
+          "t1": "Stephenville",
+          "t2": "Stafford",
+          "time": "7 p.m.",
+          "where": "Reeves Stadium, Round Rock",
+          "note": "4A-I Region III final"
         },
         {
-          "d": "2026-11-28",
+          "d": "2026-12-04",
+          "lv": "HS",
+          "t1": "Robinson",
+          "t2": "Wimberley",
+          "time": "7 p.m.",
+          "where": "Hutto Memorial Stadium",
+          "note": "4A-II Region IV final"
+        },
+        {
+          "d": "2026-12-04",
+          "lv": "HS",
+          "t1": "Lorena",
+          "t2": "Columbus",
+          "time": "7 p.m.",
+          "where": "Tigerland Stadium, College Station",
+          "note": "3A-I Region III final"
+        },
+        {
+          "d": "2026-12-04",
+          "lv": "HS",
+          "t1": "Bremond",
+          "t2": "La Villa",
+          "time": "7 p.m.",
+          "where": "Memorial Stadium, Victoria",
+          "note": "2A-II Region IV final"
+        },
+        {
+          "d": "2026-12-04",
+          "lv": "HS",
+          "t1": "Mount Calm",
+          "t2": "Strawn",
+          "time": "7 p.m.",
+          "where": "Wildcat Stadium, Godley",
+          "note": "Six-man D-II state semifinal"
+        },
+        {
+          "d": "2026-12-05",
           "lv": "College",
-          "t1": "Baylor",
-          "t2": "No. 18 Houston",
-          "time": "Night (ESPN2)",
-          "where": "TDECU Stadium, Houston",
-          "note": "Regular-season finale"
+          "t1": "UMHB",
+          "t2": "Wisconsin-Whitewater",
+          "time": "Noon CT",
+          "where": "Whitewater, Wis.",
+          "note": "NCAA D-III third round"
         },
         {
           "d": "2026-12-05",
           "lv": "College",
           "t1": "Tarleton State",
-          "t2": "UIW or Montana",
+          "t2": "Montana",
           "time": "TBA (ESPN+)",
           "where": "Memorial Stadium, Stephenville",
           "note": "FCS playoffs second round; Tarleton is the No. 2 seed"
@@ -311,8 +347,18 @@ window.SCORES = {
       "g": "Girls",
       "season": "August to November",
       "status": "season",
-      "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-9) closes its regular season Friday at Cincinnati; the NCAA bracket follows.",
+      "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-10) learns its NCAA Tournament draw on the Selection Show Sunday, Nov. 29, at 5 p.m. Central.",
       "games": [
+        {
+          "d": "2026-11-27",
+          "lv": "College",
+          "t1": "No. 20 Baylor",
+          "s1": 2,
+          "t2": "Cincinnati",
+          "s2": 3,
+          "note": "25-21, 19-25, 24-26, 25-19, 13-15; Baylor 18-10",
+          "where": "Fifth Third Arena, Cincinnati"
+        },
         {
           "d": "2026-11-25",
           "lv": "College",
@@ -486,6 +532,16 @@ window.SCORES = {
       "note": "High school season is underway. Area scores are added as schools and local media report them.",
       "games": [
         {
+          "d": "2026-11-28",
+          "lv": "College",
+          "t1": "No. 25 Baylor",
+          "s1": 70,
+          "t2": "Seton Hall",
+          "s2": 60,
+          "note": "Paradise Jam; Baylor finished the event unbeaten",
+          "where": "St. Thomas, U.S. Virgin Islands"
+        },
+        {
           "d": "2026-11-27",
           "lv": "College",
           "t1": "No. 25 Baylor",
@@ -535,15 +591,6 @@ window.SCORES = {
         }
       ],
       "up": [
-        {
-          "d": "2026-11-28",
-          "lv": "College",
-          "t1": "No. 25 Baylor",
-          "t2": "South Florida",
-          "time": "7 p.m.",
-          "where": "Paradise Jam, St. Thomas",
-          "note": "Reef Division title game; ESPN+"
-        },
         {
           "d": "2026-11-30",
           "lv": "College",

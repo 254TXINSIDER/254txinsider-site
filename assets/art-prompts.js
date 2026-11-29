@@ -96,5 +96,16 @@ window.ART_PROMPTS = {
   "baylor-women-beat-penn-state-84-56-men-fall-to-tcu": "A women's college basketball player drives to the hoop for a layup in a tropical island gym, seen from the side, palm trees visible through open arena doors.",
   "killeen-council-friends-in-crisis-shelter-400000-dec-1": "Rows of neatly made cots with folded blankets in a quiet overnight shelter, warm lamplight from a doorway where a volunteer is seen from behind.",
   "hilton-waco-first-floor-remodel-state-filing": "A renovated hotel lobby nearing completion, a worker seen from behind polishing new stone floors near a sleek check-in desk and modern lounge chairs.",
-  "christmas-parades-tree-lightings-254-2026": "A small-town Christmas parade at night, a lighted float rolling past a historic domed courthouse as families seen from behind wave from the curb."
+  "christmas-parades-tree-lightings-254-2026": "A small-town Christmas parade at night, a lighted float rolling past a historic domed courthouse as families seen from behind wave from the curb.",
+  "baylor-falls-houston-30-27-final-second-field-goal": "A football sails toward the goal posts under stadium lights at night as players seen from behind watch from the line of scrimmage, a packed domed-roof stadium glowing in the background.",
+  "umhb-beats-trinity-35-14-whitewater-tarleton-montana": "A small-college football stadium in Belton on a sunny fall afternoon, players in purple seen from behind running onto a green field past limestone-trimmed stands.",
+  "regional-finals-dec-4-stephenville-robinson-lorena-bremond-mount-calm": "A Texas high school football stadium under Friday night lights in December, a marching band in the stands and players seen from behind huddled near the sideline.",
+  "baylor-volleyball-falls-cincinnati-ncaa-selection-sunday": "A college volleyball court seen from the upper stands, a player seen from behind rising for a spike at the net under bright arena lights.",
+  "nidal-hasan-stay-hearing-nov-30-dec-3-execution": "The stone front steps and columns of a federal courthouse on a gray winter morning, bare trees along a quiet downtown street.",
+  "texas-farm-bureau-waco-state-office-7-million-renovation": "A modern two-story office headquarters with a new glass entry lobby under construction on a grassy campus in northwest Waco, workers seen from behind near scaffolding.",
+  "love-my-liquor-harker-heights-fm-2410": "A new single-story retail building under construction along a busy Central Texas highway frontage road, steel framing rising beside a fresh parking lot with hills in the distance.",
+  "junction-fitness-three-threads-temple-green-hollow": "A new metal and stone commercial building with roll-up doors in Temple, one side showing a gym with rowing machines and barbells, the other an embroidery shop with sewing machines.",
+  "paw-retreat-dog-kennel-harker-heights-cedar-knob": "A new metal and stone dog kennel building with fenced outdoor play yards and shade trees on a hillside road in Harker Heights, dogs playing in the yard.",
+  "south-temple-retail-center-blue-meadow-drive": "A long single-story shell retail strip center under construction in south Temple, empty storefront bays, fresh concrete parking and young trees on a clear day.",
+  "tesla-killeen-stan-schlueter-loop-filing": "Electricians seen from behind installing new electrical cabinets and conduit at the edge of a commercial parking lot along a Killeen loop road, clouds over the hills."
 };
