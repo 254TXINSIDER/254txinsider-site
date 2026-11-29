@@ -33,7 +33,7 @@ business, government, manufacturing, infrastructure, sports, community, real est
    - freely licensed Wikimedia Commons photos (CC0, PD, CC BY, CC BY-SA only);
    - Jake's own photos.
    Never news-outlet, TV station, team, Facebook or Google Images photos, not even redrawn or altered: an engraving of someone else's photo is still a copy of it.
-4. An AI drawing made from the story's scene in assets/art-prompts.js (ai-art.js: Cloudflare Workers AI, FLUX.2 klein, free daily allowance; needs the Netlify environment variables CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN). Drawn once, kept in the build cache and Netlify Blobs, then engraved and labeled "AI-generated illustration".
+4. The story's own AI drawing made from its scene's scene in assets/art-prompts.js (ai-art.js: Cloudflare Workers AI, FLUX.2 klein, free daily allowance; needs the Netlify environment variables CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN). Drawn once, kept in the build cache and Netlify Blobs, then engraved and labeled "AI-generated illustration".
 5. A closely matching generic AI illustration from the library (strict keyword match, labeled representative)
 6. No image, and the story is listed in the build log as needing art
 
@@ -52,3 +52,11 @@ Create a wide 16:9 editorial illustration: a detailed pencil-and-ink drawing wit
 - Every card uses the story's engraving in the house look: white paper, the 254 Texas Insider nameplate, serif headline, burnt orange small-caps label, thin navy double rules, and the small art label. Made with `node social-cards.js` (formats: fb 1080x1350, ig 1080x1350 carousel cover, story 1080x1920).
 - Facebook link posts show the engraved 1200x630 share image (assets/og/<id>.jpg) automatically.
 - No flat orange or navy full-color backgrounds, no stock photos, no cartoons.
+
+## One picture per story
+- Every story gets its own picture. Pictures are never borrowed from other stories, and a photo already used for another story is replaced by the story's own AI drawing.
+- Website art carries no logo; the logo appears only on social cards and share images.
+- Money and growth stories with a key figure (assets/art-sources.js big + label) get it set into the engraving in serif type, top left (figure only on thumbnails).
+
+## Display headlines
+- Each story may carry hed (28 to 58 characters): a concise newspaper headline used on the homepage and story lists. The full title stays on the article page and in search results.

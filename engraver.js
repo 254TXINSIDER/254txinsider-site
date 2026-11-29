@@ -6,7 +6,7 @@
 // business, government, manufacturing, infrastructure, sports, community, real-estate, history, leadership.
 const sharp = require("sharp");
 // Bump when the house engraving changes; every cached engraving is then redrawn on the next build.
-const ENGINE_VERSION = "2026.11.29-2";
+const ENGINE_VERSION = "2026.11.29-3";
 const INK = "#16243d", ACC = "#b54c17", PAPER = "#ffffff";
 
 async function tones(buf, W, H, opt) {

@@ -1034,3 +1034,30 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
 /* House standard: engravings sit directly on the paper, no boxes around the art */
 .hero-img, .hero-fig img, .lead-img, .row-side, .row-top, .city-lead-img { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
 @media (max-width: 760px) { .home-hero { padding-top: 14px !important; } .ticker { min-height: 0; } }
+/* ===== Editorial refinement (Nov 29): newspaper modules instead of TV-style color blocks ===== */
+.ticker { background: #fff !important; border-bottom: 1px solid var(--line); }
+.ticker .tradingview-widget-container { min-height: 40px; }
+/* Promo modules: white paper, double rule, serif head, small-caps orange cue */
+.bld-promo { background: #fff !important; color: var(--ink, #16243d) !important; border: 0 !important; border-top: 3px double #16243d !important; border-radius: 0 !important; padding: 14px 2px 10px !important; }
+.bld-promo b { font-family: var(--serif, Georgia, serif) !important; text-transform: none !important; font-size: 21px !important; color: #16243d; letter-spacing: 0; margin-bottom: 4px; }
+.bld-promo span { color: #4a5568 !important; font-size: 15px !important; }
+.bld-promo:hover b { color: #b54c17; }
+.home-pros-row { gap: 28px !important; }
+.gp-strip { background: #fff !important; color: #16243d !important; border-radius: 0 !important; border-top: 1px solid #16243d; border-bottom: 1px solid #16243d; padding: 12px 2px !important; filter: none !important; }
+.gp-strip b { font-family: var(--serif, Georgia, serif) !important; text-transform: none !important; font-size: 20px !important; }
+.gp-strip > span:last-child { color: #4a5568 !important; }
+.gp-live { color: #b54c17 !important; font-family: "Oswald", sans-serif; letter-spacing: .18em !important; }
+.gp-live i { background: #b54c17 !important; animation: none !important; box-shadow: none !important; width: 7px !important; height: 7px !important; }
+/* Newsletter: a quiet newspaper subscription box */
+.signup { background: #fff !important; color: #16243d !important; border-radius: 0 !important; border-top: 4px double #16243d; border-bottom: 1px solid #16243d; padding: 28px 4px !important; }
+.signup h2 { color: #16243d !important; font-family: var(--serif, Georgia, serif); }
+.signup p { color: #4a5568; }
+.signup input[type=email] { border: 1px solid #16243d !important; border-radius: 0 !important; }
+.signup .btn { background: #16243d !important; border-radius: 0 !important; }
+.signup .kicker, .signup .sp-tag { background: none !important; color: #b54c17 !important; padding: 0 !important; letter-spacing: .18em; }
+.media-card { border: 0 !important; border-top: 3px double #16243d !important; border-radius: 0 !important; padding: 16px 2px !important; background: #fff !important; }
+.media-card .btn, .bld-promo .btn { border-radius: 0; }
+/* Editorial thumbnails about 18% larger */
+.row.pic { grid-template-columns: 1fr 224px; }
+.row-side { width: 224px; }
+@media (max-width: 760px) { .row.pic { grid-template-columns: 1fr 46%; } .row-side { width: 100%; } }

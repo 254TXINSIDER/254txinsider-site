@@ -92,48 +92,50 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   };
   const lgBig = await sharp(logo).resize(64, 64).toBuffer(), lgSm = await sharp(logo).resize(40, 40).toBuffer();
   // Engrave a source image (AI illustration or file photo) at full size and as a bolder thumbnail.
-  async function engraveSet(id, buf, style, extra) {
-    const big = await engrave(buf, Object.assign({ style, frame: "soft" }, extra));
-    fs.writeFileSync(path.join(OUT, id + ".webp"), await sharp(Buffer.from(big), { unlimited: true }).composite([{ input: lgBig, left: 1200 - 92, top: 675 - 90 }]).webp({ quality: 74, smartSubsample: true, effort: 5 }).toBuffer());
-    const sm = await engrave(buf, Object.assign({ style, frame: "soft", W: 600, H: 338 }, extra));
-    fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm), { unlimited: true }).composite([{ input: lgSm, left: 600 - 54, top: 338 - 54 }]).webp({ quality: 72, smartSubsample: true, effort: 5 }).toBuffer());
+  // Website art carries no logo (house standard); the logo goes only on social share images.
+  // Optional stat: { big, label } is set into the engraving as an engraved-style serif figure, top left.
+  const statSvg = (stat, W, H) => {
+    if (!stat || !stat.big || !SERIF) return "";
+    const k = W / 1200, x = 44 * k, size = (W < 1200 ? 84 : 66) * k; let big = String(stat.big), lab = W < 1200 ? "" : String(stat.label || ""); // thumbnails: the figure only
+    let bs = size; while (SERIF.serifB.getAdvanceWidth(big, bs) > 380 * k && bs > 30 * k) bs -= 2 * k;
+    let ls = 20 * k; while (lab && SERIF.serif.getAdvanceWidth(lab, ls) > 380 * k && ls > 13 * k) ls -= k;
+    if (lab && SERIF.serif.getAdvanceWidth(lab, ls) > 380 * k) { while (lab.length > 6 && SERIF.serif.getAdvanceWidth(lab + "…", ls) > 380 * k) lab = lab.slice(0, -1); lab += "…"; }
+    const w = Math.max(SERIF.serifB.getAdvanceWidth(big, bs), lab ? SERIF.serif.getAdvanceWidth(lab, ls) : 0) + 40 * k, h = bs + (lab ? ls + 34 * k : 26 * k);
+    const y = 36 * k;
+    return `<rect x="${x - 18 * k}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity="0.94"/>` +
+      `<rect x="${x - 18 * k}" y="${y}" width="${w}" height="${2.4 * k}" fill="#16243d"/><rect x="${x - 18 * k}" y="${y + 5 * k}" width="${w}" height="${0.9 * k}" fill="#16243d"/>` +
+      `<path d="${SERIF.serifB.getPath(big, x, y + 14 * k + bs * 0.9, bs).toPathData(1)}" fill="#b54c17"/>` +
+      (lab ? `<path d="${SERIF.serif.getPath(lab, x, y + 20 * k + bs + ls * 0.9, ls).toPathData(1)}" fill="#16243d"/>` : "") +
+      `<rect x="${x - 18 * k}" y="${y + h - 1 * k}" width="${w}" height="${0.9 * k}" fill="#16243d"/>`;
+  };
+  async function engraveSet(id, buf, style, extra, stat) {
+    const big = await engrave(buf, Object.assign({ style, frame: "soft", accent: statSvg(stat, 1200, 675) }, extra));
+    fs.writeFileSync(path.join(OUT, id + ".webp"), await sharp(Buffer.from(big), { unlimited: true }).webp({ quality: 74, smartSubsample: true, effort: 5 }).toBuffer());
+    const sm = await engrave(buf, Object.assign({ style, frame: "soft", W: 600, H: 338, accent: statSvg(stat, 600, 338) }, extra));
+    fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm), { unlimited: true }).webp({ quality: 72, smartSubsample: true, effort: 5 }).toBuffer());
   }
   // AI drawings for stories with a scene in assets/art-prompts.js (Cloudflare Workers AI, free daily allowance).
   const AIDIR = path.join(OUT, "ai-src"); fs.mkdirSync(AIDIR, { recursive: true });
   try { await require("./ai-art.js").fill({ ROOT, AIDIR, STORIES, ART, load }); } catch (e) { console.log("art: AI drawings skipped:", e.message); }
   let made = 0, photos = 0, ai = 0, borrowed = 0; const used = {}, needs = [];
-  // Generic AI illustrations that can stand in for a subject (no identifiable real place or person).
-  const LIB = [
-    ["area-round-guide-254", "sports", ["sports"], /playoff|playoffs|area round|area-round|regional round|regional semifinals?|bi-district/],
-    ["belton-south-oak-cliff-area-round", "sports", ["sports"], /football|playoff|playoffs|area-round|regional semifinals?|fcs|senior day/],
-    ["valor-ctcs-title-games", "sports", ["sports"], /six-man|state title|state championship|title game|championship game/],
-    ["bell-county-justice-center-annex-price", "business", ["growth", "business", "government"], /construction|build-out|files plans|filing|filings|building permit|warehouse park|expansion/],
-    ["bell-county-new-home-prices", "real-estate", ["real-estate", "growth"], /housing market|housing report|home prices|homes|new homes|subdivision|homebuyers?/],
-    ["mortgage-rates-711", "real-estate", ["real-estate", "markets"], /mortgage|mortgages|mortgage rates/],
-    ["belton-amity-rose-closure", "infrastructure", ["growth", "government"], /road closure|road closures|lane closures?|txdot|detour|roadwork|road work|widening/],
-    ["sh6-twin-bridges-closures", "infrastructure", ["growth"], /bridge|bridges|i-35|interstate|highway/],
-    ["fed-december-rate-hike", "business", ["markets"], /federal reserve|the fed|interest rates|inflation|unemployment|jobs report/],
-    ["nasdaq-correction-chip-selloff", "business", ["markets"], /stocks?|nasdaq|dow|s&p 500|crypto|bitcoin/],
-    ["killeen-charter-amendments-pass", "government", ["government", "we-the-people"], /election|elections|runoff|runoffs|ballot|early voting|voters|charter amendments?/],
-    ["killeen-isd-calendar-food-drive", "community", ["education", "we-the-people", "things-to-do"], /food drive|food pantry|food bank|donations?/],
-    // lacy-lakeview-data-center-explainer is not borrowed: house standard avoids repeating cowboy imagery.
-    ["temple-college-workforce-award", "manufacturing", ["education", "business"], /workforce|job training|welding|3d manufacturing|career and technical/],
-    ["temple-industrial-park-2026", "manufacturing", ["growth", "business"], /plant|industrial|warehouse|distribution center|factory|logistics|manufacturer/],
-    ["temple-merry-bright-contest", "community", ["things-to-do", "we-the-people"], /christmas lights|holiday lights|light display|lights contest|trail of lights|wild lights/]
-  ].map(([id, subj, cat, k]) => ({ id, subj, cat, k: [new RegExp("\\b(?:" + k.source + ")\\b")] })).filter(L => fs.existsSync(path.join(ROOT, "assets/art", L.id + ".webp")));
   for (const s of STORIES) {
     const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || subjectOf(s);
     // Recurring columns share one series image (assets/art/series/<name>.webp) until a story gets its own.
     const SERIES = [[/^wine-basics-/, "wine-series"], [/^golf-/, "golf-series"], [/^hike-/, "hike-series"], [/^baylor-.*(basketball|alabama|gonzaga|penn-state|tcu)/, "baylor-basketball"]];
     const ser = (SERIES.find(([re]) => re.test(s.id)) || [])[1], serFile = ser && path.join(ROOT, "assets/art/series", ser + ".webp");
-    // Order: commissioned art, AI art drawn from the story's scene, series image, AI-drawn series image.
-    const own = [path.join(ROOT, "assets/art", s.id + ".webp"), path.join(AIDIR, s.id + ".webp"), serFile, ser && path.join(AIDIR, "series-" + ser + ".webp")].find(f => f && fs.existsSync(f)) || path.join(ROOT, "assets/art", s.id + ".webp");
+    // Order: commissioned art, the story's own AI drawing, a licensed/press/government photo, then (only until the
+    // story's own drawing exists) the series image. Every story gets its own picture; nothing is borrowed from other stories.
+    const mine = [path.join(ROOT, "assets/art", s.id + ".webp"), path.join(AIDIR, s.id + ".webp")].find(f => fs.existsSync(f));
+    const serPick = [serFile, ser && path.join(AIDIR, "series-" + ser + ".webp")].find(f => f && fs.existsSync(f));
+    const own = mine || (!(a && a.src) && serPick) || path.join(ROOT, "assets/art", s.id + ".webp");
+    // Key statistic set into the engraving in serif type (money and growth stories that carry one).
+    const stat = a && a.big && a.label && /markets|real-estate|growth|business/.test(s.cat) ? { big: a.big, label: a.label } : null;
     if (fs.existsSync(own)) {
       // Hand-made AI illustration: engrave it into the house style (its stamped logo corner is left out).
       try {
-        const key = hash(ENGINE_VERSION, style, "own", fileHash(own));
+        const key = hash(ENGINE_VERSION, style, "own", fileHash(own), stat ? stat.big + stat.label : "");
         if (reuse(s.id, key)) continue;
-        await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = Object.assign(own === serFile || /series-/.test(own) ? { kind: "ai-engraving", style, lib: ser } : { kind: "ai-engraving", style }, { key }); ai++; }
+        await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }, stat); manifest[s.id] = Object.assign(own === serPick ? { kind: "ai-engraving", style, lib: ser } : { kind: "ai-engraving", style }, { key }); ai++; }
       catch (e) { console.log("art: engraving failed for", s.id, e.message); }
       continue;
     }
@@ -145,41 +147,22 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
         if (!r.ok) throw new Error("HTTP " + r.status);
         const buf = Buffer.from(await r.arrayBuffer());
         // House standard: every photo (licensed, press kit or government) is redrawn as an engraving; never shown raw.
-        await engraveSet(s.id, buf, style, { pos: a.pos });
+        await engraveSet(s.id, buf, style, { pos: a.pos }, stat);
         manifest[s.id] = { kind: "photo-engraving", style, by: a.by || "", lic: a.lic || "", licUrl: a.licUrl || "", page: a.page || "", via: a.via || "Wikimedia Commons", key };
         photos++; continue;
       }
-    } catch (e) { console.log("art: photo failed for", s.id, e.message, "- trying the library"); }
-    // No own art and no photo: borrow the closest-matching generic AI illustration from the library,
-    // cropped differently each time so neighbors don't repeat. (Place-specific images are never borrowed.)
-    try {
-      const t = (s.title + " " + (s.dek || "")).toLowerCase();
-      // Deterministic choice (stable across builds so cached engravings stay valid): strongest keyword match,
-      // ties broken by the story id, and a crop chosen by the story id.
-      const hv = parseInt(hash(s.id).slice(0, 8), 16);
-      const cands = LIB.filter(L => L.k.some(re => re.test(t))).map(L => ({ L, sc: 3 + (L.subj === style ? 2 : 0) + (L.cat.includes(s.cat) ? 1 : 0) }));
-      const top = cands.length ? cands.filter(c => c.sc === Math.max(...cands.map(x => x.sc))) : [];
-      const best = top.length ? top[hv % top.length].L : null;
-      if (best) { // only images that share a subject keyword with the story
-        const n = hv % 5, key = hash(ENGINE_VERSION, style, "lib", best.id, n, fileHash(path.join(ROOT, "assets/art", best.id + ".webp")));
-        if (reuse(s.id, key)) { borrowed++; continue; }
-        const buf = fs.readFileSync(path.join(ROOT, "assets/art", best.id + ".webp")), m = await sharp(buf).metadata();
-        const cw = Math.round(m.width * 0.78), ch = Math.round(cw * 675 / 1200), ox = [0, 0.5, 1, 0.25, 0.75][n % 5], oy = [0.4, 0.2, 0.6, 0.3, 0.5][n % 5];
-        // keep the stamped logo corner (bottom right) out of the crop by erasing it before cropping
-        const clean = await sharp(buf).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${m.width}" height="${m.height}"><rect x="${m.width * 0.8}" y="${m.height * 0.68}" width="${m.width * 0.2}" height="${m.height * 0.32}" fill="#fff"/></svg>`) }]).toBuffer();
-        const crop = await sharp(clean).extract({ left: Math.round((m.width - cw) * ox), top: Math.round((m.height - ch) * oy), width: cw, height: Math.min(ch, m.height) }).toBuffer();
-        await engraveSet(s.id, crop, style, {});
-        manifest[s.id] = { kind: "ai-engraving", style, lib: best.id, key }; borrowed++; continue;
-      }
-    } catch (e) { console.log("art: library art failed for", s.id, e.message); }
-    // Nothing relevant to draw from: no image rather than a generic diagram (house standard). Listed so art can be made.
+    } catch (e) { console.log("art: photo failed for", s.id, e.message); }
+    if (serPick) { // photo failed: fall back to the series image
+      try { const key = hash(ENGINE_VERSION, style, "own", fileHash(serPick), ""); if (!reuse(s.id, key)) { await engraveSet(s.id, fs.readFileSync(serPick), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = { kind: "ai-engraving", style, lib: ser, key }; } continue; } catch (e) {}
+    }
+    // Nothing to draw from yet: no image rather than a borrowed or generic one. Listed so a scene can be added to assets/art-prompts.js.
     needs.push(s.id);
   }
   // Social share images: 1200x630 JPG (the size Facebook, LinkedIn and X prefer) cut from each engraving.
   let og = 0;
   for (const id of Object.keys(manifest)) {
     const f = path.join(OUT, id + ".webp"), o = path.join(OUT, id + "-og.jpg");
-    try { if (fs.existsSync(f) && (!fs.existsSync(o) || fs.statSync(o).mtimeMs < fs.statSync(f).mtimeMs)) { fs.writeFileSync(o, await sharp(f).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).flatten({ background: "#fff" }).jpeg({ quality: 84, mozjpeg: true }).toBuffer()); og++; } } catch (e) { console.log("art: og image failed for", id, e.message); }
+    try { if (fs.existsSync(f) && (!fs.existsSync(o) || fs.statSync(o).mtimeMs < fs.statSync(f).mtimeMs)) { fs.writeFileSync(o, await sharp(f).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).flatten({ background: "#fff" }).composite([{ input: lgBig, left: 1200 - 96, top: 630 - 94 }]).jpeg({ quality: 84, mozjpeg: true }).toBuffer()); og++; } } catch (e) { console.log("art: og image failed for", id, e.message); }
   }
   if (og) console.log(`art: ${og} social share images`);
   // The 254 Portrait: engraved portraits from authorized photos, symbolic emblems otherwise.
@@ -203,5 +186,5 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest));
   if (needs.length) console.log(`art: ${needs.length} stories need source art (no image shown): ${needs.join(", ")}`);
   console.log(`art: ${reused} reused from cache (engine ${ENGINE_VERSION})`);
-  console.log(`art: ${ai} AI illustrations engraved, ${borrowed} borrowed from the library, ${photos} file photos engraved, ${made} engraved plates`);
+  console.log(`art: ${ai} AI illustrations engraved, ${photos} file photos engraved, ${made} engraved plates`);
 })().catch(e => { console.log("art: error", e.message); try { fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); } catch (_) {} });

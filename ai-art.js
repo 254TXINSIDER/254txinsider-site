@@ -6,7 +6,7 @@
 // Needs Netlify environment variables CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Workers AI permission). Without them it does nothing.
 const fs = require("fs"), path = require("path");
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
-const MAX_PER_BUILD = 40; // safety cap; the free allowance fits far more
+const MAX_PER_BUILD = 80; // safety cap; the free allowance fits far more
 const HOUSE = "Wide 16:9 editorial illustration for a Central Texas newspaper: a detailed pencil-and-ink drawing with a light watercolor wash on a pure white background. Realistic perspective, depth and lighting with strong lights and darks, contemporary setting. People are generic and seen from the side or behind, no recognizable real people, no faces in close-up. No text, no lettering, no signs with words, no logos, no brand names, no team marks. No border, no frame, no inset pictures. No cowboy hats or Western cliches. Leave the bottom-right corner simple. Scene: ";
 
 async function blobStore() {

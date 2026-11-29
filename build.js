@@ -1705,11 +1705,11 @@ const figCap = s => { const a = s.artInfo; if (!a) return "";
   return ""; };
 const art = (s, cls, eager) => { if (!s.art) return ""; const big = cls === "hero-img" || cls === "lead-img" || cls === "city-lead-img"; const src = big ? s.art : (s.thumb || s.art); return `<img class="${cls}" src="${src}"${big && s.thumb && s.thumb !== s.art ? ` srcset="${s.thumb} 600w, ${s.art} 1200w" sizes="(max-width: 640px) 100vw, 760px"` : ""} alt="${esc(s.title)}" width="${src === s.art ? 1200 : 600}" height="${src === s.art ? 675 : 338}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`; };
 function row(s, noDek, pic) {
-  return `<a class="row${pic && s.art ? " pic" : ""}" href="${s.url}">${pic === "top" ? art(s, "row-top") : ""}<span class="row-txt"><span class="cat">${esc(catLabel(s.cat))}</span><h3>${esc(s.title)}</h3>${noDek ? "" : `<p>${esc(s.dek)}</p>`}<time datetime="${s.date}">${fmt(s.date)}${s.city ? " · " + esc(s.city) : ""}</time></span>${pic === "side" ? art(s, "row-side") : ""}</a>`;
+  return `<a class="row${pic && s.art ? " pic" : ""}" href="${s.url}">${pic === "top" ? art(s, "row-top") : ""}<span class="row-txt"><span class="cat">${esc(catLabel(s.cat))}</span><h3>${esc(s.hed || s.title)}</h3>${noDek ? "" : `<p>${esc(s.dek)}</p>`}<time datetime="${s.date}">${fmt(s.date)}${s.city ? " · " + esc(s.city) : ""}</time></span>${pic === "side" ? art(s, "row-side") : ""}</a>`;
 }
 const TICKER = `<div class="ticker"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},{"proName":"FOREXCOM:DJI","title":"Dow 30"},{"proName":"TVC:USOIL","title":"WTI Crude"},{"proName":"TVC:GOLD","title":"Gold"},{"proName":"TVC:SILVER","title":"Silver"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"adaptive","locale":"en"}
+{"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},{"proName":"FOREXCOM:DJI","title":"Dow 30"},{"proName":"TVC:USOIL","title":"WTI Crude"},{"proName":"TVC:GOLD","title":"Gold"},{"proName":"TVC:SILVER","title":"Silver"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"}],"showSymbolLogo":false,"colorTheme":"light","isTransparent":true,"displayMode":"adaptive","locale":"en"}
 </script></div></div>
 `;
 const MARKET_WIDGET = `<div class="tradingview-widget-container market-widget"><div class="tradingview-widget-container__widget"></div>
@@ -1748,7 +1748,7 @@ const pages = {};
   }) + header(null) + TICKER + `<main>
 <section class="home-hero"><div class="wrap"><div class="masthead"><p class="mh-est">Established 2026</p><h1 class="mh-title">254 Texas Insider</h1><p class="mh-tag">The Pulse of the 254</p><div class="mh-sub"><span id="mh-date">Central Texas</span><span>The Illustrated Chronicle of Central Texas</span><span>Waco · Temple · Killeen · Belton</span></div></div>
 <p class="home-lede">Central Texas is growing. Stay ahead of what's next: business, growth, government and Friday nights across the 254.</p>
-<div class="top-grid"><a class="lead" href="${lead.url}">${art(lead, "lead-img", true)}<span class="cat">${esc(catLabel(lead.cat))}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.dek)}</p><time datetime="${lead.date}">${fmt(lead.date)} · ${esc(lead.city)}</time></a>
+<div class="top-grid"><a class="lead" href="${lead.url}">${art(lead, "lead-img", true)}<span class="cat">${esc(catLabel(lead.cat))}</span><h2>${esc(lead.hed || lead.title)}</h2><p>${esc(lead.dek)}</p><time datetime="${lead.date}">${fmt(lead.date)} · ${esc(lead.city)}</time></a>
 <div class="rows">${rest.map(s => row(s, true, "side")).join("")}</div></div></div></section>
 <section class="block"><div class="wrap"><div class="home-pros-row">${COMING_PROMO}${HOME_PROMO}${BUILD_PROMO}</div>${GP_STRIP}</div></section>
 <section class="block"><div class="wrap"><div class="section-head"><h2>Latest <span>News</span></h2><a href="/latest/">All latest →</a></div><div class="rows two">${ALL.slice(0, 8).map(s => row(s, false, "side")).join("")}</div></div></section>
