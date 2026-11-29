@@ -135,15 +135,14 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     }
     try {
       if (a && a.src) {
-        const key = hash(ENGINE_VERSION, style, "photo", a.src, a.pos || "", a.engrave === false ? "raw" : "eng");
+        const key = hash(ENGINE_VERSION, style, "photo", a.src, a.pos || "");
         if (reuse(s.id, key)) continue;
         const r = await fetch(a.src, { headers: { "User-Agent": "254TexasInsiderBuild/1.0 (https://254txinsider.com; news site)" } });
         if (!r.ok) throw new Error("HTTP " + r.status);
         const buf = Buffer.from(await r.arrayBuffer());
-        if (a.engrave === false) fs.writeFileSync(file, await sharp(buf).rotate().resize(1200, 675, { fit: "cover", position: a.pos || "attention" }).webp({ quality: 80 }).toBuffer());
-        else await engraveSet(s.id, buf, style, { pos: a.pos });
-        if (a.engrave === false) fs.writeFileSync(path.join(OUT, s.id + "-sm.webp"), await sharp(buf).rotate().resize(600, 338, { fit: "cover", position: a.pos || "attention" }).webp({ quality: 78 }).toBuffer());
-        manifest[s.id] = { kind: a.engrave === false ? "photo" : "photo-engraving", style, by: a.by || "", lic: a.lic || "", licUrl: a.licUrl || "", page: a.page || "", via: a.via || "Wikimedia Commons", key };
+        // House standard: every photo (licensed, press kit or government) is redrawn as an engraving; never shown raw.
+        await engraveSet(s.id, buf, style, { pos: a.pos });
+        manifest[s.id] = { kind: "photo-engraving", style, by: a.by || "", lic: a.lic || "", licUrl: a.licUrl || "", page: a.page || "", via: a.via || "Wikimedia Commons", key };
         photos++; continue;
       }
     } catch (e) { console.log("art: photo failed for", s.id, e.message, "- trying the library"); }

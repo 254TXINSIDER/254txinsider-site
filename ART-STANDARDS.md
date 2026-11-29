@@ -27,7 +27,12 @@ business, government, manufacturing, infrastructure, sports, community, real est
 ## Where art comes from (in order)
 1. A commissioned AI illustration made for the story: assets/art/<story-id>.webp
 2. A series image for a recurring column: assets/art/series/<name>.webp
-3. A freely licensed file photo listed in assets/art-sources.js (CC0, PD, CC BY, CC BY-SA only)
+3. A real photo we are allowed to use, listed in assets/art-sources.js, always redrawn as an engraving (never shown as a raw photo):
+   - press-kit or newsroom photos that a company, city, school district, college or EDC published for media use (credit them, e.g. "provided by City of Temple");
+   - U.S. federal government photos (public domain: Navy, Army/Fort Hood, NASA, NPS, etc.);
+   - freely licensed Wikimedia Commons photos (CC0, PD, CC BY, CC BY-SA only);
+   - Jake's own photos.
+   Never news-outlet, TV station, team, Facebook or Google Images photos, not even redrawn or altered: an engraving of someone else's photo is still a copy of it.
 4. A closely matching generic AI illustration from the library (strict keyword match, labeled representative)
 5. No image, and the story is listed in the build log as needing art
 
