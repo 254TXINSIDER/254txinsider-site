@@ -1,0 +1,36 @@
+// Scenes for AI source drawings (see ai-art.js and ART-STANDARDS.md). Key = story id, or "series:<name>" for a recurring column.
+// One or two plain sentences describing what to draw: the subject of the story, set in Central Texas.
+// Generic people only, no real people, no text, no logos, no cowboy cliches. The morning news task adds one per story that has no picture.
+window.ART_PROMPTS = {
+  "series:wine-series": "A Hill Country tasting room counter with four glasses of wine in a flight, an uncorked bottle, vineyard rows and limestone hills through a large window.",
+  "series:golf-series": "A golfer seen from behind on a Central Texas fairway in morning light, live oaks along the edge, a flag on a distant green.",
+  "series:hike-series": "A hiker with a light pack on a limestone trail above a Central Texas lake, cedar and oak trees, low winter sun.",
+  "series:baylor-basketball": "A college basketball game seen from courtside, a player rising for a layup, a packed arena behind, plain uniforms with no lettering.",
+  "rowan-data-center-temple-second-building-780-million": "A vast modern data center campus under construction on open Blackland Prairie, rooftop cooling units, transmission towers, construction cranes and a crew in hard hats.",
+  "macys-parade-saturday-salado-lake-belton-students": "A high school dance team in matching parade outfits marching on a big-city avenue with giant parade balloons overhead and crowds behind barricades.",
+  "first-baptist-temple-14-million-childrens-wing": "A new two-story brick children's wing under construction beside a traditional church with a steeple, scaffolding, families walking by on the sidewalk.",
+  "temple-edc-land-11-acres-fm-3117": "Open Central Texas pasture with survey stakes and orange flags, a two-lane farm road, and distant industrial buildings on the horizon.",
+  "temple-fire-station-9-old-waco-road": "A modern brick fire station with three open bay doors and a fire engine pulling out onto a two-lane road.",
+  "temple-council-trail-contract-fire-station-12-land": "A new concrete hike-and-bike trail curving through a city greenbelt with a small footbridge, joggers and a cyclist.",
+  "altair-clear-creek-killeen-apartments-rents": "A new three-story garden-style apartment community with balconies, a swimming pool and young trees.",
+  "uss-doris-miller-navy-no-plans-rename-keel-dec-5": "An aircraft carrier hull under construction in a shipyard, giant cranes, welding sparks and workers in hard hats.",
+  "mclennan-county-travis-letter-plaque-courthouse": "A bronze plaque on a granite stand in a courthouse plaza, with a domed historic courthouse behind it.",
+  "wolfs-auto-repair-riesel-fire-still-open": "A small-town auto repair shop open for business beside the burned frame of a new metal building, a mechanic working at an open bay.",
+  "waco-historic-church-2nd-and-clay-venue": "A century-old brick church with tall arched windows being restored as a music venue, string lights and a small stage visible through open doors.",
+  "texas-gas-prices-thanksgiving-2026": "A busy Texas gas station at dusk, a family loading suitcases into a car for a holiday trip, highway traffic behind.",
+  "gas-killeen-temple-3-dollars-thanksgiving-travel": "Cars lined up at the pumps of a roadside Texas gas station along an interstate, late afternoon light, a holiday travel feeling.",
+  "mcc-foundation-record-925k-scholarships": "College students crossing a sunny community college campus quad with modern brick buildings and live oaks.",
+  "tarleton-texas-am-soarr-rural-student-grant": "Students walking past a stately university building with a clock tower on a rural Texas campus.",
+  "china-spring-isd-leslie-smith-superintendent-finalist": "A school board meeting room with trustees at a long dais, blank name plates, and parents seated in the audience.",
+  "copperas-cove-isd-new-trustees-board-officers": "New school trustees raising their right hands to take the oath of office in a school district boardroom.",
+  "china-spring-cougar-band-bronze-state-marching-2026": "A high school marching band performing on a football field at a state contest, brass instruments flashing, stands full of people.",
+  "baylor-volleyball-sweeps-west-virginia-cincinnati-finale": "A college volleyball player leaping to spike the ball at the net in a full arena.",
+  "mclennan-county-general-fund-5-5-million-drawdown": "County commissioners at a long wooden dais reviewing thick budget binders in a courthouse meeting room.",
+  "killeen-dec-3-closures-schools-city-offices": "A quiet city hall entrance on a holiday morning, an empty parking lot and a closed glass door.",
+  "thanksgiving-2026-trash-pickup-closures-254": "A city sanitation truck on a quiet neighborhood street on a holiday morning, trash carts lined up at the curb.",
+  "nola-soul-seafood-opens-killeen": "A busy new restaurant dining room with platters of fried seafood, bowls of gumbo and diners at wooden tables.",
+  "third-space-contrast-therapy-studio-killeen": "A modern wellness studio with cedar sauna rooms and stainless steel cold-plunge tubs, soft lighting.",
+  "klean-kuts-n-kicks-killeen-barbershop-sneaker-restoration": "A barbershop with a classic barber chair on one side and a sneaker-cleaning workbench lined with shoes on the other.",
+  "horizon-bank-little-river-academy-branch": "A small-town bank branch with a drive-through lane on a quiet rural main street.",
+  "killeen-cove-heights-business-roundup-nov-2026": "A row of strip-center storefronts with shoppers walking by and a new store getting ready to open."
+};

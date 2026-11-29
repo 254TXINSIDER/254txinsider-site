@@ -33,8 +33,9 @@ business, government, manufacturing, infrastructure, sports, community, real est
    - freely licensed Wikimedia Commons photos (CC0, PD, CC BY, CC BY-SA only);
    - Jake's own photos.
    Never news-outlet, TV station, team, Facebook or Google Images photos, not even redrawn or altered: an engraving of someone else's photo is still a copy of it.
-4. A closely matching generic AI illustration from the library (strict keyword match, labeled representative)
-5. No image, and the story is listed in the build log as needing art
+4. An AI drawing made from the story's scene in assets/art-prompts.js (ai-art.js: Cloudflare Workers AI, FLUX.2 klein, free daily allowance; needs the Netlify environment variables CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN). Drawn once, kept in the build cache and Netlify Blobs, then engraved and labeled "AI-generated illustration".
+5. A closely matching generic AI illustration from the library (strict keyword match, labeled representative)
+6. No image, and the story is listed in the build log as needing art
 
 All sources are engraved automatically by art.js into the house style.
 

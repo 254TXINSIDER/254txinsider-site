@@ -98,6 +98,9 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     const sm = await engrave(buf, Object.assign({ style, frame: "soft", W: 600, H: 338 }, extra));
     fs.writeFileSync(path.join(OUT, id + "-sm.webp"), await sharp(Buffer.from(sm), { unlimited: true }).composite([{ input: lgSm, left: 600 - 54, top: 338 - 54 }]).webp({ quality: 72, smartSubsample: true, effort: 5 }).toBuffer());
   }
+  // AI drawings for stories with a scene in assets/art-prompts.js (Cloudflare Workers AI, free daily allowance).
+  const AIDIR = path.join(OUT, "ai-src"); fs.mkdirSync(AIDIR, { recursive: true });
+  try { await require("./ai-art.js").fill({ ROOT, AIDIR, STORIES, ART, load }); } catch (e) { console.log("art: AI drawings skipped:", e.message); }
   let made = 0, photos = 0, ai = 0, borrowed = 0; const used = {}, needs = [];
   // Generic AI illustrations that can stand in for a subject (no identifiable real place or person).
   const LIB = [
@@ -123,13 +126,14 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     // Recurring columns share one series image (assets/art/series/<name>.webp) until a story gets its own.
     const SERIES = [[/^wine-basics-/, "wine-series"], [/^golf-/, "golf-series"], [/^hike-/, "hike-series"], [/^baylor-.*(basketball|alabama|gonzaga|penn-state|tcu)/, "baylor-basketball"]];
     const ser = (SERIES.find(([re]) => re.test(s.id)) || [])[1], serFile = ser && path.join(ROOT, "assets/art/series", ser + ".webp");
-    const own = fs.existsSync(path.join(ROOT, "assets/art", s.id + ".webp")) || !serFile || !fs.existsSync(serFile) ? path.join(ROOT, "assets/art", s.id + ".webp") : serFile;
+    // Order: commissioned art, AI art drawn from the story's scene, series image, AI-drawn series image.
+    const own = [path.join(ROOT, "assets/art", s.id + ".webp"), path.join(AIDIR, s.id + ".webp"), serFile, ser && path.join(AIDIR, "series-" + ser + ".webp")].find(f => f && fs.existsSync(f)) || path.join(ROOT, "assets/art", s.id + ".webp");
     if (fs.existsSync(own)) {
       // Hand-made AI illustration: engrave it into the house style (its stamped logo corner is left out).
       try {
         const key = hash(ENGINE_VERSION, style, "own", fileHash(own));
         if (reuse(s.id, key)) continue;
-        await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = Object.assign(own === serFile ? { kind: "ai-engraving", style, lib: ser } : { kind: "ai-engraving", style }, { key }); ai++; }
+        await engraveSet(s.id, fs.readFileSync(own), style, { erase: [[0.8, 0.68, 0.2, 0.32]] }); manifest[s.id] = Object.assign(own === serFile || /series-/.test(own) ? { kind: "ai-engraving", style, lib: ser } : { kind: "ai-engraving", style }, { key }); ai++; }
       catch (e) { console.log("art: engraving failed for", s.id, e.message); }
       continue;
     }
