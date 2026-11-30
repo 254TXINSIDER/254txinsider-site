@@ -91,5 +91,6 @@ window.ART = {
   "hilton-waco-first-floor-remodel-state-filing": {"big":"$574K","label":"Hilton Waco first-floor remodel (state filing)"},
   "christmas-parades-tree-lightings-254-2026": {"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Downtown_Belton%2C_TX_IMG_2408.JPG/1920px-Downtown_Belton%2C_TX_IMG_2408.JPG","page":"https://commons.wikimedia.org/wiki/File:Downtown_Belton,_TX_IMG_2408.JPG","by":"Billy Hathorn","lic":"CC BY-SA 3.0","licUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
   "wine-basics-serving-temperature": { big: "SERVING TEMP", label: "Sip the 254 with Jake Ruse" },
+  "wine-basics-tempranillo": { big: "TEMPRANILLO", label: "Sip the 254 with Jake Ruse" },
   "hike-cedar-pollen-season": { big: "Cedar season", label: "Trails & Hiking" },
 };
