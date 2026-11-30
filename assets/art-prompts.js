@@ -107,5 +107,6 @@ window.ART_PROMPTS = {
   "junction-fitness-three-threads-temple-green-hollow": "A new metal and stone commercial building with roll-up doors in Temple, one side showing a gym with rowing machines and barbells, the other an embroidery shop with sewing machines.",
   "paw-retreat-dog-kennel-harker-heights-cedar-knob": "A new metal and stone dog kennel building with fenced outdoor play yards and shade trees on a hillside road in Harker Heights, dogs playing in the yard.",
   "south-temple-retail-center-blue-meadow-drive": "A long single-story shell retail strip center under construction in south Temple, empty storefront bays, fresh concrete parking and young trees on a clear day.",
-  "tesla-killeen-stan-schlueter-loop-filing": "Electricians seen from behind installing new electrical cabinets and conduit at the edge of a commercial parking lot along a Killeen loop road, clouds over the hills."
+  "tesla-killeen-stan-schlueter-loop-filing": "Electricians seen from behind installing new electrical cabinets and conduit at the edge of a commercial parking lot along a Killeen loop road, clouds over the hills.",
+  "254-ledger-no-1-who-makes-things-central-texas": "A wide view along an interstate corridor in Central Texas at dawn: a paperboard mill with stacks, a candy factory, a battery plant and a transformer plant spread across the prairie, rail lines and freight trucks between them."
 };

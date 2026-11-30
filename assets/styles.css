@@ -1064,3 +1064,29 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
 .author-box .ab-portrait { margin: 0; flex: 0 0 auto; text-align: center; }
 .author-box .ab-portrait img { width: 96px; height: 96px; display: block; }
 .author-box .ab-portrait figcaption { font-size: 10px; color: #6b7280; font-style: italic; max-width: 96px; line-height: 1.2; margin-top: 4px; }
+/* ===== The 254 Ledger ===== */
+.lg-h { font-family: var(--serif, Georgia, serif); color: #16243d; font-size: 26px; border-top: 3px double #16243d; padding-top: 12px; margin-top: 34px; }
+.lg-chart { margin: 22px 0; }
+.lg-chart figcaption { font-size: 12px; color: #6b7280; font-style: italic; margin-top: 6px; }
+.lg-table { overflow-x: auto; margin: 18px 0; }
+.lg-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.lg-table th { text-align: left; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: #b54c17; border-bottom: 2px solid #16243d; padding: 6px 8px; }
+.lg-table td { border-bottom: 1px solid #e5e1d8; padding: 7px 8px; vertical-align: top; }
+.lg-take { border-left: 3px solid #b54c17; padding: 4px 0 4px 18px; font-family: var(--serif, Georgia, serif); font-size: 20px; font-style: italic; color: #16243d; }
+.lg-method { font-size: 14px; color: #4a5568; border-top: 1px solid #16243d; padding-top: 12px; margin-top: 26px; }
+.lg-signoff { text-align: center; font-family: var(--serif, Georgia, serif); color: #16243d; border-top: 4px double #16243d; border-bottom: 1px solid #16243d; padding: 16px 8px; margin: 34px 0 10px; font-size: 17px; }
+.lg-signoff span { font-size: 13px; color: #6b7280; font-style: italic; }
+.lg-signup { border-top: 3px double #16243d; padding: 18px 0; margin: 26px 0; }
+.lg-signup h3 { font-family: var(--serif, Georgia, serif); margin: 4px 0 10px; color: #16243d; }
+.lg-signup form { display: flex; gap: 8px; flex-wrap: wrap; }
+.lg-signup input[type=email] { flex: 1; min-width: 220px; padding: 11px 12px; border: 1px solid #16243d; font-size: 16px; }
+.lg-signup .btn { background: #16243d; border-radius: 0; }
+.lg-k { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; color: #b54c17; margin: 0; display: block; }
+.lg-more { font-size: 15px; }
+.lg-home { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: center; margin-top: 26px; padding: 16px 0; border-top: 4px double #16243d; border-bottom: 1px solid #16243d; color: #16243d; text-decoration: none; }
+.lg-home img { width: 100%; height: auto; display: block; }
+.lg-home b { display: block; font-family: var(--serif, Georgia, serif); font-size: 28px; line-height: 1.15; margin: 6px 0 8px; }
+.lg-home .lg-d { display: block; color: #4a5568; font-size: 16px; }
+.lg-home .lg-by { display: block; margin-top: 8px; color: #b54c17; font-size: 14px; }
+.lg-home:hover b { color: #b54c17; }
+@media (max-width: 760px) { .lg-home { grid-template-columns: 1fr; } .lg-home b { font-size: 23px; } .lg-take { font-size: 18px; } }
