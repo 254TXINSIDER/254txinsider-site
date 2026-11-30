@@ -93,4 +93,5 @@ window.ART = {
   "wine-basics-serving-temperature": { big: "SERVING TEMP", label: "Sip the 254 with Jake Ruse" },
   "wine-basics-tempranillo": { big: "TEMPRANILLO", label: "Sip the 254 with Jake Ruse" },
   "hike-cedar-pollen-season": { big: "Cedar season", label: "Trails & Hiking" },
+  "golf-which-club-find-your-yardages": { big: "Know Your Yardages", label: "Golf in the 254" },
 };
