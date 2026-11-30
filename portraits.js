@@ -56,7 +56,7 @@ async function portrait(p, photoBuf, size = 800) {
   if (lines) full = await sharp(full).composite([{ input: lines }]).png().toBuffer();
   const webp = await sharp(full).webp({ quality: 86 }).toBuffer();
   // Small circular profile icon (240px), cropped on the face.
-  const ic = 240, face = await sharp(full).extract({ left: Math.round(W * 0.14), top: Math.round(H * (symbolic ? 0.24 : 0.06)), width: Math.round(W * 0.72), height: Math.round(W * 0.72) }).resize(ic, ic).toBuffer();
+  const ic = 240, face = await sharp(full).extract({ left: Math.round(W * (symbolic ? 0.14 : 0.08)), top: Math.round(H * (symbolic ? 0.24 : 0.12)), width: Math.round(W * (symbolic ? 0.72 : 0.84)), height: Math.round(W * (symbolic ? 0.72 : 0.84)) }).resize(ic, ic).toBuffer();
   const ring = k.ring || INK;
   const icon = await sharp(face).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ic}" height="${ic}"><defs><mask id="m"><rect width="${ic}" height="${ic}" fill="#fff"/><circle cx="${ic / 2}" cy="${ic / 2}" r="${ic / 2 - 3}" fill="#000"/></mask></defs><rect width="${ic}" height="${ic}" fill="#fff" mask="url(#m)"/><circle cx="${ic / 2}" cy="${ic / 2}" r="${ic / 2 - 4}" fill="none" stroke="${ring}" stroke-width="3"/></svg>`) }]).webp({ quality: 84 }).toBuffer();
   return { webp, icon, symbolic };

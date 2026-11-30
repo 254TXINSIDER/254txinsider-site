@@ -1061,3 +1061,6 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
 .row.pic { grid-template-columns: 1fr 224px; }
 .row-side { width: 224px; }
 @media (max-width: 760px) { .row.pic { grid-template-columns: 1fr 46%; } .row-side { width: 100%; } }
+.author-box .ab-portrait { margin: 0; flex: 0 0 auto; text-align: center; }
+.author-box .ab-portrait img { width: 96px; height: 96px; display: block; }
+.author-box .ab-portrait figcaption { font-size: 10px; color: #6b7280; font-style: italic; max-width: 96px; line-height: 1.2; margin-top: 4px; }
