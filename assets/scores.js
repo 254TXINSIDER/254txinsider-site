@@ -4,7 +4,7 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "sports": [
     {
       "k": "football",
@@ -12,7 +12,7 @@ window.SCORES = {
       "g": "Boys",
       "season": "August to December",
       "status": "playoffs",
-      "note": "UIL regional finals (4A, 3A, 2A) and six-man state semifinals are Friday, Dec. 4, at 7 p.m. UMHB plays at Wisconsin-Whitewater Dec. 5 at noon Central in the D-III third round. No. 2 seed Tarleton State hosts Montana Dec. 5 in the FCS second round. Baylor finished 6-6 after a 30-27 loss at Houston.",
+      "note": "UIL regional finals (4A, 3A, 2A) and six-man state semifinals are Friday, Dec. 4, at 7 p.m. UMHB plays at Wisconsin-Whitewater Dec. 5 at noon Central in the D-III third round. No. 2 seed Tarleton State hosts Montana Dec. 5 in the FCS second round. Baylor finished 6-6 after a 30-27 loss at Houston and named UTSA's Jeff Traylor head coach Nov. 29; bowl picks are Dec. 6.",
       "tracker": {
         "round": "Regional finals and six-man state semifinals, Friday, Dec. 4",
         "next": "All five games kick off at 7 p.m. Friday, Dec. 4 (Dave Campbell's, Tyler Morning Telegraph, AP pairings)",
@@ -347,7 +347,7 @@ window.SCORES = {
       "g": "Girls",
       "season": "August to November",
       "status": "season",
-      "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-10) learns its NCAA Tournament draw on the Selection Show Sunday, Nov. 29, at 5 p.m. Central.",
+      "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-10) is a No. 5 seed in the NCAA Tournament and opens against Eastern Kentucky Friday, Dec. 4, at 3:30 p.m. Central in West Lafayette, Ind.",
       "games": [
         {
           "d": "2026-11-27",
@@ -407,7 +407,17 @@ window.SCORES = {
           "where": "Curtis Culwell Center, Garland"
         }
       ],
-      "up": []
+      "up": [
+        {
+          "d": "2026-12-04",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Eastern Kentucky",
+          "time": "3:30 p.m.",
+          "where": "West Lafayette, Ind.",
+          "note": "NCAA first round; ESPN+"
+        }
+      ]
     },
     {
       "k": "basketball-boys",
@@ -497,29 +507,20 @@ window.SCORES = {
       ],
       "up": [
         {
-          "d": "2026-11-29",
-          "lv": "College",
-          "t1": "UMHB",
-          "t2": "Texas Lutheran",
-          "time": "2 p.m.",
-          "where": "Seguin"
-        },
-        {
-          "d": "2026-11-29",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "t2": "Texas Southern",
-          "time": "3 p.m.",
-          "where": "H&PE Arena, Houston",
-          "note": "ESPN+"
-        },
-        {
           "d": "2026-11-30",
           "lv": "College",
           "t1": "UMHB",
           "t2": "Hendrix",
           "time": "6 p.m.",
           "where": "Mayborn Campus Center, Belton"
+        },
+        {
+          "d": "2026-12-05",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Memphis",
+          "time": "11 a.m.",
+          "where": "Check Baylor Athletics for site"
         }
       ]
     },

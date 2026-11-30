@@ -2,6 +2,12 @@
 // One or two plain sentences describing what to draw: the subject of the story, set in Central Texas.
 // Generic people only, no real people, no text, no logos, no cowboy cliches. The morning news task adds one per story that has no picture.
 window.ART_PROMPTS = {
+  "baylor-hires-jeff-traylor-head-football-coach": "A college football stadium on the bank of a wide Texas river at dusk, stadium lights on, an empty green field with plain end zones, a coach seen from behind standing at midfield.",
+  "baylor-volleyball-no-5-seed-ncaa-eastern-kentucky": "A college volleyball match in a packed arena, a player seen from behind leaping to spike over the net, plain uniforms with no lettering.",
+  "gas-prices-waco-below-3-killeen-temple-nov-30": "A Central Texas gas station on a highway frontage road at sunset, a driver seen from the side filling a pickup truck, an empty price sign with no numbers.",
+  "ctcog-section-8-housing-voucher-waiting-list-dec-3": "A row of modest single-story duplex homes on a quiet Central Texas street with live oaks, a family seen from behind carrying a folder of papers up the walk.",
+  "seventh-james-student-housing-waco-59-million": "A seven-story student apartment building under construction near a college campus in Waco, tower crane overhead, an older brick church steeple nearby, students walking on the sidewalk.",
+  "autonation-waco-chevrolet-service-shop-renovation": "A car dealership service shop in Waco with open bay doors, mechanics seen from behind working under a lifted pickup, new ceiling lights and exhaust ducts overhead.",
   "series:wine-series": "A Hill Country tasting room counter with four glasses of wine in a flight, an uncorked bottle, vineyard rows and limestone hills through a large window.",
   "series:golf-series": "A golfer seen from behind on a Central Texas fairway in morning light, live oaks along the edge, a flag on a distant green.",
   "series:hike-series": "A hiker with a light pack on a limestone trail above a Central Texas lake, cedar and oak trees, low winter sun.",
