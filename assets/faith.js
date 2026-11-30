@@ -902,6 +902,57 @@ window.FAITH = {
 "today": "Most of us know what it is to wait for the water to go down, whether after a flood on the Brazos or a hard season at home or work. Genesis 8 reminds us that God has not forgotten us in the waiting. And every planting and harvest across Central Texas is a quiet reminder that he keeps his word.",
 "prayer": "Lord God, thank you for remembering me, even when I feel alone and the waiting seems long. Thank you that you are faithful to bring every storm to an end. Give me patience to watch for your signs and wisdom not to rush ahead of you. When you bring me through, help me answer first with thanks and worship, like Noah did. Thank you for the steady gift of seedtime and harvest, day and night. Help me trust your promises. In Jesus' name, amen.",
 "next": "Genesis 9"
+},
+{
+"id": "genesis-9",
+"book": "Genesis",
+"ch": 9,
+"date": "2026-11-30",
+"title": "Genesis 9: The Rainbow Promise",
+"dek": "Genesis 9 in the King James Version, God's covenant with Noah, the sign of the rainbow, what it means, and a short prayer.",
+"key": "Genesis 9:13",
+"v": [
+"And God blessed Noah and his sons, and said unto them, Be fruitful, and multiply, and replenish the earth.",
+"And the fear of you and the dread of you shall be upon every beast of the earth, and upon every fowl of the air, upon all that moveth upon the earth, and upon all the fishes of the sea; into your hand are they delivered.",
+"Every moving thing that liveth shall be meat for you; even as the green herb have I given you all things.",
+"But flesh with the life thereof, which is the blood thereof, shall ye not eat.",
+"And surely your blood of your lives will I require; at the hand of every beast will I require it, and at the hand of man; at the hand of every man’s brother will I require the life of man.",
+"Whoso sheddeth man’s blood, by man shall his blood be shed: for in the image of God made he man.",
+"And you, be ye fruitful, and multiply; bring forth abundantly in the earth, and multiply therein.",
+"And God spake unto Noah, and to his sons with him, saying,",
+"And I, behold, I establish my covenant with you, and with your seed after you;",
+"And with every living creature that is with you, of the fowl, of the cattle, and of every beast of the earth with you; from all that go out of the ark, to every beast of the earth.",
+"And I will establish my covenant with you; neither shall all flesh be cut off any more by the waters of a flood; neither shall there any more be a flood to destroy the earth.",
+"And God said, This is the token of the covenant which I make between me and you and every living creature that is with you, for perpetual generations:",
+"I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.",
+"And it shall come to pass, when I bring a cloud over the earth, that the bow shall be seen in the cloud:",
+"And I will remember my covenant, which is between me and you and every living creature of all flesh; and the waters shall no more become a flood to destroy all flesh.",
+"And the bow shall be in the cloud; and I will look upon it, that I may remember the everlasting covenant between God and every living creature of all flesh that is upon the earth.",
+"And God said unto Noah, This is the token of the covenant, which I have established between me and all flesh that is upon the earth.",
+"And the sons of Noah, that went forth of the ark, were Shem, and Ham, and Japheth: and Ham is the father of Canaan.",
+"These are the three sons of Noah: and of them was the whole earth overspread.",
+"And Noah began to be an husbandman, and he planted a vineyard:",
+"And he drank of the wine, and was drunken; and he was uncovered within his tent.",
+"And Ham, the father of Canaan, saw the nakedness of his father, and told his two brethren without.",
+"And Shem and Japheth took a garment, and laid it upon both their shoulders, and went backward, and covered the nakedness of their father; and their faces were backward, and they saw not their father’s nakedness.",
+"And Noah awoke from his wine, and knew what his younger son had done unto him.",
+"And he said, Cursed be Canaan; a servant of servants shall he be unto his brethren.",
+"And he said, Blessed be the LORD God of Shem; and Canaan shall be his servant.",
+"God shall enlarge Japheth, and he shall dwell in the tents of Shem; and Canaan shall be his servant.",
+"And Noah lived after the flood three hundred and fifty years.",
+"And all the days of Noah were nine hundred and fifty years: and he died."
+],
+"sum": "God blesses Noah and his sons, gives them new instructions for life after the flood, and makes a covenant never again to destroy the earth by a flood, with the rainbow as its sign. The chapter ends with Noah's drunkenness, the response of his three sons, and Noah's death at 950 years old.",
+"mean": [
+"The chapter opens with a blessing that echoes the very beginning. Just as God told Adam and Eve to be fruitful and multiply, he now says the same to Noah and his sons. The world has been washed, and God is starting again with this family. Life after the flood is a fresh start, but it is still God's world and God's gift.",
+"God also gives new rules. People may now eat animals as well as plants, but they are not to eat meat with its blood, because blood stands for life and life belongs to God. Then comes a serious word in verses 5 and 6: human life is precious, and whoever takes it must answer for it, \"for in the image of God made he man.\" Every person carries God's image, and that is why every life matters.",
+"The heart of the chapter is the covenant. God promises Noah, his descendants and every living creature that a flood will never again destroy the earth. Notice that God makes this promise on his own. Noah does not have to earn it. God sets his bow in the cloud as the sign, and he says that when he sees it, he will remember. Christians across many traditions see the rainbow as a picture of God's faithful mercy, and the first of several covenants that point ahead to the new covenant in Jesus.",
+"The ending is sad and honest. Noah plants a vineyard, drinks too much wine, and lies uncovered in his tent. His son Ham sees him and tells his brothers, while Shem and Japheth walk in backward and cover their father with a garment. Even a righteous man like Noah stumbles, and the flood did not take away the sin in the human heart. Scholars and traditions differ on exactly what Ham did wrong, but the contrast is clear: two sons protect their father's dignity, and one does not.",
+"Noah then speaks a curse on Canaan, Ham's son, and blessings on Shem and Japheth. In the past, some people twisted these verses to defend slavery and racism. Christian churches today widely reject that reading as a serious misuse of Scripture. The curse names Canaan, not Ham's other sons, and it looks ahead to Israel's later history with the Canaanites. The chapter closes simply: Noah lived 350 years after the flood and died at 950."
+],
+"today": "After a spring storm rolls through Central Texas, a rainbow over the fields or the lake can stop you in your tracks. Genesis 9 says that sign is a promise from a faithful God. It is also a reminder to treat every person with dignity, because each one carries his image, and to cover others' failures with grace instead of spreading them.",
+"prayer": "Lord God, thank you for your promises that do not depend on me. When I see a rainbow, help me remember that you are faithful and merciful. Teach me to value every life, because each person is made in your image. When others fall, give me the heart of Shem and Japheth, to cover them with kindness instead of exposing their shame. And when I stumble, thank you for your grace that lifts me up again. In Jesus' name, amen.",
+"next": "Genesis 10"
 }
 ]
 };
