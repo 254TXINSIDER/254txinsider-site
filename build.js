@@ -27,8 +27,10 @@ const TODAY_CT = process.env.PREVIEW_DATE || new Date().toLocaleDateString("en-C
 // Sections, guides and stories below are removed and their old addresses redirect to the homepage.
 const CUT_CATS = ["sports", "things-to-do", "education", "we-the-people"];
 const CUT_PATHS = ["sports", "scoreboard", "youth-sports", "education", "school-calendars", "things-to-do", "christmas-lights", "trails", "parks", "dog-parks", "swimming", "golf", "visit-waco", "stay", "arts", "churches", "daily-bible", "child-care", "food-help", "holiday-hours", "weather", "traffic", "right-now", "city-services", "we-the-people", "moving-to-fort-hood", "sip-the-254", "home-pros", "downloads"];
+// Stories taken down in the Dec. 1, 2026 originality review (retold another outlet's reporting); each redirects to the closest page.
+const REMOVED_STORIES = {"killeen-council-gonzalez-resigns-district-1":"/local-government/","copperas-cove-place-7-runoff-withdrawal":"/local-government/","waco-historic-church-2nd-and-clay-venue":"/","waco-closures-jakes-tea-house-milk-bottle-nicolas-matthew":"/coming-to-the-254/","mclennan-county-travis-letter-plaque-courthouse":"/","klean-kuts-n-kicks-killeen-barbershop-sneaker-restoration":"/","uss-doris-miller-navy-no-plans-rename-keel-dec-5":"/","wolfs-auto-repair-riesel-fire-still-open":"/","nidal-hasan-stay-hearing-nov-30-dec-3-execution":"/news/nidal-hasan-execution-stay-killeen-isd-closed-dec-3/","killeen-impact-fees-update-developers-push-back":"/news/killeen-water-wastewater-impact-fees-dec-8-vote/","temple-sales-tax-november-2026-up-17-percent-killeen":"/","queen-hair-salon-copperas-cove-drame-sisters":"/coming-to-the-254/","killeen-cove-heights-business-roundup-nov-2026":"/coming-to-the-254/","bell-county-councils-roundup-nov-20":"/local-government/","waco-school-leaders-legislature-wish-list":"/"};
 const CUT_STORIES = sandbox.window.STORIES.filter(s => CUT_CATS.includes(s.cat)).map(s => s.id);
-const ALL = sandbox.window.STORIES.filter(s => !CUT_CATS.includes(s.cat)).filter(s => !s.date || s.date <= TODAY_CT).slice().sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+const ALL = sandbox.window.STORIES.filter(s => !CUT_CATS.includes(s.cat) && !REMOVED_STORIES[s.id]).filter(s => !s.date || s.date <= TODAY_CT).slice().sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
 const hasArt = id => fs.existsSync(path.join(ROOT, "assets/art", id + ".webp"));
 // Generated art from art.js (photos with credits and graphic cards) lives in .art-cache
 const ACACHE = path.join(ROOT, ".art-cache");
@@ -2158,7 +2160,7 @@ pages[INDEXNOW_KEY + ".txt"] = INDEXNOW_KEY;
   for (const f of Object.keys(pages)) if (cut(f)) delete pages[f];
   pages["sitemap.xml"] = pages["sitemap.xml"].replace(/<url><loc>([^<]+)<\/loc>.*?<\/url>\n?/g, (m, u) => cut(u.replace(SITE + "/", "")) ? "" : m);
   pages["llms.txt"] = pages["llms.txt"].split("\n").filter(l => !CUT_PATHS.some(p => l.includes(SITE + "/" + p + "/"))).join("\n");
-  pages["_redirects"] += CUT_PATHS.map(p => `/${p} / 301\n/${p}/* / 301`).join("\n") + "\n" + CUT_STORIES.map(id => `/news/${id}/ / 301`).join("\n") + "\n";
+  pages["_redirects"] += CUT_PATHS.map(p => `/${p} / 301\n/${p}/* / 301`).join("\n") + "\n" + CUT_STORIES.map(id => `/news/${id}/ / 301`).join("\n") + "\n" + Object.entries(REMOVED_STORIES).map(([id, to]) => `/news/${id}/ ${to} 301`).join("\n") + "\n";
   for (const k of Object.keys(GUIDES)) if (CUT_PATHS.some(p => GUIDES[k].url.startsWith("/" + p + "/"))) delete GUIDES[k];
 }
 // ---------- SEO / AEO / GEO check: runs on every build ----------
