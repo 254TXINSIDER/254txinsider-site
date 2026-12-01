@@ -1226,7 +1226,7 @@ const breakingBar = () => BR.on && BR.text && Date.parse(BR.until) > Date.now() 
 // ---------- Navigation groups + Advertise ----------
 const NAV_MAIN = ["latest", "business", "growth", "real-estate", "markets", "government"];
 const NAV_GROUPS = [
-  ["Business & Growth", [["Coming to the 254", "/coming-to-the-254/"], ["Biggest Projects of 2026", "/biggest-projects-2026/"], ["254 Incentive Tracker", "/incentives/"], ["Bell County Development Tracker", "/development-tracker/"], ["The 254 Ledger", "/letters/"], ["Top 254 Companies", "/top-companies/"], ["Largest Employers", "/largest-employers/"], ["Jobs & Who's Hiring", "/jobs/"], ["Commercial Projects", "/build/"]]],
+  ["Business & Growth", [["Coming to the 254", "/coming-to-the-254/"], ["Biggest Projects of 2026", "/biggest-projects-2026/"], ["254 Incentive Tracker", "/incentives/"], ["Development Tracker", "/development-tracker/"], ["The 254 Ledger", "/letters/"], ["Top 254 Companies", "/top-companies/"], ["Largest Employers", "/largest-employers/"], ["Jobs & Who's Hiring", "/jobs/"], ["Commercial Projects", "/build/"]]],
   ["Data & Government", [["254 Housing Dashboard", "/real-estate/"], ["Markets & Rates", "/markets/"], ["Who Runs the 254", "/local-government/"], ["Search", "/search/"]]],
   ["About", [["Send a Confidential Tip", "/tips/"], ["Podcast", "/podcast/"], ["Editorial Standards", "/standards/"], ["Advertise", "/advertise/"], ["Contact", "/contact/"]]]
 ];
