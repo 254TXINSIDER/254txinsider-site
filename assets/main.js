@@ -227,7 +227,7 @@ document.addEventListener("click", function (e) {
     var big = a.filter(function (x) { return /Warning/.test(x[0]) || x[2] === "Extreme" || x[2] === "Severe"; });
     if (!big.length) return;
     var names = []; big.forEach(function (x) { if (names.indexOf(x[0]) < 0) names.push(x[0]); });
-    banner.innerHTML = "⚠️ National Weather Service: " + esc(names.join(", ")) + " in effect for parts of the 254. <a href=\"/weather/\">Details →</a>";
+    banner.innerHTML = "⚠️ National Weather Service: " + esc(names.join(", ")) + " in effect for parts of the 254. <a href=\"https://www.weather.gov/fwd/\" target=\"_blank\" rel=\"noopener\">Details →</a>";
     banner.hidden = false;
   }).catch(function () {});
   // Topbar mini: Temple temp
