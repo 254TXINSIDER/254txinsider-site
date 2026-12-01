@@ -1090,3 +1090,4 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
 .lg-home .lg-by { display: block; margin-top: 8px; color: #b54c17; font-size: 14px; }
 .lg-home:hover b { color: #b54c17; }
 @media (max-width: 760px) { .lg-home { grid-template-columns: 1fr; } .lg-home b { font-size: 23px; } .lg-take { font-size: 18px; } }
+.sc-table td small{display:block;font-weight:400;color:#666;font-size:12px;margin-top:2px}.sc-table tbody th small+small{margin-top:4px}
