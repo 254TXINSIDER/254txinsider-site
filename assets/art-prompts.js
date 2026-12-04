@@ -127,5 +127,9 @@ window.ART_PROMPTS = {
   "aspen-custom-trailers-waco-7-million-manufacturing-building": "A long metal manufacturing building in a Central Texas industrial park with a heavy haul flatbed trailer parked out front, a welder seen from behind working inside an open bay door.",
   "killeen-edc-tamuct-forge-renovation-3-million": "A modern university building on a Central Texas campus being renovated, workers seen from behind installing ductwork and lighting inside a bright open maker space with workbenches.",
   "waco-medical-office-2500-ambassador-drive-5-million": "A new one-story medical office building under construction on a quiet Waco street, brick and glass front, framing visible on one side, live oaks nearby.",
-  "whataburger-belton-307-i-35-2-million": "A new fast food restaurant building with a drive-thru lane going up beside a busy Texas interstate frontage road, construction workers seen from behind, no signs or logos."
+  "whataburger-belton-307-i-35-2-million": "A new fast food restaurant building with a drive-thru lane going up beside a busy Texas interstate frontage road, construction workers seen from behind, no signs or logos.",
+  "barrons-branch-park-waco-55-million-state-filing": "A wide riverfront park under construction beside the Brazos River in Waco, graded lawns, young trees and curving walking paths, a historic suspension bridge in the distance, workers seen from behind.",
+  "austin-retina-associates-waco-8-million-eye-care-center": "A new one-story brick and glass medical clinic building going up on a Waco commercial street, steel framing on one side, live oaks and a parking lot in front.",
+  "waco-fire-station-8-cobbs-drive-6-million": "A new single-story fire station with tall open apparatus bay doors under construction in a Waco neighborhood near a lake, a fire engine parked out front, no signs or lettering.",
+  "panda-express-waco-1135-n-loop-340-2-million": "A small new fast food restaurant building with a drive-thru lane going up beside a busy Texas loop highway frontage road, workers seen from behind, no signs or logos."
 };
