@@ -131,5 +131,9 @@ window.ART_PROMPTS = {
   "barrons-branch-park-waco-55-million-state-filing": "A wide riverfront park under construction beside the Brazos River in Waco, graded lawns, young trees and curving walking paths, a historic suspension bridge in the distance, workers seen from behind.",
   "austin-retina-associates-waco-8-million-eye-care-center": "A new one-story brick and glass medical clinic building going up on a Waco commercial street, steel framing on one side, live oaks and a parking lot in front.",
   "waco-fire-station-8-cobbs-drive-6-million": "A new single-story fire station with tall open apparatus bay doors under construction in a Waco neighborhood near a lake, a fire engine parked out front, no signs or lettering.",
-  "panda-express-waco-1135-n-loop-340-2-million": "A small new fast food restaurant building with a drive-thru lane going up beside a busy Texas loop highway frontage road, workers seen from behind, no signs or logos."
+  "panda-express-waco-1135-n-loop-340-2-million": "A small new fast food restaurant building with a drive-thru lane going up beside a busy Texas loop highway frontage road, workers seen from behind, no signs or logos.",
+  "the-rider-stephenville-45-million-student-housing": "A five-story apartment building with a parking garage under construction on a small-town Texas college street, cranes and scaffolding, live oaks along the sidewalk, workers seen from behind.",
+  "gatesville-terrace-apartments-7-8-million-highway-36": "A three-story apartment building with wood framing going up beside a rural Texas highway bypass, open pasture and mesquite trees behind it, workers seen from behind.",
+  "nick-and-moes-stephenville-3-7-million-highway-108": "A new convenience store with a fuel canopy and pumps being built beside a two-lane Texas highway outside a small town, pasture and a windmill in the distance, no signs or logos.",
+  "state-farm-killeen-4572-rosewood-drive-2-million": "A small new single-story brick office building with a glass storefront going up on a suburban Killeen street, a parking lot in front and young trees, no signs or logos."
 };
