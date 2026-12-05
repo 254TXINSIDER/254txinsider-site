@@ -97,11 +97,52 @@ async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this pic
   fs.writeFileSync(out, img);
   return out;
 }
-module.exports = { card };
+// Facebook "band" card (Jake, Dec. 5, 2026): picture on top, solid navy band below with a burnt-orange
+// category pill and a big white headline, footer "Full story: link in the first comment" + nameplate.
+// Picture = --art (Jake's own photo, engraved or as-is) or the story's engraving; with neither, the band fills the card.
+async function bandCard({ id, hook, kicker, art, raw, foot = "Full story: link in the first comment", out }) {
+  const W = 1080, H = 1350, NAVY = "#16243d", ORANGE = "#b54c17";
+  const artFile = art || path.join(CACHE, id + ".webp"), hasArt = fs.existsSync(artFile);
+  const man = fs.existsSync(path.join(CACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(CACHE, "manifest.json"), "utf8")) : {};
+  const info = man[id] || {};
+  const label = art ? (raw ? "Photo by 254 Texas Insider" : "Engraved from a 254 Texas Insider photo")
+    : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider";
+  const PH = hasArt ? 640 : 0, bandY = PH;
+  let svg = `<rect x="0" y="${bandY}" width="${W}" height="${H - bandY}" fill="${NAVY}"/>`;
+  if (hasArt) svg += `<rect x="0" y="${bandY}" width="${W}" height="8" fill="${ORANGE}"/>`;
+  let y = bandY + (hasArt ? 70 : 150);
+  if (!hasArt) { svg += text(F.serifB, "254 TEXAS INSIDER", W / 2, 110, 54, "#fff", "middle", 1) + rule(60, 140, W - 60, 1.5, "#fff"); }
+  const kick = (kicker || "BUSINESS").toUpperCase();
+  const kw = width(F.capB, kick, 30, 4) + 44;
+  svg += `<rect x="60" y="${y}" width="${kw}" height="50" rx="6" fill="${ORANGE}"/>` + text(F.capB, kick, 82, y + 37, 30, "#fff", "start", 4);
+  y += 50 + 24;
+  const footY = H - 110, room = footY - 40 - y;
+  let h = fitLines(F.serifB, hook, hasArt ? 84 : 104, 960, hasArt ? 4 : 6, 48);
+  for (let sz = h.size; h.size * h.lines.length * 1.12 > room && sz > 48; sz -= 4) h = fitLines(F.serifB, hook, sz, 960, 6, 48);
+  if (h.size * h.lines.length * 1.12 > room || h.lines.some(l => width(F.serifB, l, h.size) > 960)) throw new Error("Headline too long for the band card: shorten it");
+  h.lines.forEach((l, i) => svg += text(F.serifB, l, 60, y + h.size * (i + 1) * 1.12, h.size, "#fff"));
+  svg += rule(60, footY, W - 60, 1.5, "#8a96ab");
+  svg += text(F.serif, foot, 60, footY + 58, 30, "#c9d1de");
+  svg += text(F.capB, "254 TEXAS INSIDER", W - 60, footY + 58, 34, "#fff", "end", 2);
+  const base = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fff"/>${svg}</svg>`;
+  const layers = [];
+  if (hasArt) {
+    const artBuf = await sharp(artFile).resize(W, PH, { fit: "cover" }).toBuffer();
+    layers.push({ input: artBuf, left: 0, top: 0 });
+    // art label on the picture (never removed)
+    const lab = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${PH}"><rect x="${W - 60 - width(F.serifI, label, 19) - 24}" y="${PH - 44}" width="${width(F.serifI, label, 19) + 24}" height="32" rx="4" fill="#fff" fill-opacity="0.85"/>${text(F.serifI, label, W - 72, PH - 22, 19, MUTED, "end")}</svg>`;
+    layers.push({ input: Buffer.from(lab), left: 0, top: 0 });
+  }
+  const img = await sharp(Buffer.from(base)).composite(layers).flatten({ background: "#fff" }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  fs.writeFileSync(out, img);
+  return out;
+}
+module.exports = { card, bandCard };
 
 if (require.main === module) {
   const a = process.argv.slice(2), o = {};
   for (let i = 0; i < a.length; i++) { if (a[i].startsWith("--")) { const k = a[i].slice(2); if (a[i + 1] && !a[i + 1].startsWith("--")) o[k] = a[++i]; else o[k] = true; } }
-  if (!o.id || !o.hook || !o.out) { console.log("usage: node social-cards.js --id <story-id> --format fb|ig|story --hook \"...\" [--kicker] [--sub] [--cta] [--tap] [--swipe] [--art] --out file.jpg"); process.exit(1); }
-  card(o).then(f => console.log("wrote", f)).catch(e => { console.error("social-cards:", e.message); process.exit(1); });
+  if (!o.id || !o.hook || !o.out) { console.log("usage: node social-cards.js --id <story-id> --format fb|fbband|ig|story --hook \"...\" [--kicker] [--sub] [--cta] [--tap] [--swipe] [--art] [--raw] --out file.jpg"); process.exit(1); }
+  (o.format === "fbband" ? bandCard(o) : card(o)).then(f => console.log("wrote", f)).catch(e => { console.error("social-cards:", e.message); process.exit(1); });
 }
