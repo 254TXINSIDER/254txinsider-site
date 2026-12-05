@@ -1,0 +1,181 @@
+{
+ "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider.",
+ "items": [
+  {
+   "file": "art-library/temple/temple-college.jpg",
+   "city": "Temple",
+   "place": "Temple College campus",
+   "use_for": "Temple College, college, campus, workforce training, higher education",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-water-tower.jpg",
+   "city": "Temple",
+   "place": "Temple water tower",
+   "use_for": "water, water rates, utilities, city of Temple, general Temple growth (vertical image)",
+   "size": [
+    1024,
+    1536
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-city-sign.jpg",
+   "city": "Temple",
+   "place": "City of Temple entry sign",
+   "use_for": "general Temple news, city of Temple, growth, sales tax, new business in Temple",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/downtown-temple.jpg",
+   "city": "Temple",
+   "place": "Downtown Temple street view",
+   "use_for": "downtown Temple, Main Street businesses, restaurants or shops downtown, downtown redevelopment, real estate",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/meta-temple-data-center.jpg",
+   "city": "Temple",
+   "place": "Meta Temple data center",
+   "use_for": "Meta data center in Temple, data centers, tech investment, power and water for data centers",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/mclane-company.jpg",
+   "city": "Temple",
+   "place": "McLane Company headquarters",
+   "use_for": "McLane Company, distribution, logistics, major employers",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/baylor-scott-white-temple.jpg",
+   "city": "Temple",
+   "place": "Baylor Scott & White Medical Center, Temple",
+   "use_for": "Baylor Scott & White, hospital, health care jobs, medical expansions",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/wilsonart-wilson-center.jpg",
+   "city": "Temple",
+   "place": "Wilsonart Wilson Center",
+   "use_for": "Wilsonart, manufacturing, major employers",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-city-hall-annex.jpg",
+   "city": "Temple",
+   "place": "Temple City Hall Annex",
+   "use_for": "city budget, city services, permits, development services",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/bell-county-annex.jpg",
+   "city": "Temple",
+   "place": "Bell County Annex",
+   "use_for": "Bell County government, county budget, appraisal, county votes that move money",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-isd-admin.jpg",
+   "city": "Temple",
+   "place": "Temple ISD Administration Building, Santa Fe Plaza",
+   "use_for": "Temple ISD budget, bonds, tax rate (money only; schools are off the site otherwise)",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-edc-santa-fe-plaza.jpg",
+   "city": "Temple",
+   "place": "Temple Economic Development Corporation, Santa Fe Plaza",
+   "use_for": "Temple EDC, incentives, industrial park, economic development deals, Synergy Park",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-public-library.jpg",
+   "city": "Temple",
+   "place": "Temple Public Library",
+   "use_for": "library budget or building projects",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-city-hall.jpg",
+   "city": "Temple",
+   "place": "Temple City Hall",
+   "use_for": "Temple city council votes, tax rate, budget, zoning, abatements",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-police.jpg",
+   "city": "Temple",
+   "place": "Temple Police building",
+   "use_for": "police budget or building projects only (never crime)",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-fire-central.jpg",
+   "city": "Temple",
+   "place": "Temple Fire Department Central Station",
+   "use_for": "fire station projects, fire budget",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  }
+ ]
+}

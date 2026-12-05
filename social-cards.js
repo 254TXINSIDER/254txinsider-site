@@ -49,7 +49,7 @@ function masthead(W, y) {
 }
 const ART_LABEL = { "ai-engraving": "AI-generated illustration, engraved by 254 Texas Insider", "photo-engraving": "Engraved from a licensed file photo", engraving: "Editorial illustration", photo: "File photo" };
 
-async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this picture", swipe, art, out }) {
+async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this picture", swipe, art, label: labelOverride, out }) {
   const W = 1080, H = format === "story" ? 1920 : 1350;
   const man = fs.existsSync(path.join(CACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(CACHE, "manifest.json"), "utf8")) : {};
   const artFile = art || path.join(CACHE, id + ".webp");
@@ -57,6 +57,7 @@ async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this pic
   const info = man[id] || {};
   let label = info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider";
   if (info.kind === "photo-engraving" && info.by) label = `Engraved from a file photo by ${info.by}${info.lic ? ", " + info.lic : ""}`;
+  if (labelOverride) label = labelOverride;
   const AW = 1080, AH = 608; // 16:9 engraving band, edge to edge on white paper
   let svg = "", artY;
   const kick = (kicker || "").toUpperCase();
@@ -100,13 +101,13 @@ async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this pic
 // Facebook "band" card (Jake, Dec. 5, 2026): picture on top, solid navy band below with a burnt-orange
 // category pill and a big white headline, footer "Full story: link in the first comment" + nameplate.
 // Picture = --art (Jake's own photo, engraved or as-is) or the story's engraving; with neither, the band fills the card.
-async function bandCard({ id, hook, kicker, art, raw, foot = "Full story: link in the first comment", out }) {
+async function bandCard({ id, hook, kicker, art, raw, label: labelOverride, foot = "Full story: link in the first comment", out }) {
   const W = 1080, H = 1350, NAVY = "#16243d", ORANGE = "#b54c17";
   const artFile = art || path.join(CACHE, id + ".webp"), hasArt = fs.existsSync(artFile);
   const man = fs.existsSync(path.join(CACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(CACHE, "manifest.json"), "utf8")) : {};
   const info = man[id] || {};
-  const label = art ? (raw ? "Photo by 254 Texas Insider" : "Engraved from a 254 Texas Insider photo")
-    : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider";
+  const label = labelOverride || (art ? (raw ? "Photo by 254 Texas Insider" : "Engraved from a 254 Texas Insider photo")
+    : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider");
   const PH = hasArt ? 640 : 0, bandY = PH;
   let svg = `<rect x="0" y="${bandY}" width="${W}" height="${H - bandY}" fill="${NAVY}"/>`;
   if (hasArt) svg += `<rect x="0" y="${bandY}" width="${W}" height="8" fill="${ORANGE}"/>`;
@@ -143,6 +144,6 @@ module.exports = { card, bandCard };
 if (require.main === module) {
   const a = process.argv.slice(2), o = {};
   for (let i = 0; i < a.length; i++) { if (a[i].startsWith("--")) { const k = a[i].slice(2); if (a[i + 1] && !a[i + 1].startsWith("--")) o[k] = a[++i]; else o[k] = true; } }
-  if (!o.id || !o.hook || !o.out) { console.log("usage: node social-cards.js --id <story-id> --format fb|fbband|ig|story --hook \"...\" [--kicker] [--sub] [--cta] [--tap] [--swipe] [--art] [--raw] --out file.jpg"); process.exit(1); }
+  if (!o.id || !o.hook || !o.out) { console.log("usage: node social-cards.js --id <story-id> --format fb|fbband|ig|story --hook \"...\" [--kicker] [--sub] [--cta] [--tap] [--swipe] [--art path] [--raw] [--label \"Illustration by 254 Texas Insider\"] --out file.jpg"); process.exit(1); }
   (o.format === "fbband" ? bandCard(o) : card(o)).then(f => console.log("wrote", f)).catch(e => { console.error("social-cards:", e.message); process.exit(1); });
 }
