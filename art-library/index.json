@@ -1,5 +1,5 @@
 {
- "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label.",
+ "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label. RULE: items with city Temple show Temple-only signs or places and are used ONLY for Temple stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city, Temple included.",
  "items": [
   {
    "file": "art-library/temple/temple-college.jpg",
