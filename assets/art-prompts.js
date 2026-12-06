@@ -135,5 +135,7 @@ window.ART_PROMPTS = {
   "the-rider-stephenville-45-million-student-housing": "A five-story apartment building with a parking garage under construction on a small-town Texas college street, cranes and scaffolding, live oaks along the sidewalk, workers seen from behind.",
   "gatesville-terrace-apartments-7-8-million-highway-36": "A three-story apartment building with wood framing going up beside a rural Texas highway bypass, open pasture and mesquite trees behind it, workers seen from behind.",
   "nick-and-moes-stephenville-3-7-million-highway-108": "A new convenience store with a fuel canopy and pumps being built beside a two-lane Texas highway outside a small town, pasture and a windmill in the distance, no signs or logos.",
-  "state-farm-killeen-4572-rosewood-drive-2-million": "A small new single-story brick office building with a glass storefront going up on a suburban Killeen street, a parking lot in front and young trees, no signs or logos."
+  "state-farm-killeen-4572-rosewood-drive-2-million": "A small new single-story brick office building with a glass storefront going up on a suburban Killeen street, a parking lot in front and young trees, no signs or logos.",
+  "oppidan-temple-data-center-phase-2-44-million": "A low windowless tilt-wall data center building on flat Central Texas blackland prairie, a fenced yard of large backup generators beside it, power lines and a few mesquite trees, no signs or logos.",
+  "254-construction-report-november-2026": "A Central Texas skyline mixing a factory, a new fire station and a park under construction, tower cranes and steel framing against an open sky, workers seen from behind, no signs or logos."
 };
