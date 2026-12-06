@@ -120,6 +120,7 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   // A photo belongs to the oldest story that used it; later stories get their own drawing instead of a repeat.
   const SHARED = {}; [...STORIES].sort((x, y) => x.date.localeCompare(y.date)).forEach(st => { const v = ART[st.id]; if (v && v.src && !SHARED[v.src]) SHARED[v.src] = st.id; });
   let made = 0, photos = 0, ai = 0, borrowed = 0; const used = {}, needs = [];
+  let libn = 0; let LIB = null; try { LIB = require("./art-library/pick.js"); } catch (e) { console.log("art: drawing library unavailable:", e.message); }
   for (const s of STORIES) {
     const a = ART[s.id], file = path.join(OUT, s.id + ".webp"), style = (a && a.style) || subjectOf(s);
     // Recurring columns share one series image (assets/art/series/<name>.webp) until a story gets its own.
@@ -130,6 +131,19 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
     const mine = [path.join(ROOT, "assets/art", s.id + ".webp"), path.join(AIDIR, s.id + ".webp")].find(f => fs.existsSync(f));
     const serPick = [serFile, ser && path.join(AIDIR, "series-" + ser + ".webp")].find(f => f && fs.existsSync(f));
     const own = mine || (!(a && a.src) && serPick) || path.join(ROOT, "assets/art", s.id + ".webp");
+    // Jake's own drawings (art-library/, Dec. 6, 2026): the drawing of the story's place, a no-brand scene that fits the
+    // story, or a general scene of its city. They win over AI drawings and photos; only hand-placed assets/art/<id>.webp beats them.
+    const lp = !fs.existsSync(path.join(ROOT, "assets/art", s.id + ".webp")) && LIB && LIB.pick(s, { fallback: true });
+    if (lp) {
+      try {
+        const key = hash("jake-drawing-1", fileHash(lp.file), lp.label);
+        if (reuse(s.id, key)) continue;
+        const src = sharp(lp.file).flatten({ background: "#fdfcf9" });
+        fs.writeFileSync(file, await src.clone().resize(1200, 675, { fit: "cover", position: "centre" }).webp({ quality: 80 }).toBuffer());
+        fs.writeFileSync(path.join(OUT, s.id + "-sm.webp"), await src.clone().resize(600, 338, { fit: "cover", position: "centre" }).webp({ quality: 76 }).toBuffer());
+        manifest[s.id] = { kind: "jake-drawing", dkind: lp.kind, label: lp.label, src: lp.rel, key }; libn++; continue;
+      } catch (e) { console.log("art: drawing failed for", s.id, e.message); }
+    }
     // Key statistic set into the engraving in serif type (money and growth stories that carry one).
     const stat = a && a.big && a.label && /markets|real-estate|growth|business/.test(s.cat) ? { big: a.big, label: a.label } : null;
     if (fs.existsSync(own)) {
@@ -189,5 +203,5 @@ const load = (f, key) => { const sb = { window: {} }; vm.runInNewContext(fs.read
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest));
   if (needs.length) console.log(`art: ${needs.length} stories need source art (no image shown): ${needs.join(", ")}`);
   console.log(`art: ${reused} reused from cache (engine ${ENGINE_VERSION})`);
-  console.log(`art: ${ai} AI illustrations engraved, ${photos} file photos engraved, ${made} engraved plates`);
+  console.log(`art: ${ai} AI illustrations engraved, ${photos} file photos engraved, ${made} engraved plates, ${libn} of Jake's drawings`);
 })().catch(e => { console.log("art: error", e.message); try { fs.writeFileSync(path.join(OUT, "manifest.json"), "{}"); } catch (_) {} });

@@ -57,6 +57,7 @@ async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this pic
   const info = man[id] || {};
   let label = info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider";
   if (info.kind === "photo-engraving" && info.by) label = `Engraved from a file photo by ${info.by}${info.lic ? ", " + info.lic : ""}`;
+  if (info.kind === "jake-drawing" && info.label) label = info.label;
   if (labelOverride) label = labelOverride;
   const AW = 1080, AH = 608; // 16:9 engraving band, edge to edge on white paper
   let svg = "", artY;
@@ -111,7 +112,7 @@ async function bandCard({ id, hook, kicker, art, raw, label: labelOverride, foot
   const man = fs.existsSync(path.join(CACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(CACHE, "manifest.json"), "utf8")) : {};
   const info = man[id] || {};
   const label = labelOverride || (art ? (raw ? "Photo by 254 Texas Insider" : "Engraved from a 254 Texas Insider photo")
-    : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider");
+    : info.kind === "jake-drawing" && info.label ? info.label : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider");
   const PX = 130, PW = W - 2 * PX, PH = hasArt ? 520 : 0; // inset picture box
   const CX = PX, CW = PW;                                  // text column lines up with the picture
   let svg = `<rect width="${W}" height="${H}" fill="${NAVY}"/>`;
