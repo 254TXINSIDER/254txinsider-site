@@ -1,5 +1,5 @@
 {
- "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label. RULE: items with a city (Temple, Waco) show that city's own signs or places and are used ONLY for that city's stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city, Temple included.",
+ "about": "Jake Ruse's place pictures, made with AI image tools from the real places (added Dec. 5-6, 2026), recolored to the house navy ink. Every one is labeled as AI. Use them for story art and social cards. RULE: items with a city (Temple, Waco) show that city's own signs or places and are used ONLY for that city's stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city. Each item's label field is the exact --label to pass; never shorten it or drop the word AI.",
  "items": [
   {
    "file": "art-library/temple/temple-college.jpg",
@@ -10,7 +10,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-water-tower.jpg",
@@ -21,7 +21,7 @@
     1024,
     1536
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-city-sign.jpg",
@@ -32,7 +32,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/downtown-temple.jpg",
@@ -43,7 +43,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/meta-temple-data-center.jpg",
@@ -54,7 +54,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/mclane-company.jpg",
@@ -65,7 +65,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/baylor-scott-white-temple.jpg",
@@ -76,7 +76,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/wilsonart-wilson-center.jpg",
@@ -87,7 +87,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-city-hall-annex.jpg",
@@ -98,7 +98,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/bell-county-annex.jpg",
@@ -109,7 +109,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-isd-admin.jpg",
@@ -120,7 +120,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-edc-santa-fe-plaza.jpg",
@@ -131,7 +131,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-public-library.jpg",
@@ -142,7 +142,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-city-hall.jpg",
@@ -153,7 +153,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-police.jpg",
@@ -164,7 +164,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-fire-central.jpg",
@@ -175,7 +175,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/east-penn-temple.jpg",
@@ -186,7 +186,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/sesajal-temple.jpg",
@@ -197,7 +197,7 @@
     1536,
     1024
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/temple/seah-temple.jpg",
@@ -208,7 +208,7 @@
     1536,
     1024
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/temple/temple-historic-district.jpg",
@@ -219,7 +219,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-new-homes.jpg",
@@ -230,7 +230,7 @@
     1120,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/i-35-temple.jpg",
@@ -241,7 +241,7 @@
     1142,
     1377
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-high-school.jpg",
@@ -252,7 +252,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/bucees-temple.jpg",
@@ -263,7 +263,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/walmart-dc-temple.jpg",
@@ -274,7 +274,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/niagara-temple.jpg",
@@ -285,7 +285,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/reynolds-temple.jpg",
@@ -296,7 +296,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/bnsf-temple.jpg",
@@ -307,7 +307,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/performance-food-temple.jpg",
@@ -318,7 +318,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/extraco-temple.jpg",
@@ -329,7 +329,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/santa-fe-plaza-chamber-edc.jpg",
@@ -340,7 +340,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-chamber-sign.jpg",
@@ -351,7 +351,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/temple-mall.jpg",
@@ -362,7 +362,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/generic/construction-crane.jpg",
@@ -373,7 +373,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/temple/temple-airport.jpg",
@@ -384,7 +384,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/synergy-park-temple.jpg",
@@ -395,7 +395,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/rowan-data-center-temple.jpg",
@@ -406,7 +406,7 @@
     1536,
     1024
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/temple/santa-fe-depot-temple.jpg",
@@ -417,7 +417,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/hawn-hotel-temple.jpg",
@@ -428,7 +428,7 @@
     1199,
     1312
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/drive-thru-row.jpg",
@@ -439,7 +439,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/texell-temple.jpg",
@@ -450,7 +450,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/generic/drive-thru-row-blank.jpg",
@@ -461,7 +461,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/strip-retail-center.jpg",
@@ -472,7 +472,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/gas-station-convenience.jpg",
@@ -483,7 +483,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/apartments-under-construction.jpg",
@@ -494,7 +494,7 @@
     1670,
     942
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/apartments-finished.jpg",
@@ -505,7 +505,7 @@
     1670,
     942
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/medical-office.jpg",
@@ -516,7 +516,7 @@
     1670,
     942
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/generic/warehouse-docks.jpg",
@@ -527,7 +527,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/temple/loop-363-road-work.jpg",
@@ -538,7 +538,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/generic/hotel-row.jpg",
@@ -549,7 +549,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/temple/downtown-temple-main-street.jpg",
@@ -560,7 +560,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/fire-station-9-site.jpg",
@@ -571,7 +571,7 @@
     1671,
     941
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual site"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/temple/fire-station-12-site.jpg",
@@ -582,7 +582,7 @@
     1672,
     941
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual site"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/temple/green-hollow-drive.jpg",
@@ -593,7 +593,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/texas-hydraulics.jpg",
@@ -604,7 +604,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/lane-enterprises.jpg",
@@ -615,7 +615,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/lock-joint-tube.jpg",
@@ -626,7 +626,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/mcguire-transportation.jpg",
@@ -637,7 +637,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/generic/car-dealership.jpg",
@@ -648,7 +648,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider; not this specific site"
   },
   {
    "file": "art-library/temple/clem-mikeskas.jpg",
@@ -659,7 +659,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/ttec-temple.jpg",
@@ -670,7 +670,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/acer-temple.jpg",
@@ -681,7 +681,7 @@
     2172,
     724
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/temple/novolex-temple.jpg",
@@ -692,7 +692,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/waco-isd-admin.jpg",
@@ -703,7 +703,7 @@
     1199,
     1312
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/alico-building.jpg",
@@ -714,7 +714,7 @@
     1024,
     1536
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/viteks-bbq.jpg",
@@ -725,7 +725,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/greater-waco-chamber.jpg",
@@ -736,7 +736,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/2nd-and-clay.jpg",
@@ -747,7 +747,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/waco-airport.jpg",
@@ -758,7 +758,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/balcones-distilling.jpg",
@@ -769,7 +769,7 @@
     1585,
     992
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/hotel-1928.jpg",
@@ -780,7 +780,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/mcc.jpg",
@@ -791,7 +791,7 @@
     1774,
     887
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/tstc-waco.jpg",
@@ -802,7 +802,7 @@
     1254,
     1254
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/central-national-bank.jpg",
@@ -813,7 +813,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/magnolia-silos.jpg",
@@ -824,7 +824,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/texas-farm-bureau.jpg",
@@ -835,7 +835,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/mclane-stadium.jpg",
@@ -846,7 +846,7 @@
     1670,
     942
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/baylor-pat-neff.jpg",
@@ -857,7 +857,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/ascension-providence.jpg",
@@ -868,7 +868,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/bsw-hillcrest.jpg",
@@ -879,7 +879,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/caterpillar-waco.jpg",
@@ -890,7 +890,7 @@
     1670,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/refresco-waco.jpg",
@@ -901,7 +901,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/envases-waco.jpg",
@@ -912,7 +912,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/cargill-waco.jpg",
@@ -923,7 +923,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/l3harris-waco.jpg",
@@ -934,7 +934,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/amazon-waco.jpg",
@@ -945,7 +945,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/electrolit-waco.jpg",
@@ -956,7 +956,7 @@
     1672,
     941
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/waco/waco-new-homes.jpg",
@@ -967,7 +967,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/waco-water-tower.jpg",
@@ -978,7 +978,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/waco-entry-sign.jpg",
@@ -989,7 +989,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/richland-mall.jpg",
@@ -1000,7 +1000,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/central-texas-marketplace.jpg",
@@ -1011,7 +1011,7 @@
     1671,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/sh6-twin-bridges.jpg",
@@ -1022,7 +1022,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/i-35-waco.jpg",
@@ -1033,7 +1033,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/brazos-riverfront-skyline.jpg",
@@ -1044,7 +1044,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/cameron-park-zoo.jpg",
@@ -1055,7 +1055,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/barrons-branch.jpg",
@@ -1066,7 +1066,7 @@
     1672,
     941
    ],
-   "label": "Artist's concept by 254 Texas Insider, not the finished project"
+   "label": "AI artist's concept by 254 Texas Insider; not built yet"
   },
   {
    "file": "art-library/waco/suspension-bridge.jpg",
@@ -1077,7 +1077,7 @@
     1672,
     941
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/downtown-austin-avenue.jpg",
@@ -1088,7 +1088,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/mclennan-courthouse.jpg",
@@ -1099,7 +1099,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/waco-city-hall.jpg",
@@ -1110,7 +1110,7 @@
     1536,
     1024
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   },
   {
    "file": "art-library/waco/mars-wrigley.jpg",
@@ -1121,7 +1121,7 @@
     2172,
     724
    ],
-   "label": "Illustration by 254 Texas Insider"
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
   }
  ]
 }
