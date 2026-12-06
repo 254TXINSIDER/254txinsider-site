@@ -1,5 +1,5 @@
 {
- "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label. RULE: items with city Temple show Temple-only signs or places and are used ONLY for Temple stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city, Temple included.",
+ "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label. RULE: items with a city (Temple, Waco) show that city's own signs or places and are used ONLY for that city's stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city, Temple included.",
  "items": [
   {
    "file": "art-library/temple/temple-college.jpg",
@@ -691,6 +691,226 @@
    "size": [
     1774,
     887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/waco-isd-admin.jpg",
+   "city": "Waco",
+   "place": "Waco ISD headquarters (vertical)",
+   "use_for": "Waco ISD money votes only: bond, budget, tax rate (school news is off the site)",
+   "size": [
+    1199,
+    1312
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/alico-building.jpg",
+   "city": "Waco",
+   "place": "ALICO Building, downtown Waco (vertical)",
+   "use_for": "downtown Waco business, office real estate, downtown skyline, general Waco scene",
+   "size": [
+    1024,
+    1536
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/viteks-bbq.jpg",
+   "city": "Waco",
+   "place": "Vitek's BBQ, Waco",
+   "use_for": "Vitek's news, local restaurant business",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/greater-waco-chamber.jpg",
+   "city": "Waco",
+   "place": "Greater Waco Chamber",
+   "use_for": "Chamber news, economic development deals, ribbon cuttings, general Waco business",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/2nd-and-clay.jpg",
+   "city": "Waco",
+   "place": "2nd and Clay corner, Waco",
+   "use_for": "2nd and Clay venue business and real estate only. The site's earlier church-venue story was removed from social, so never use it for that story",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/waco-airport.jpg",
+   "city": "Waco",
+   "place": "Waco Regional Airport",
+   "use_for": "airport projects, grants, air service, aviation business",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/balcones-distilling.jpg",
+   "city": "Waco",
+   "place": "Balcones Distilling, Waco",
+   "use_for": "Balcones news, distilling, downtown Waco manufacturing",
+   "size": [
+    1585,
+    992
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/hotel-1928.jpg",
+   "city": "Waco",
+   "place": "Hotel 1928, Waco",
+   "use_for": "Hotel 1928 news, Waco hotels, hotel occupancy tax, tourism money",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/mcc.jpg",
+   "city": "Waco",
+   "place": "McLennan Community College",
+   "use_for": "MCC money votes, workforce training, campus projects",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/tstc-waco.jpg",
+   "city": "Waco",
+   "place": "Texas State Technical College, Waco",
+   "use_for": "TSTC news, workforce training, campus projects",
+   "size": [
+    1254,
+    1254
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/central-national-bank.jpg",
+   "city": "Waco",
+   "place": "Central National Bank, Waco",
+   "use_for": "Central National Bank news, banking, rates, local lending",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/magnolia-silos.jpg",
+   "city": "Waco",
+   "place": "Magnolia Market at the Silos",
+   "use_for": "Magnolia news, Waco tourism money, downtown retail, sales tax",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/texas-farm-bureau.jpg",
+   "city": "Waco",
+   "place": "Texas Farm Bureau, Waco",
+   "use_for": "Texas Farm Bureau news and its office renovation",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/mclane-stadium.jpg",
+   "city": "Waco",
+   "place": "McLane Stadium, Baylor (sports venue)",
+   "use_for": "ONLY business or money stories about the stadium or Baylor's economic impact. Sports are off the site: never for game or team news",
+   "size": [
+    1670,
+    942
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/baylor-pat-neff.jpg",
+   "city": "Waco",
+   "place": "Baylor University, Pat Neff Hall",
+   "use_for": "Baylor business news: campus construction, student housing near Baylor, Baylor's economic impact, Baylor as an employer",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/ascension-providence.jpg",
+   "city": "Waco",
+   "place": "Ascension Providence, Waco",
+   "use_for": "Ascension Providence news, health care jobs, hospital projects",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/bsw-hillcrest.jpg",
+   "city": "Waco",
+   "place": "Baylor Scott & White Hillcrest, Waco",
+   "use_for": "Hillcrest news, health care jobs, hospital projects",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/caterpillar-waco.jpg",
+   "city": "Waco",
+   "place": "Caterpillar distribution center, Waco",
+   "use_for": "Caterpillar news, distribution jobs, logistics",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/refresco-waco.jpg",
+   "city": "Waco",
+   "place": "Refresco plant, Waco",
+   "use_for": "Refresco news, beverage manufacturing jobs",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/waco/envases-waco.jpg",
+   "city": "Waco",
+   "place": "Envases can plant, Waco",
+   "use_for": "Envases news and its can plant expansion",
+   "size": [
+    1671,
+    941
    ],
    "label": "Illustration by 254 Texas Insider"
   }
