@@ -583,6 +583,105 @@
     941
    ],
    "label": "Artist's concept by 254 Texas Insider, not the actual site"
+  },
+  {
+   "file": "art-library/temple/green-hollow-drive.jpg",
+   "city": "Temple",
+   "place": "Green Hollow Drive, west Temple",
+   "use_for": "Green Hollow Drive filings (Junction Fitness and nearby), west Temple retail and office",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/texas-hydraulics.jpg",
+   "city": "Temple",
+   "place": "Texas Hydraulics, Temple",
+   "use_for": "Texas Hydraulics news, manufacturing jobs",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/lane-enterprises.jpg",
+   "city": "Temple",
+   "place": "Lane Enterprises, Temple",
+   "use_for": "Lane Enterprises news, manufacturing",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/lock-joint-tube.jpg",
+   "city": "Temple",
+   "place": "Lock Joint Tube, Temple",
+   "use_for": "Lock Joint Tube news, steel tube manufacturing",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/mcguire-transportation.jpg",
+   "city": "Temple",
+   "place": "McGuire Transportation, Temple",
+   "use_for": "McGuire Transportation, trucking, logistics jobs",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/car-dealership.jpg",
+   "city": "Any",
+   "place": "Car dealership, no brand (generic, any city)",
+   "use_for": "auto dealership filings, sales, expansions anywhere in the 254",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/clem-mikeskas.jpg",
+   "city": "Temple",
+   "place": "Clem Mikeska's Bar-B-Q, Temple",
+   "use_for": "Clem Mikeska's news, local restaurant business, catering",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/ttec-temple.jpg",
+   "city": "Temple",
+   "place": "TTEC, Temple",
+   "use_for": "TTEC hiring or layoffs, call-center and office jobs",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/acer-temple.jpg",
+   "city": "Temple",
+   "place": "Acer America, Temple (very wide)",
+   "use_for": "Acer America Temple service center, tech jobs",
+   "size": [
+    2172,
+    724
+   ],
+   "label": "Illustration by 254 Texas Insider"
   }
  ]
 }
