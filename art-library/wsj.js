@@ -1,15 +1,34 @@
-// Converts a library picture into the WSJ-style house look (stipple on clean white, sky and corners faded out).
-// Usage: node art-library/wsj.js '[["art-library/_originals/<city>/<file>.jpg","art-library/<city>/<file>.jpg","stipple"]]'
-// Keep every original in art-library/_originals/; the converted copy is what the site and social cards use.
-// WSJ-style hedcut: simplify the picture, fade the sky and edges to white, then stipple + light line work.
-const path=require("path"),R=path.join(__dirname,"..");const sharp=require(path.join(R,"node_modules/sharp"));const {engrave}=require(path.join(R,"engraver.js"));
-async function hed(src,out,{W=1200,H=675,style="stipple",scale=1}={}){
-  // 1) flatten detail: median + slight blur, then lift highlights so busy skies/clouds go white
-  const base=await sharp(src).resize(W,H,{fit:"cover",position:"centre"}).grayscale().median(3).linear(1.35,-20).gamma(1.6).toBuffer();
-  // 2) vignette to white: radial mask keeps the subject, fades corners (no framing trees, no sky texture)
-  const mask=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx="50%" cy="58%" r="62%"><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.95" stop-color="#fff" stop-opacity="1"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.32" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" fill="url(#s)"/></svg>`);
-  const soft=await sharp(base).composite([{input:mask}]).png().toBuffer();
-  const svg=await engrave(soft,{W,H,style,gamma:1.35,colorAccent:false,scale,normalize:false,frame:"soft"});
-  await sharp(Buffer.from(svg),{unlimited:true}).flatten({background:"#fff"}).jpeg({quality:88}).toFile(out);
+// Converts a library picture into the WSJ-style house look: fine stipple and line work on clean white, with a
+// clean rectangular edge, no dots in near-white areas (walls, sky, pavement stay paper-white) and local contrast so
+// dark areas keep their detail. Originals stay in art-library/_originals/; the converted copy is what gets used.
+// Usage: node art-library/wsj.js '[["art-library/_originals/<city>/<file>.jpg","art-library/<city>/<file>.jpg"]]'
+//        node art-library/wsj.js all     (re-converts every picture in index.json from its original)
+const path = require("path"), fs = require("fs"), R = path.join(__dirname, "..");
+const sharp = require(path.join(R, "node_modules/sharp")), { engrave } = require(path.join(R, "engraver.js"));
+async function wsj(src, out, { W = 1200, H = 675 } = {}) {
+  // 1) Simplify: drop the AI hatching texture (median), lift local contrast (CLAHE) so shadows keep detail,
+  //    then push anything near-white to pure white so light areas get no speckle.
+  const { data } = await sharp(src).resize(W, H, { fit: "cover", position: "centre" }).grayscale()
+    .median(5).clahe({ width: 128, height: 128, maxSlope: 2 }).raw().toBuffer({ resolveWithObject: true });
+  // Tone curve: light tones (sky, clouds, walls, pavement) snap to paper white; mids and darks keep their range.
+  // The upper sky also gets a gentle extra lift so cloud hatching from the source drops out.
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; let v = data[i] / 255;
+    const lift = y < H * 0.45 ? 0.28 * Math.pow(1 - y / (H * 0.45), 0.8) : 0;
+    v = Math.min(1, v + lift);
+    v = v > 0.66 ? 1 : v > 0.56 ? 0.97 + (v - 0.56) * 0.3 : Math.pow(v / 0.56, 1.2) * 0.9;
+    data[i] = Math.round(v * 255);
+  }
+  const base = await sharp(data, { raw: { width: W, height: H, channels: 1 } }).png().toBuffer();
+  // 2) Engrave: stipple + light shadow hatching + crisp contours; plain rectangular frame, no vignette.
+  const svg = await engrave(base, { W, H, style: "stipple", frame: "flat", gamma: 1.2, colorAccent: false, normalize: false, contourThr: 0.95 });
+  await sharp(Buffer.from(svg), { unlimited: true }).flatten({ background: "#fff" }).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
 }
-(async()=>{for(const [s,o,st] of JSON.parse(process.argv[2])) await hed(s,o,{style:st});})();
+module.exports = { wsj };
+if (require.main === module) (async () => {
+  let list = process.argv[2] === "all"
+    ? JSON.parse(fs.readFileSync(path.join(__dirname, "index.json"), "utf8")).items.map(i => [i.file.replace("art-library/", "art-library/_originals/"), i.file])
+    : JSON.parse(process.argv[2]);
+  for (const [s, o] of list) await wsj(path.join(R, s), path.join(R, o));
+  console.log("converted", list.length);
+})();
