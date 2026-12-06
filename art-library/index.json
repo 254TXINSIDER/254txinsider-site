@@ -407,6 +407,39 @@
     1024
    ],
    "label": "Artist's concept by 254 Texas Insider, not the actual building"
+  },
+  {
+   "file": "art-library/temple/santa-fe-depot-temple.jpg",
+   "city": "Temple",
+   "place": "Santa Fe Depot (Temple Railroad and Heritage Museum)",
+   "use_for": "downtown Temple, rail history, tourism money, depot-area business and real estate stories",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/hawn-hotel-temple.jpg",
+   "city": "Temple",
+   "place": "Hawn Hotel, downtown Temple (vertical)",
+   "use_for": "downtown redevelopment, historic building sales and renovations, hotel and real estate stories",
+   "size": [
+    1199,
+    1312
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/drive-thru-row.jpg",
+   "city": "Temple",
+   "place": "Drive-thru restaurant row with chain logos (not a real place)",
+   "use_for": "ONLY food roundup or list posts with several restaurants (e.g. 5 new places to eat in Temple). Never for a single-restaurant story, because the drawing shows other brands' logos (Chick-fil-A, Taco Bell, McDonald's, Whataburger, Starbucks, Raising Cane's)",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
   }
  ]
 }
