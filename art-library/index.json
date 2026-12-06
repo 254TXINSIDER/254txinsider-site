@@ -1,5 +1,5 @@
 {
- "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider.",
+ "about": "Jake Ruse's own drawings of real 254 places (added Dec. 5, 2026). Use them for social cards when a story is about that place or that city. Recolored to the house navy ink. Not published to the website (build publishes dist/ only). Never present them as photos; label: Illustration by 254 Texas Insider. Each item's label field is the exact --label to pass; concept drawings of unbuilt plants must keep their concept label.",
  "items": [
   {
    "file": "art-library/temple/temple-college.jpg",
@@ -176,6 +176,237 @@
     1024
    ],
    "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/east-penn-temple.jpg",
+   "city": "Temple",
+   "place": "East Penn Manufacturing, Temple",
+   "use_for": "East Penn plant and its $110 million expansion, battery manufacturing, industrial park jobs",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/sesajal-temple.jpg",
+   "city": "Temple",
+   "place": "Sesajal edible oils plant, Temple (concept)",
+   "use_for": "Sesajal plant, industrial park. The plant is still under construction: always use the concept label",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+  },
+  {
+   "file": "art-library/temple/seah-temple.jpg",
+   "city": "Temple",
+   "place": "SeAH Superalloy Technologies plant, Temple (concept)",
+   "use_for": "SeAH plant, industrial park. The plant is announced, not built: always use the concept label",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Artist's concept by 254 Texas Insider, not the actual building"
+  },
+  {
+   "file": "art-library/temple/temple-historic-district.jpg",
+   "city": "Temple",
+   "place": "Temple historic district homes",
+   "use_for": "older-home real estate, home values, appraisals, historic district property news",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-new-homes.jpg",
+   "city": "Temple",
+   "place": "New-home street in Temple",
+   "use_for": "home prices, mortgage rates, new subdivisions, housing market stories",
+   "size": [
+    1120,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/i-35-temple.jpg",
+   "city": "Temple",
+   "place": "I-35 at Central Avenue, Temple (vertical)",
+   "use_for": "I-35 road projects, businesses going up on I-35, traffic and TxDOT money",
+   "size": [
+    1142,
+    1377
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-high-school.jpg",
+   "city": "Temple",
+   "place": "Temple High School",
+   "use_for": "Temple ISD bond, budget or tax-rate money votes only (school news is off the site)",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/bucees-temple.jpg",
+   "city": "Temple",
+   "place": "Buc-ee's Temple",
+   "use_for": "Buc-ee's news, travel-center retail, sales tax from I-35 retail",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/walmart-dc-temple.jpg",
+   "city": "Temple",
+   "place": "Walmart Distribution Center, Temple",
+   "use_for": "Walmart distribution center jobs and expansions, logistics",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/niagara-temple.jpg",
+   "city": "Temple",
+   "place": "Niagara Bottling, Temple",
+   "use_for": "Niagara Bottling, manufacturing, water use by plants",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/reynolds-temple.jpg",
+   "city": "Temple",
+   "place": "Reynolds Consumer Products, Temple",
+   "use_for": "Reynolds plant, manufacturing jobs",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/bnsf-temple.jpg",
+   "city": "Temple",
+   "place": "BNSF rail yard, Temple",
+   "use_for": "BNSF, rail, freight, logistics, rail-served industrial sites",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/performance-food-temple.jpg",
+   "city": "Temple",
+   "place": "Performance Foodservice, Temple",
+   "use_for": "Performance Food Group, food distribution, logistics jobs",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/extraco-temple.jpg",
+   "city": "Temple",
+   "place": "Extraco Banks, Temple",
+   "use_for": "Extraco, banking, interest rates, deposits, local lending",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/santa-fe-plaza-chamber-edc.jpg",
+   "city": "Temple",
+   "place": "Santa Fe Plaza: Temple Chamber and Temple EDC",
+   "use_for": "Temple Chamber or EDC news, economic development deals (second view of the EDC building)",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-chamber-sign.jpg",
+   "city": "Temple",
+   "place": "Temple Chamber of Commerce sign",
+   "use_for": "Chamber news, business openings and ribbon cuttings, small business",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-mall.jpg",
+   "city": "Temple",
+   "place": "Temple Mall",
+   "use_for": "Temple Mall, retail openings and closings, sales tax",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/construction-crane.jpg",
+   "city": "Temple",
+   "place": "Construction site with a crane (generic, any city)",
+   "use_for": "work-starts and construction-filing stories anywhere in the 254 when no place drawing fits",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/temple-airport.jpg",
+   "city": "Temple",
+   "place": "Draughon-Miller Central Texas Regional Airport sign",
+   "use_for": "airport projects, grants, hangars, aviation business",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/synergy-park-temple.jpg",
+   "city": "Temple",
+   "place": "Synergy Park, Temple Industrial Park entrance",
+   "use_for": "industrial park deals, Reinvestment Zone and tax abatement votes, East Penn, Sesajal, SeAH and other park tenants as a group, Temple EDC land",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/rowan-data-center-temple.jpg",
+   "city": "Temple",
+   "place": "Rowan Digital Infrastructure data center, Bob White Road (concept)",
+   "use_for": "Rowan data center campus and its $780 million second building. The campus is not finished: always use the concept label",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "Artist's concept by 254 Texas Insider, not the actual building"
   }
  ]
 }
