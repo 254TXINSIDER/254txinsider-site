@@ -98,43 +98,50 @@ async function card({ id, format = "fb", hook, kicker, sub, cta, tap = "this pic
   fs.writeFileSync(out, img);
   return out;
 }
-// Facebook "band" card (Jake, Dec. 5, 2026): picture on top, solid navy band below with a burnt-orange
-// category pill and a big white headline, footer "Full story: link in the first comment" + nameplate.
-// Picture = --art (Jake's own photo, engraved or as-is) or the story's engraving; with neither, the band fills the card.
+// Facebook "band" card (Jake, Dec. 5-6, 2026, modeled on his brother's WILCO TX Insider posts): navy card, the picture
+// inset at the top with a burnt-orange rule under it and the round logo in its corner, a burnt-orange section pill,
+// a big bold white sans headline, and a footer "Full story: link in the first comment" + the nameplate.
+// Picture = --art (a library drawing or Jake's photo) or the story's engraving; with neither, the text fills the card.
+const INTER_B = opentype.loadSync(path.join(ROOT, "node_modules/@expo-google-fonts/inter/Inter_800ExtraBold.ttf"));
+const INTER_M = opentype.loadSync(path.join(ROOT, "node_modules/@expo-google-fonts/inter/Inter_500Medium.ttf"));
+const INTER_SB = opentype.loadSync(path.join(ROOT, "node_modules/@expo-google-fonts/inter/Inter_700Bold.ttf"));
 async function bandCard({ id, hook, kicker, art, raw, label: labelOverride, foot = "Full story: link in the first comment", out }) {
-  const W = 1080, H = 1350, NAVY = "#16243d", ORANGE = "#b54c17";
+  const W = 1080, H = 1200, NAVY = "#1f3461", ORANGE = "#b54c17";
   const artFile = art || path.join(CACHE, id + ".webp"), hasArt = fs.existsSync(artFile);
   const man = fs.existsSync(path.join(CACHE, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(CACHE, "manifest.json"), "utf8")) : {};
   const info = man[id] || {};
   const label = labelOverride || (art ? (raw ? "Photo by 254 Texas Insider" : "Engraved from a 254 Texas Insider photo")
     : info.lib ? "Representative AI illustration, engraved by 254 Texas Insider; not this event" : ART_LABEL[info.kind] || "Illustration by 254 Texas Insider");
-  const PH = hasArt ? 640 : 0, bandY = PH;
-  let svg = `<rect x="0" y="${bandY}" width="${W}" height="${H - bandY}" fill="${NAVY}"/>`;
-  if (hasArt) svg += `<rect x="0" y="${bandY}" width="${W}" height="8" fill="${ORANGE}"/>`;
-  let y = bandY + (hasArt ? 70 : 150);
-  if (!hasArt) { svg += text(F.serifB, "254 TEXAS INSIDER", W / 2, 110, 54, "#fff", "middle", 1) + rule(60, 140, W - 60, 1.5, "#fff"); }
+  const PX = 130, PW = W - 2 * PX, PH = hasArt ? 520 : 0; // inset picture box
+  const CX = PX, CW = PW;                                  // text column lines up with the picture
+  let svg = `<rect width="${W}" height="${H}" fill="${NAVY}"/>`;
+  let y;
+  if (hasArt) { svg += `<rect x="${PX}" y="${PH}" width="${PW}" height="8" fill="${ORANGE}"/>`; y = PH + 92; }
+  else { svg += text(INTER_B, "254 TEXAS INSIDER", W / 2, 150, 46, "#fff", "middle", 2) + rule(CX, 190, CX + CW, 3, ORANGE); y = 330; }
   const kick = (kicker || "BUSINESS").toUpperCase();
-  const kw = width(F.capB, kick, 30, 4) + 44;
-  svg += `<rect x="60" y="${y}" width="${kw}" height="50" rx="6" fill="${ORANGE}"/>` + text(F.capB, kick, 82, y + 37, 30, "#fff", "start", 4);
-  y += 50 + 24;
-  const footY = H - 110, room = footY - 40 - y;
-  let h = fitLines(F.serifB, hook, hasArt ? 84 : 104, 960, hasArt ? 4 : 6, 48);
-  for (let sz = h.size; h.size * h.lines.length * 1.12 > room && sz > 48; sz -= 4) h = fitLines(F.serifB, hook, sz, 960, 6, 48);
-  if (h.size * h.lines.length * 1.12 > room || h.lines.some(l => width(F.serifB, l, h.size) > 960)) throw new Error("Headline too long for the band card: shorten it");
-  h.lines.forEach((l, i) => svg += text(F.serifB, l, 60, y + h.size * (i + 1) * 1.12, h.size, "#fff"));
-  svg += rule(60, footY, W - 60, 1.5, "#8a96ab");
-  svg += text(F.serif, foot, 60, footY + 58, 30, "#c9d1de");
-  svg += text(F.capB, "254 TEXAS INSIDER", W - 60, footY + 58, 34, "#fff", "end", 2);
-  const base = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fff"/>${svg}</svg>`;
+  const kw = width(INTER_SB, kick, 26, 1.5) + 36;
+  svg += `<rect x="${CX}" y="${y}" width="${Math.min(kw, CW)}" height="48" rx="6" fill="${ORANGE}"/>` + text(INTER_SB, kick, CX + 18, y + 33, 26, "#fff", "start", 1.5);
+  y += 48 + 30;
+  const footY = H - 112, room = footY - 40 - y;
+  let h = fitLines(INTER_B, hook, hasArt ? 80 : 96, CW, hasArt ? 4 : 6, 44);
+  for (let sz = h.size; h.size * h.lines.length * 1.14 > room && sz > 44; sz -= 4) h = fitLines(INTER_B, hook, sz, CW, 6, 44);
+  if (h.size * h.lines.length * 1.14 > room || h.lines.some(l => width(INTER_B, l, h.size) > CW)) throw new Error("Headline too long for the band card: shorten it");
+  h.lines.forEach((l, i) => svg += text(INTER_B, l, CX, y + h.size * (i + 1) * 1.14 - h.size * 0.14, h.size, "#fff"));
+  svg += rule(CX, footY, CX + CW, 1.5, "#5d6f94");
+  svg += text(INTER_M, foot, CX, footY + 56, 24, "#c9d1de");
+  const nw = width(INTER_B, "254 ", 28, 1) , tw = width(INTER_B, "TEXAS INSIDER", 28, 1);
+  svg += text(INTER_B, "254 ", CX + CW - tw - nw, footY + 56, 28, ORANGE, "start", 1) + text(INTER_B, "TEXAS INSIDER", CX + CW, footY + 56, 28, "#fff", "end", 1);
+  const base = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg}</svg>`;
   const layers = [];
   if (hasArt) {
-    const artBuf = await sharp(artFile).resize(W, PH, { fit: "cover" }).toBuffer();
-    layers.push({ input: artBuf, left: 0, top: 0 });
-    // art label on the picture (never removed)
-    const lab = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${PH}"><rect x="${W - 60 - width(F.serifI, label, 19) - 24}" y="${PH - 44}" width="${width(F.serifI, label, 19) + 24}" height="32" rx="4" fill="#fff" fill-opacity="0.85"/>${text(F.serifI, label, W - 72, PH - 22, 19, MUTED, "end")}</svg>`;
-    layers.push({ input: Buffer.from(lab), left: 0, top: 0 });
+    layers.push({ input: await sharp(artFile).resize(PW, PH, { fit: "cover" }).toBuffer(), left: PX, top: 0 });
+    const lw = width(F.serifI, label, 18) + 20;
+    const over = `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}"><rect x="10" y="${PH - 40}" width="${lw}" height="30" rx="4" fill="#fff" fill-opacity="0.88"/>${text(F.serifI, label, 20, PH - 19, 18, MUTED)}</svg>`;
+    layers.push({ input: Buffer.from(over), left: PX, top: 0 });
+    const logo = path.join(ROOT, "assets/logo.svg");
+    if (fs.existsSync(logo)) layers.push({ input: await sharp(logo).resize(104, 104).png().toBuffer(), left: PX + PW - 120, top: PH - 120 });
   }
-  const img = await sharp(Buffer.from(base)).composite(layers).flatten({ background: "#fff" }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+  const img = await sharp(Buffer.from(base)).composite(layers).flatten({ background: NAVY }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, img);
   return out;

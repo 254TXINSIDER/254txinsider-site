@@ -2,6 +2,7 @@
   "name": "254txinsider-site",
   "private": true,
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.2.3",
     "@expo-google-fonts/libre-caslon-text": "^0.4.0",
     "@expo-google-fonts/oswald": "*",
     "@netlify/blobs": "^11.1.9",

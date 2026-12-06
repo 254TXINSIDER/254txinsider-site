@@ -52,7 +52,7 @@ Create a wide 16:9 editorial illustration: a detailed pencil-and-ink drawing wit
 - Every card uses the story's engraving in the house look: white paper, the 254 Texas Insider nameplate, serif headline, burnt orange small-caps label, thin navy double rules, and the small art label. Made with `node social-cards.js` (formats: fb 1080x1350, ig 1080x1350 carousel cover, story 1080x1920).
 - Facebook link posts show the engraved 1200x630 share image (assets/og/<id>.jpg) automatically.
 - No flat orange or navy full-color backgrounds, no stock photos, no cartoons.
-- Exception (Jake, Dec. 5, 2026): Facebook feed cards use the band layout, `node social-cards.js --format fbband`: the engraving or Jake's own photo on top, a solid navy band below with a burnt-orange category pill, a big white Libre Caslon headline and the footer "Full story: link in the first comment". The art label stays on the picture.
+- Exception (Jake, Dec. 5-6, 2026, modeled on WILCO TX Insider): Facebook feed cards use the band layout, `node social-cards.js --format fbband` (1080x1200): a navy card, the picture inset at the top with a burnt-orange rule under it and the round 254 logo in its corner, a burnt-orange pill with the full section name (BUSINESS & ECONOMIC DEVELOPMENT, REAL ESTATE & HOUSING, GROWTH & DEVELOPMENT, GOVERNMENT & MONEY), a big bold white Inter headline, and the footer "Full story: link in the first comment" + 254 TEXAS INSIDER. The art label stays on the picture.
 
 ## One picture per story
 - Every story gets its own picture. Pictures are never borrowed from other stories, and a photo already used for another story is replaced by the story's own AI drawing.
