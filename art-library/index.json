@@ -365,8 +365,8 @@
    "label": "Illustration by 254 Texas Insider"
   },
   {
-   "file": "art-library/temple/construction-crane.jpg",
-   "city": "Temple",
+   "file": "art-library/generic/construction-crane.jpg",
+   "city": "Any",
    "place": "Construction site with a crane (generic, any city)",
    "use_for": "work-starts and construction-filing stories anywhere in the 254 when no place drawing fits",
    "size": [
@@ -451,6 +451,138 @@
     941
    ],
    "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/drive-thru-row-blank.jpg",
+   "city": "Any",
+   "place": "Drive-thru restaurant row, blank signs (generic, any city)",
+   "use_for": "ANY single restaurant or fast-food opening or filing anywhere in the 254 when the brand has no drawing",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/strip-retail-center.jpg",
+   "city": "Any",
+   "place": "Strip retail center (generic, any city)",
+   "use_for": "new retail center filings, shopping center sales, leasing, small shops opening",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/gas-station-convenience.jpg",
+   "city": "Any",
+   "place": "Gas station and convenience store, no brand (generic)",
+   "use_for": "fuel and convenience store filings (Nick & Moes style), gas price stories",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/apartments-under-construction.jpg",
+   "city": "Any",
+   "place": "Apartment complex under construction (generic)",
+   "use_for": "apartment and student housing filings and construction",
+   "size": [
+    1670,
+    942
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/apartments-finished.jpg",
+   "city": "Any",
+   "place": "Finished apartment complex with pool and leasing office (generic)",
+   "use_for": "rents, apartment market, occupancy, apartment sales",
+   "size": [
+    1670,
+    942
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/medical-office.jpg",
+   "city": "Any",
+   "place": "Medical office building (generic)",
+   "use_for": "clinic, medical office and eye-care filings anywhere in the 254",
+   "size": [
+    1670,
+    942
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/warehouse-docks.jpg",
+   "city": "Any",
+   "place": "Warehouse with truck docks, no brand (generic)",
+   "use_for": "industrial and distribution filings when the company has no drawing",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/loop-363-road-work.jpg",
+   "city": "Temple",
+   "place": "Loop 363 road work, Temple",
+   "use_for": "Temple road projects, Loop 363 work, TxDOT money, closures",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/generic/hotel-row.jpg",
+   "city": "Any",
+   "place": "Hotel row (generic)",
+   "use_for": "hotel filings, hotel occupancy tax, tourism money",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/downtown-temple-main-street.jpg",
+   "city": "Temple",
+   "place": "Downtown Temple Main Street, storefronts",
+   "use_for": "downtown Temple business, storefront openings, downtown real estate (second downtown view)",
+   "size": [
+    1670,
+    941
+   ],
+   "label": "Illustration by 254 Texas Insider"
+  },
+  {
+   "file": "art-library/temple/fire-station-9-site.jpg",
+   "city": "Temple",
+   "place": "Future Fire Station 9 site, Old Waco Road (concept)",
+   "use_for": "Fire Station 9 stories only. The site sign is drawn, not real: always use the concept label",
+   "size": [
+    1671,
+    941
+   ],
+   "label": "Artist's concept by 254 Texas Insider, not the actual site"
+  },
+  {
+   "file": "art-library/temple/fire-station-12-site.jpg",
+   "city": "Temple",
+   "place": "Future Fire Station No. 12 site, Lower Troy Road (concept)",
+   "use_for": "Fire Station No. 12 stories only. The site sign is drawn, not real: always use the concept label",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "Artist's concept by 254 Texas Insider, not the actual site"
   }
  ]
 }
