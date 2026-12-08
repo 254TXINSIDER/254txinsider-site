@@ -137,5 +137,7 @@ window.ART_PROMPTS = {
   "nick-and-moes-stephenville-3-7-million-highway-108": "A new convenience store with a fuel canopy and pumps being built beside a two-lane Texas highway outside a small town, pasture and a windmill in the distance, no signs or logos.",
   "state-farm-killeen-4572-rosewood-drive-2-million": "A small new single-story brick office building with a glass storefront going up on a suburban Killeen street, a parking lot in front and young trees, no signs or logos.",
   "oppidan-temple-data-center-phase-2-44-million": "A low windowless tilt-wall data center building on flat Central Texas blackland prairie, a fenced yard of large backup generators beside it, power lines and a few mesquite trees, no signs or logos.",
-  "254-construction-report-november-2026": "A Central Texas skyline mixing a factory, a new fire station and a park under construction, tower cranes and steel framing against an open sky, workers seen from behind, no signs or logos."
+  "254-construction-report-november-2026": "A Central Texas skyline mixing a factory, a new fire station and a park under construction, tower cranes and steel framing against an open sky, workers seen from behind, no signs or logos.",
+  "agrilife-agritech-innovation-farm-hub-mcgregor-9-5-million": "A modern one-story research office building with a greenhouse beside it on open Central Texas farmland, rows of crops and a small weather tower nearby, a researcher seen from behind, no signs or logos.",
+  "hobby-lobby-copperas-cove-update-5-million-state-filing": "A large new single-story big-box store building under construction beside a wide Central Texas road, steel frame and tilt-wall panels, a graded parking lot and rolling hills behind, no signs or logos."
 };
