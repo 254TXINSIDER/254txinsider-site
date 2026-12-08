@@ -1,5 +1,5 @@
 {
- "about": "Jake Ruse's place pictures, made with AI image tools from the real places (added Dec. 5-6, 2026), recolored to the house navy ink. Every one is labeled as AI. Use them for story art and social cards. RULE: items with a city (Temple, Waco) show that city's own signs or places and are used ONLY for that city's stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city. Each item's label field is the exact --label to pass; never shorten it or drop the word AI.",
+ "about": "Jake Ruse's place pictures, made with AI image tools from the real places (added Dec. 5-6, 2026), recolored to the house navy ink. Every one is labeled as AI. Use them for story art and social cards. RULE: items with a city (Temple, Waco, Killeen) show that city's own signs or places and are used ONLY for that city's stories. Items with city Any (art-library/generic/) have no brand and no city name and are used for stories in ANY 254 city. Each item's label field is the exact --label to pass; never shorten it or drop the word AI.",
  "items": [
   {
    "file": "art-library/temple/temple-college.jpg",
@@ -1120,6 +1120,116 @@
    "size": [
     2172,
     724
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/stan-schlueter-loop.jpg",
+   "city": "Killeen",
+   "place": "Stan Schlueter Loop retail corridor (shows real store signs)",
+   "use_for": "ONLY Killeen food or retail list posts about several businesses on Stan Schlueter Loop. It shows real brand signs (Target, H-E-B, Panda Express, Chipotle, Dutch Bros and more), so never use it for a single business story or a business not shown",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/killeen-fort-hood-airport.jpg",
+   "city": "Killeen",
+   "place": "Killeen-Fort Hood Regional Airport",
+   "use_for": "airport projects, grants, air service, hangars, aviation business in Killeen",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/central-texas-college.jpg",
+   "city": "Killeen",
+   "place": "Central Texas College campus",
+   "use_for": "Central Texas College money votes, campus construction, workforce training tied to employers (school news is off the site)",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/tamuct.jpg",
+   "city": "Killeen",
+   "place": "Texas A&M University-Central Texas campus",
+   "use_for": "Texas A&M-Central Texas construction, The Forge, workforce programs tied to employers, campus economic impact (school news is off the site)",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/fort-hood-bernie-beck-gate.jpg",
+   "city": "Killeen",
+   "place": "Fort Hood, Bernie Beck Gate",
+   "use_for": "Fort Hood business and money stories only: construction contracts, economic impact, jobs, payroll. Never for crime, incidents or court cases",
+   "size": [
+    1536,
+    1024
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/greetings-from-killeen-mural.jpg",
+   "city": "Killeen",
+   "place": "Greetings from Killeen mural",
+   "use_for": "general Killeen news, growth, sales tax, new business in Killeen",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/downtown-killeen.jpg",
+   "city": "Killeen",
+   "place": "Downtown Killeen",
+   "use_for": "downtown Killeen business, storefront openings, downtown redevelopment and real estate, general Killeen scene",
+   "size": [
+    1672,
+    941
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/killeen-welcome-sign.jpg",
+   "city": "Killeen",
+   "place": "Welcome to Killeen sign",
+   "use_for": "general Killeen news, city growth, sales tax, new business in Killeen",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/bell-county-killeen-annex.jpg",
+   "city": "Killeen",
+   "place": "Bell County Killeen Annex, 507 N. Gray St.",
+   "use_for": "Bell County Killeen Annex stories, county services in Killeen, downtown Killeen county projects",
+   "size": [
+    1774,
+    887
+   ],
+   "label": "AI illustration by 254 Texas Insider, based on the real place"
+  },
+  {
+   "file": "art-library/killeen/killeen-city-hall.jpg",
+   "city": "Killeen",
+   "place": "Killeen City Hall",
+   "use_for": "Killeen council votes, tax rate, budget, zoning, impact fees, incentives, city projects",
+   "size": [
+    1536,
+    1024
    ],
    "label": "AI illustration by 254 Texas Insider, based on the real place"
   }

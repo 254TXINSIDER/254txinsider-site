@@ -83,7 +83,14 @@ const PLACE = {
   "waco/downtown-austin-avenue.jpg": /austin avenue|hippodrome/i,
   "waco/mclennan-courthouse.jpg": /mclennan county (commission|budget|tax|commissioners)/i,
   "waco/waco-city-hall.jpg": /waco (city )?council|waco city hall/i,
-  "waco/mars-wrigley.jpg": /\bmars\b/i
+  "waco/mars-wrigley.jpg": /\bmars\b/i,
+  "killeen/killeen-fort-hood-airport.jpg": /killeen[- ]fort hood regional airport|killeen (regional )?airport|\bgrk\b/i,
+  "killeen/central-texas-college.jpg": /central texas college.*(\$|bond|budget|construction|campus project|workforce|filing)|(\$|bond|budget|construction|workforce|filing).*central texas college/i,
+  "killeen/tamuct.jpg": /\bthe forge\b|(texas a&m[- ]central texas|\btamuct\b).*(\$|construction|renovation|campus project|workforce|filing)|(\$|construction|renovation|workforce|filing).*(texas a&m[- ]central texas|\btamuct\b)/i,
+  "killeen/fort-hood-bernie-beck-gate.jpg": /fort hood (contract|construction|project|economic impact|payroll|jobs)/i,
+  "killeen/downtown-killeen.jpg": /downtown killeen/i,
+  "killeen/bell-county-killeen-annex.jpg": /killeen annex/i,
+  "killeen/killeen-city-hall.jpg": /killeen (city )?council|killeen city hall|killeen impact fee/i
 };
 // Story types -> no-brand scenes that fit any city.
 const GENERIC = [
@@ -98,7 +105,7 @@ const GENERIC = [
   [/warehouse|distribution center|manufacturing building|industrial building|trailer|logistics/i, null, "generic/warehouse-docks.jpg"],
   [/construction|files? \$|state filing|groundbreaking|renovation/i, null, "generic/construction-crane.jpg"]
 ];
-const GENERAL = { Temple: ["temple/temple-city-sign.jpg", "temple/downtown-temple.jpg", "temple/temple-water-tower.jpg", "temple/downtown-temple-main-street.jpg"], Waco: ["waco/waco-entry-sign.jpg", "waco/waco-water-tower.jpg", "waco/downtown-austin-avenue.jpg", "waco/brazos-riverfront-skyline.jpg"] };
+const GENERAL = { Temple: ["temple/temple-city-sign.jpg", "temple/downtown-temple.jpg", "temple/temple-water-tower.jpg", "temple/downtown-temple-main-street.jpg"], Waco: ["waco/waco-entry-sign.jpg", "waco/waco-water-tower.jpg", "waco/downtown-austin-avenue.jpg", "waco/brazos-riverfront-skyline.jpg"], Killeen: ["killeen/killeen-welcome-sign.jpg", "killeen/greetings-from-killeen-mural.jpg", "killeen/downtown-killeen.jpg"] };
 
 const byFile = Object.fromEntries(IDX.map(i => [i.file.replace(/^art-library\//, ""), i]));
 const item = (f, how) => { const i = byFile[f]; if (!i) return null; return { file: path.join(DIR, f), rel: "art-library/" + f, label: i.label, kind: /concept/i.test(i.label) ? "concept" : i.city === "Any" ? "generic" : "place", how }; };
