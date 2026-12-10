@@ -140,5 +140,6 @@ window.ART_PROMPTS = {
   "254-construction-report-november-2026": "A Central Texas skyline mixing a factory, a new fire station and a park under construction, tower cranes and steel framing against an open sky, workers seen from behind, no signs or logos.",
   "agrilife-agritech-innovation-farm-hub-mcgregor-9-5-million": "A modern one-story research office building with a greenhouse beside it on open Central Texas farmland, rows of crops and a small weather tower nearby, a researcher seen from behind, no signs or logos.",
   "hobby-lobby-copperas-cove-update-5-million-state-filing": "A large new single-story big-box store building under construction beside a wide Central Texas road, steel frame and tilt-wall panels, a graded parking lot and rolling hills behind, no signs or logos.",
-  "premier-pension-solutions-hewitt-office-1-35-million": "A small new single-story brick and glass office building with a fresh parking lot on a quiet commercial street in a Central Texas suburb, young live oaks and an open sky."
+  "premier-pension-solutions-hewitt-office-1-35-million": "A small new single-story brick and glass office building with a fresh parking lot on a quiet commercial street in a Central Texas suburb, young live oaks and an open sky.",
+  "254-ledger-no-2-power-and-water-central-texas": "A wide Central Texas view at dusk: a high-voltage transmission line and substation in the foreground, a low windowless data center and a water treatment plant beyond, a full lake and rolling hills behind, no logos or text."
 };
