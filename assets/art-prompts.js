@@ -142,4 +142,6 @@ window.ART_PROMPTS = {
   "hobby-lobby-copperas-cove-update-5-million-state-filing": "A large new single-story big-box store building under construction beside a wide Central Texas road, steel frame and tilt-wall panels, a graded parking lot and rolling hills behind, no signs or logos.",
   "premier-pension-solutions-hewitt-office-1-35-million": "A small new single-story brick and glass office building with a fresh parking lot on a quiet commercial street in a Central Texas suburb, young live oaks and an open sky.",
   "254-ledger-no-2-power-and-water-central-texas": "A wide Central Texas view at dusk: a high-voltage transmission line and substation in the foreground, a low windowless data center and a water treatment plant beyond, a full lake and rolling hills behind, no logos or text."
+  "i-14-route-study-copperas-cove-lometa-comments-jan-8": "A four-lane divided highway running west through rolling Central Texas ranch land and cedar-covered hills toward a small town, a surveyor seen from behind with a tripod on the shoulder, no signs with words.",
+  "254-housing-report-november-2026-nar-sales-lowest-since-2010": "A quiet Central Texas subdivision street with single-story brick homes and young live oaks, a blank yard sign in one front lawn, a couple seen from behind walking past in late afternoon light.",
 };

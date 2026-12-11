@@ -2,12 +2,12 @@
 // Rates: Mortgage News Daily (daily index, weekdays) and Freddie Mac PMMS (weekly, Thursdays).
 // Local: Realtor.com metro data via FRED (monthly). Austin: Unlock MLS / Austin Board of REALTORS (monthly). National: NAR (monthly).
 window.MARKET = {
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   rates: {
-    daily: { label: "Daily 30-yr fixed", v: 7.33, chg: -0.02, asOf: "Dec 9, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
-    daily15: { label: "Daily 15-yr fixed", v: 6.94, chg: -0.01, asOf: "Dec 9, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
-    weekly: { label: "Freddie Mac 30-yr avg", v: 7.21, prev: 7.21, yearAgo: 6.19, asOf: "Dec 3, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] },
-    weekly15: { label: "Freddie Mac 15-yr avg", v: 6.50, prev: 6.54, yearAgo: 5.44, asOf: "Dec 3, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] }
+    daily: { label: "Daily 30-yr fixed", v: 7.33, chg: 0.00, asOf: "Dec 10, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    daily15: { label: "Daily 15-yr fixed", v: 6.94, chg: 0.00, asOf: "Dec 10, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    weekly: { label: "Freddie Mac 30-yr avg", v: 7.23, prev: 7.21, yearAgo: 6.22, asOf: "Dec 10, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] },
+    weekly15: { label: "Freddie Mac 15-yr avg", v: 6.51, prev: 6.50, yearAgo: 5.54, asOf: "Dec 10, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] }
   },
   local: [
     { name: "Killeen-Temple metro", sub: "Bell, Coryell & Lampasas counties", month: "Oct 2026",
@@ -20,11 +20,11 @@ window.MARKET = {
       stats: [["Median sold price", 404802, "$", -6.9], ["Closed sales", 2114, "", -11.4], ["Months of inventory", 6.2, "", null, "up 0.4 from a year ago"]],
       src: ["Unlock MLS / Austin Board of REALTORS", "https://www.unlockmls.com/news/october-2026-central-texas-housing-report"] }
   ],
-  national: { month: "Oct 2026",
-    stats: [["Median existing-home price", 416700, "$", 0.4], ["Annual sales pace", "3.75M", "", -8.8, "lowest since 2010"], ["Months of supply", 5.1, "", null, "1.59M homes for sale"], ["Median days on market", 35, "", null, "33 in September"]],
-    src: ["National Association of REALTORS", "https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"] },
+  national: { month: "Nov 2026",
+    stats: [["Median existing-home price", 409400, "$", -0.1], ["Annual sales pace", "3.49M", "", -14.7, "lowest since July 2010"], ["Months of supply", 5.2, "", null, "1.50M homes for sale"], ["Median days on market", 39, "", null, "35 in October"]],
+    src: ["National Association of REALTORS", "https://nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november"] },
   takeaways: {
-    buyers: "Rates are still above 7%. Freddie Mac's weekly 30-year average held at 7.21% on Dec. 3, about a point higher than a year ago, and the daily index was 7.33% on Dec. 9. 254 prices are softer than a year ago and homes are sitting 77 to 79 days. That gives buyers room to negotiate on price, repairs and closing costs. Get pre-approved and compare at least three lenders.",
+    buyers: "Rates are still above 7%. Freddie Mac's weekly 30-year average rose to 7.23% on Dec. 10, about a point higher than a year ago, and the daily index was 7.33% the same day. U.S. home sales fell in November to their slowest pace since 2010. 254 prices are softer than a year ago and homes are sitting 77 to 79 days. That gives buyers room to negotiate on price, repairs and closing costs. Get pre-approved and compare at least three lenders.",
     sellers: "More competition and longer market times mean pricing right on day one matters. List prices in Killeen-Temple are down about 7% from a year ago. Expect buyers to ask for concessions.",
     owners: "Values have flattened, not crashed. If you locked a rate under 5%, there is little reason to refinance now. Watch your 2027 appraisal notice in the spring and protest if it's out of line with nearby sales."
   },
