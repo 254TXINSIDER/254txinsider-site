@@ -4,7 +4,7 @@
 // type: Restaurant | Coffee & Dessert | Retail | Grocery | Fitness | Entertainment | Health | Services | Hotel | Housing | Industrial | Development | Roads | Government
 // status: Now open | Opening soon | Under construction | Permit filed | Announced | Proposed | Closing | Closed
 window.COMING = {
-  updated: "2026-12-11",
+  updated: "2026-12-12",
   items: [
     {"id":"oppidan-temple-data-center","n":"Oppidan Temple Data Center (Phase 2)","type":"Industrial","city":"Temple","where":"2313 Eberhardt Rd.","status":"Permit filed","eta":"Aug. 2027 (filing)","d":"A $44.8 million buildout of data halls 2 through 5 inside the existing 5MW data center, which was first filed at $31 million in 2025.","src":["TDLR filing TABS2027007273","https://www.tdlr.texas.gov/TABS/Search/Print/TABS2027007273"],"story":"/news/oppidan-temple-data-center-phase-2-44-million/","added":"2026-12-06","val":44845000,"hist":[["2026-12-06","Permit filed","Added to the Coming to the 254 tracker."]]},
     {"id":"austin-retina-associates-waco","n":"Austin Retina Associates eye care center","type":"Health","city":"Waco","where":"2401 Ambassador Dr.","status":"Permit filed","eta":"Jan. 2028 (filing)","d":"An $8 million, 14,845-square-foot eye care center across the street from the practice's current Waco clinic.","src":["TDLR filing TABS2027004583","https://www.tdlr.texas.gov/TABS/Projects/TABS2027004583"],"story":"/news/austin-retina-associates-waco-8-million-eye-care-center/","added":"2026-12-04","val":8000000,"hist":[["2026-12-04","Permit filed","Added to the Coming to the 254 tracker."]]},
