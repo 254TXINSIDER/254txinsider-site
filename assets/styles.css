@@ -1026,7 +1026,9 @@ h1, h2, h3, h4 { font-family: var(--serif); text-transform: none; letter-spacing
   section.block { padding-top: 20px; padding-bottom: 20px; }
   .lead:has(.lead-img) { padding-bottom: 12px; }
   /* section nav: smaller type, edge fade so it reads as scrollable rather than cut off */
-  .secnav .wrap { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+  /* fade drawn as an overlay, not a mask: a mask on .wrap hid the More dropdown on phones */
+  .secnav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 40px; background: linear-gradient(to right, rgba(19,33,60,0), var(--navy)); pointer-events: none; }
+  .nav-drop { max-height: 70vh; overflow-y: auto; grid-template-columns: 1fr; }
   .secnav a { font-size: 13px; padding-left: 10px; padding-right: 10px; }
   .top-cities { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
 }
