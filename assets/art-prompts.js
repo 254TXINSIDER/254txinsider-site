@@ -144,4 +144,5 @@ window.ART_PROMPTS = {
   "254-ledger-no-2-power-and-water-central-texas": "A wide Central Texas view at dusk: a high-voltage transmission line and substation in the foreground, a low windowless data center and a water treatment plant beyond, a full lake and rolling hills behind, no logos or text.",
   "i-14-route-study-copperas-cove-lometa-comments-jan-8": "A four-lane divided highway running west through rolling Central Texas ranch land and cedar-covered hills toward a small town, a surveyor seen from behind with a tripod on the shoulder, no signs with words.",
   "254-housing-report-november-2026-nar-sales-lowest-since-2010": "A quiet Central Texas subdivision street with single-story brick homes and young live oaks, a blank yard sign in one front lawn, a couple seen from behind walking past in late afternoon light.",
+  "killeen-fort-hood-fiber-backbone-5-million-state-grant": "A utility crew seen from behind laying orange fiber-optic conduit in a long open trench beside a road at the edge of a Central Texas Army post, a chain-link fence and low hills behind, no signs with words or logos.",
 };
