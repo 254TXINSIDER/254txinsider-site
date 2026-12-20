@@ -147,4 +147,5 @@ window.ART_PROMPTS = {
   "killeen-fort-hood-fiber-backbone-5-million-state-grant": "A utility crew seen from behind laying orange fiber-optic conduit in a long open trench beside a road at the edge of a Central Texas Army post, a chain-link fence and low hills behind, no signs with words or logos.",
   "254-jobs-report-november-2026-killeen-temple-waco-unemployment": "Workers seen from behind and from the side walking into a large Central Texas warehouse and manufacturing building at shift change in early morning light, a parking lot and rolling hills behind, no signs with words or logos.",
   "tia-juanitas-fish-camp-harker-heights-1-million": "A large modern single-story restaurant building with a wide covered patio and a big parking lot beside a busy suburban Central Texas road, workers seen from behind carrying renovation materials, no signs with words or logos.",
+  "c-store-temple-3510-airport-road-2-million": "A newly framed single-story convenience store building under construction on a cleared lot beside a two-lane Central Texas road, a fresh concrete parking lot being poured, workers seen from behind, no signs with words or logos.",
 };
