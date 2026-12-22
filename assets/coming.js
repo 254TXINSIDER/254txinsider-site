@@ -4,7 +4,7 @@
 // type: Restaurant | Coffee & Dessert | Retail | Grocery | Fitness | Entertainment | Health | Services | Hotel | Housing | Industrial | Development | Roads | Government
 // status: Now open | Opening soon | Under construction | Permit filed | Announced | Proposed | Closing | Closed
 window.COMING = {
-  updated: "2026-12-21",
+  updated: "2026-12-22",
   items: [
     {"id":"alamo-structural-steel-facility-lacy-lakeview","n":"Alamo Structural Steel new facility","type":"Industrial","city":"Lacy Lakeview","where":"Site not disclosed","status":"Proposed","eta":"TBA","d":"Steel fabricator Alamo Structural Steel asked Lacy Lakeview and McLennan County for a Chapter 380/381 incentive deal for a proposed new facility; council vote set Dec. 22, 2026.","src":["Lacy Lakeview City Council agenda, Dec. 22, 2026","https://www.lacylakeview.org/media/8246"],"story":"/news/alamo-structural-steel-lacy-lakeview-380-agreement-dec-22/","added":"2026-12-21","hist":[["2026-12-21","Proposed","Added to the Coming to the 254 tracker."]]},
     {"id":"c-store-3510-airport-road-temple","n":"Convenience store (3510 Airport Rd.)","type":"Retail","city":"Temple","where":"3510 Airport Rd.","status":"Permit filed","eta":"Oct. 2027 (filing)","d":"A $2 million, 3,995-square-foot convenience store with parking and site work by Temple Bros Investments LLC, with construction set for March to October 2027.","src":["TDLR filing TABS2027007941","https://www.zabalist.com/projects/TABS2027007941"],"story":"/news/c-store-temple-3510-airport-road-2-million/","added":"2026-12-20","val":2000000,"hist":[["2026-12-20","Permit filed","Added to the Coming to the 254 tracker."]]},
