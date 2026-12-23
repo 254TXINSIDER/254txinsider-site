@@ -2,10 +2,10 @@
 // Rates: Mortgage News Daily (daily index, weekdays) and Freddie Mac PMMS (weekly, Thursdays).
 // Local: Realtor.com metro data via FRED (monthly). Austin: Unlock MLS / Austin Board of REALTORS (monthly). National: NAR (monthly).
 window.MARKET = {
-  updated: "2026-12-22",
+  updated: "2026-12-23",
   rates: {
-    daily: { label: "Daily 30-yr fixed", v: 7.40, chg: 0.03, asOf: "Dec 21, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
-    daily15: { label: "Daily 15-yr fixed", v: 6.92, chg: 0.02, asOf: "Dec 21, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    daily: { label: "Daily 30-yr fixed", v: 7.41, chg: 0.01, asOf: "Dec 22, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    daily15: { label: "Daily 15-yr fixed", v: 6.92, chg: 0.00, asOf: "Dec 22, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
     weekly: { label: "Freddie Mac 30-yr avg", v: 7.15, prev: 7.23, yearAgo: 6.21, asOf: "Dec 17, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] },
     weekly15: { label: "Freddie Mac 15-yr avg", v: 6.55, prev: 6.51, yearAgo: 5.47, asOf: "Dec 17, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] }
   },
