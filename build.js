@@ -21,6 +21,8 @@ const SECTIONS = [
 const SEC = {}; SECTIONS.forEach(s => SEC[s[0]] = { key: s[0], short: s[1], name: s[2], desc: s[3] });
 
 // ---------- load stories ----------
+// Data files that fail to load would ship empty pages, so the SEO check reports them and the build fails.
+const DATA_ERRORS = [], dataErr = (f, e) => { DATA_ERRORS.push(`assets/${f} did not load: ${e.message}`); console.log(f + ":", e.message); };
 const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/stories.js"), "utf8"), sandbox);
 const TODAY_CT = process.env.PREVIEW_DATE || new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); // stories dated in the future stay hidden until that morning
 // FOCUS (Jake, Dec. 1, 2026): the site covers business, economic development, growth, real estate, markets and government only.
@@ -108,7 +110,7 @@ function localPros() {
 <h3>Claim a spot or ask about rates</h3><div class="pf-row"><label>Your name <input name="name" required></label><label>Business name <input name="business" required></label><label>Category <select name="category" id="pf-cat">${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></label><label>Phone <input name="phone" type="tel"></label><label>Email <input name="email" type="email" required></label><label>Website <input name="website" placeholder="optional"></label></div><label class="pf-msg">Anything we should know? <textarea name="message" rows="3" placeholder="Areas you serve, what you'd like to promote..."></textarea></label><button class="btn" type="submit">Send, we'll call you</button><p class="hs-note">Sponsored listings are marked "Sponsored." ${NAME} does not endorse any business.</p></form></div>`;
 }
 // ---------- 254 Scoreboard ----------
-const ssb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/scores.js"), "utf8"), ssb); } catch (e) { console.log("scores.js:", e.message); }
+const ssb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/scores.js"), "utf8"), ssb); } catch (e) { dataErr("scores.js", e); }
 const SC = ssb.window.SCORES || { updated: "", sports: [] };
 const sbDate = d => { const x = new Date(d + "T12:00:00"); return x.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" }); };
 const STATUS = { playoffs: ["Playoffs", "sb-po"], season: ["In season", "sb-in"], off: ["Off season", "sb-off"] };
@@ -224,7 +226,7 @@ ${stories.length ? `<h2 class="list-head">${esc(sc.name)} <span>stories</span></
 }
 const schoolIndex = () => `<section class="sc-index"><h2 class="list-head">Find your <span>school</span></h2><h5 class="sb-h">High schools</h5><div class="sc-grid">${SCHOOLS.filter(s => s.lv === "HS").map(s => `<a href="${s.url}">${esc(s.name.replace(/ High School$/, ""))}<span>${esc(s.city)}</span></a>`).join("")}</div><h5 class="sb-h">Colleges</h5><div class="sc-grid">${SCHOOLS.filter(s => s.lv === "College").map(s => `<a href="${s.url}">${esc(s.name)}<span>${esc(s.city)}</span></a>`).join("")}</div></section>`;
 // ---------- Coming to the 254 tracker ----------
-const csb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/coming.js"), "utf8"), csb); } catch (e) { console.log("coming.js:", e.message); }
+const csb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/coming.js"), "utf8"), csb); } catch (e) { dataErr("coming.js", e); }
 const CM = csb.window.COMING || { updated: "", items: [] };
 const CM_ORDER = ["Opening soon", "Under construction", "Permit filed", "Announced", "Proposed", "Now open", "Closing", "Closed"];
 const CM_CLS = { "Opening soon": "cm-soon", "Under construction": "cm-build", "Permit filed": "cm-permit", "Announced": "cm-ann", "Proposed": "cm-prop", "Now open": "cm-open", "Closing": "cm-close", "Closed": "cm-close" };
@@ -296,7 +298,7 @@ const gpStory = s => isBell(s.city) && (["growth", "real-estate", "business"].in
 const TOPCO_PROMO = `<a class="bld-promo" href="/top-companies/"><b>Top 254 Companies in the 254</b><span>The 254 most important businesses in Central Texas, by county and industry. →</span></a>`;
 const COMING_PROMO = `<a class="bld-promo" href="/coming-to-the-254/"><b>Coming to the 254</b><span>Every new restaurant, store and project on the way in Temple, Killeen, Waco, Belton and beyond. →</span></a>`;
 // ---------- Sip the 254 (wine) + authors ----------
-const wsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/wine.js"), "utf8"), wsb); } catch (e) { console.log("wine.js:", e.message); }
+const wsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/wine.js"), "utf8"), wsb); } catch (e) { dataErr("wine.js", e); }
 const WN = wsb.window.WINE || { places: [], market: { idx: [], context: [], src: [] }, texas: { stats: [], src: ["", ""] } };
 const AUTHORS = { "jake-ruse": { name: "Jake Ruse", url: "/authors/jake-ruse/", ledgerTitle: "Founder of 254 Texas Insider; author of The 254 Ledger", ledgerBio: "Jake Ruse is the founder of 254 Texas Insider and the author of The 254 Ledger, a weekly letter on the Central Texas economy. He began his career in education and coaching, holds an MBA and has since worked across real estate, energy and commercial HVAC, giving him a ground-level view of how the region builds, invests and grows. Business and civic leaders can reach him at jake.ruse@254txinsider.com.", pageBio: "Jake Ruse is the founder of 254 Texas Insider and the author of The 254 Ledger, a weekly letter on the Central Texas economy published every Thursday. He began his career as an educator and coach, holds an MBA and has since worked across real estate, energy and commercial HVAC. Teaching has stayed at the center of his work, and in The 254 Ledger he explains a complicated regional economy in plain language. Each field gave him a different view of the same economy: education and coaching showed him how people and teams develop; real estate showed him how land and communities grow; energy showed him the scale of Texas industry; and commercial HVAC puts him inside the plants, hospitals and facilities that keep Central Texas running. Through The 254 Ledger he studies where capital is flowing across Central Texas, what is limiting growth, who can solve it and what comes next. Business, civic and economic development leaders with news or perspective on the region can reach him at jake.ruse@254txinsider.com.", title: "Founder of 254 Texas Insider; author of The 254 Ledger", bio: "Jake Ruse founded 254 Texas Insider in Temple and writes The 254 Ledger, a weekly letter on the Central Texas economy. A former educator and coach with an MBA, he has since worked across real estate, energy and commercial HVAC." } };
 const authorOf = s => AUTHORS[s.author] || null;
@@ -343,7 +345,7 @@ function authorPage(id) {
 }
 const SIP_PROMO = `<a class="bld-promo" href="/sip-the-254/"><b>Sip the 254 with Jake Ruse</b><span>Wineries, tasting rooms, mead and wine bars across Central Texas, plus how fine wine is trading. →</span></a>`;
 // ---------- Golf in the 254 ----------
-const gsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/golf.js"), "utf8"), gsb); } catch (e) { console.log("golf.js:", e.message); }
+const gsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/golf.js"), "utf8"), gsb); } catch (e) { dataErr("golf.js", e); }
 const GF = gsb.window.GOLF || { places: [], events: [] };
 const GOLF_FEATS = [["nine", "9-hole or par-3"], ["range", "Driving range"], ["lessons", "Lessons"], ["beginner", "Beginner-friendly"], ["walk", "Walking allowed"], ["lights", "Night golf"], ["military", "Military-friendly"], ["junior", "Junior programs"]];
 const GOLF_TRACKS = [["basics", "Golf Basics", "Mondays: plain-English help for new players. Which club to hit, how scoring works, which tees to play, scramble etiquette."], ["advanced", "Lower Your Score", "Wednesdays: course management, wedge distance control, shot shaping, practice plans, and playing Central Texas wind, heat and Bermuda greens."], ["weekend", "Where to Play This Weekend", "Fridays: a 254 course worth your Saturday, plus tournaments and specials coming up."]];
@@ -389,7 +391,7 @@ ${GOLF_SPONSOR}
 }
 const GOLF_PROMO = `<a class="bld-promo" href="/golf/"><b>Golf in the 254</b><span>Every course from Temple to Waco, a golf-weather check, tournaments and tips for every level. →</span></a>`;
 // ---------- Trails & Hiking ----------
-const tsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/trails.js"), "utf8"), tsb); } catch (e) { console.log("trails.js:", e.message); }
+const tsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/trails.js"), "utf8"), tsb); } catch (e) { dataErr("trails.js", e); }
 const TR = tsb.window.TRAILS || { trails: [], picks: [] };
 const TR_FEATS = [["paved", "Paved"], ["natural", "Dirt trail"], ["water", "Water views"], ["shade", "Shady"], ["dogs", "Dog-friendly"], ["kids", "Good for kids"], ["restrooms", "Restrooms"], ["bikes", "Shared with bikes"], ["fee", "Entry fee"], ["seasonal", "Seasonal closure"]];
 const TR_MONTH = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })).getMonth() + 1;
@@ -448,7 +450,7 @@ ${TR_SPONSOR}
 }
 const TRAILS_PROMO = `<a class="bld-promo" href="/trails/"><b>Trails &amp; Hiking in the 254</b><span>Waterfalls, river trails, paved family walks and the "Best for…" picks, with a heat check before you go. →</span></a>`;
 // ---------- Youth Sports in the 254 ----------
-const ysb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/sports.js"), "utf8"), ysb); } catch (e) { console.log("sports.js:", e.message); }
+const ysb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/sports.js"), "utf8"), ysb); } catch (e) { dataErr("sports.js", e); }
 const YS = ysb.window.SPORTS || { places: [], leagues: [] };
 const YS_SPORTS = [["baseball", "Baseball"], ["softball", "Softball"], ["tball", "Tee ball"], ["soccer", "Soccer"], ["football", "Football"], ["basketball", "Basketball"], ["volleyball", "Volleyball"], ["tennis", "Tennis"]];
 const YS_AMEN = [["turf", "Turf fields"], ["lights", "Lights"], ["concessions", "Concessions"], ["restrooms", "Restrooms"], ["playground", "Playground"], ["cages", "Batting cages"], ["suite", "A/C suite"], ["inclusive", "Inclusive / accessible"]];
@@ -495,7 +497,7 @@ ${YS_SPONSOR}
 }
 const YS_PROMO = `<a class="bld-promo" href="/youth-sports/"><b>Youth Sports in the 254</b><span>Sports complexes, league sign-ups and a weekend game-day forecast for softball, baseball, soccer and more. →</span></a>`;
 // ---------- Parks & Splash Pads ----------
-const pkb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/parks.js"), "utf8"), pkb); } catch (e) { console.log("parks.js:", e.message); }
+const pkb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/parks.js"), "utf8"), pkb); } catch (e) { dataErr("parks.js", e); }
 const PK = pkb.window.PARKS || { parks: [], picks: [] };
 const PK_FEATS = [["splash", "Splash pad"], ["covered", "Covered"], ["toddler", "Toddler area"], ["access", "Accessible playground"], ["restrooms", "Restrooms"], ["rentals", "Pavilion rentals"], ["trail", "Walking trail"]];
 const pkF = x => (x.feats || []).concat(x.splash ? ["splash"] : [], x.covered ? ["covered"] : [], x.toddler ? ["toddler"] : [], x.access ? ["access"] : []);
@@ -540,7 +542,7 @@ ${PK_SPONSOR}
 }
 const PARKS_PROMO = `<a class="bld-promo" href="/parks/"><b>Parks &amp; Splash Pads in the 254</b><span>Free splash pads and the best playgrounds for kids, with covered, toddler and accessible details. →</span></a>`;
 // ---------- City Services ----------
-const svb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/services.js"), "utf8"), svb); } catch (e) { console.log("services.js:", e.message); }
+const svb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/services.js"), "utf8"), svb); } catch (e) { dataErr("services.js", e); }
 const SV = svb.window.SERVICES || { cities: [], counties: [] };
 const svTel = n => `<a href="tel:+1${n.replace(/\D/g, "")}">${esc(n)}</a>`;
 const svPhones = ph => `<ul class="sv-ph">${ph.map(([l, n]) => `<li><span>${esc(l)}</span> ${svTel(n)}</li>`).join("")}</ul>`;
@@ -572,7 +574,7 @@ ${SV_SPONSOR}
 }
 const SV_PROMO = `<a class="bld-promo" href="/city-services/"><b>City Services in the 254</b><span>Police and fire non-emergency numbers, water, trash and power for every city. →</span></a>`;
 // ---------- Holiday hours + Food help ----------
-const hpb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/help.js"), "utf8"), hpb); } catch (e) { console.log("help.js:", e.message); }
+const hpb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/help.js"), "utf8"), hpb); } catch (e) { dataErr("help.js", e); }
 const HP = hpb.window.HELP || { hours: [], meals: [], pantries: [], holiday: { name: "Holiday", label: "" } };
 const hpCard = x => `<article class="cm-card hp-card" id="${esc(x.id)}"><div class="cm-top"><span class="cm-st">${esc(x.type)}</span></div><h3>${esc(x.n)}</h3>
 ${x.trash ? `<p class="cm-d"><b>🗑 Trash and recycling:</b> ${esc(x.trash)}</p>` : ""}${x.offices ? `<p class="cm-d"><b>${x.type === "Store" ? "🛒 Hours" : x.type === "Transit" ? "🚌 Service" : "🏛 Offices"}:</b> ${esc(x.offices)}</p>` : ""}${x.library ? `<p class="cm-d"><b>📚 Library:</b> ${esc(x.library)}</p>` : ""}${x.transit ? `<p class="cm-d"><b>🚌 Transit:</b> ${esc(x.transit)}</p>` : ""}
@@ -611,7 +613,7 @@ ${guideExtras("food-help")}
 }
 const HELP_PROMO = `<a class="bld-promo" href="/holiday-hours/"><b>Holiday Hours in the 254</b><span>Trash pickup changes, city closures, post offices, banks and store hours for ${HP.holiday.name}. →</span></a><a class="bld-promo" href="/food-help/"><b>Free Meals &amp; Food Help</b><span>Free holiday meals, hot meals and food pantries across the 254. →</span></a>`;
 // ---------- Theater & Live Music ----------
-const arb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/arts.js"), "utf8"), arb); } catch (e) { console.log("arts.js:", e.message); }
+const arb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/arts.js"), "utf8"), arb); } catch (e) { dataErr("arts.js", e); }
 const AR = arb.window.ARTS || { places: [], picks: [] };
 const AR_KINDS = ["Theater", "College & University", "Symphony & Dance", "Live Music", "Concert Hall & Arena", "Free Concert Series", "Classes"];
 const AR_FEATS = [["free", "Free"], ["kids", "Good for kids"], ["family", "Family"], ["date", "Date night"], ["outdoor", "Outdoors"], ["season", "Full season"], ["food", "Food"], ["drinks", "Drinks"]];
@@ -657,7 +659,7 @@ ${AR_SPONSOR}
 }
 const ARTS_PROMO = `<a class="bld-promo" href="/arts/"><b>Theater &amp; Live Music in the 254</b><span>Plays, concerts, the symphony, live music venues and free outdoor concerts, with what's on this month. →</span></a>`;
 // ---------- Where to Stay ----------
-const ldb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/lodging.js"), "utf8"), ldb); } catch (e) { console.log("lodging.js:", e.message); }
+const ldb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/lodging.js"), "utf8"), ldb); } catch (e) { dataErr("lodging.js", e); }
 const LD = ldb.window.LODGING || { hotels: [] };
 const LD_TIERS = ["Upscale & boutique", "Mid-range", "Budget-friendly"];
 const LD_FEATS = [["pool", "Pool"], ["breakfast", "Free breakfast"], ["pets", "Pet-friendly"], ["restaurant", "Restaurant or bar"], ["historic", "Historic"], ["downtown", "Walk to downtown"], ["parking", "Free parking"]];
@@ -692,7 +694,7 @@ ${LD_SPONSOR}
 }
 const STAY_PROMO = `<a class="bld-promo" href="/stay/"><b>Where to Stay in the 254</b><span>Hotels from boutique to budget in Waco, Temple, Killeen and Salado, with direct booking links. →</span></a>`;
 // ---------- Child Care / Daycare ----------
-const dcb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/daycare.js"), "utf8"), dcb); } catch (e) { console.log("daycare.js:", e.message); }
+const dcb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/daycare.js"), "utf8"), dcb); } catch (e) { dataErr("daycare.js", e); }
 const DC = dcb.window.DAYCARE || { centers: [] };
 const DC_FEATS = [["infant", "Infants"], ["school", "Before/after school"], ["pickup", "School pickup"], ["night", "Night care"], ["parttime", "Part-time or drop-in"], ["weekend", "Weekends"], ["meals", "Meals provided"], ["subsidy", "Takes state scholarships"], ["accredited", "Accredited"]];
 const dcCard = x => { let ll = x.ll, ap = false; const b = CITY_LL[x.city]; if (!ll && b) { let h = 0; for (const ch of x.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ll = [+(b[0] + ((h % 100) - 50) / 5000).toFixed(5), +(b[1] + (((h >> 7) % 100) - 50) / 5000).toFixed(5)]; ap = true; }
@@ -741,7 +743,7 @@ ${DC_SPONSOR}
 }
 const DC_PROMO = `<a class="bld-promo" href="/child-care/"><b>Child Care &amp; Daycare in the 254</b><span>Every licensed center with hours, ages, directions and state inspection records, plus help paying for care. →</span></a>`;
 // ---------- Christmas lights & holiday guide ----------
-const hlb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/holiday.js"), "utf8"), hlb); } catch (e) { console.log("holiday.js:", e.message); }
+const hlb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/holiday.js"), "utf8"), hlb); } catch (e) { dataErr("holiday.js", e); }
 const HL = hlb.window.HOLIDAY || { displays: [], events: [] };
 const HL_RX = /christmas|holiday|santa|parade|tree lighting|lights|wonderland|kringle|jingle|yuletide|mistletoe|nutcracker|carol|krist kindl|stroll|rink|frost fest|polar express|grinch/i;
 const hlDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -786,7 +788,7 @@ ${HL_SPONSOR}
 }
 const HOLIDAY_PROMO = `<a class="bld-promo" href="/christmas-lights/"><b>Christmas Lights &amp; Holiday Events in the 254</b><span>Drive-thru light displays, parades, tree lightings, Santa and holiday markets in every town. →</span></a>`;
 // ---------- Visit Waco ----------
-const vsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/visit.js"), "utf8"), vsb); } catch (e) { console.log("visit.js:", e.message); }
+const vsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/visit.js"), "utf8"), vsb); } catch (e) { dataErr("visit.js", e); }
 const VW = vsb.window.VISIT || { places: [], itineraries: [] };
 const VW_FEATS = [["free", "Free"], ["kids", "Good with kids"], ["rainy", "Rainy day"], ["outdoors", "Outdoors"], ["food", "Food & drink"]];
 const vwCard = x => { const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n + ", " + x.where + ", Waco, TX")}`, ext = /^https?:/.test(x.src[1]);
@@ -887,7 +889,7 @@ ${guideExtras("right-now")}
 }
 const RN_PROMO = `<a class="bld-promo" href="/right-now/"><b>Right Now in the 254</b><span>Weather alerts, school closings, burn bans, lake levels and power outages in one place. →</span></a>`;
 // ---------- Local guides: dog parks, swimming, school calendars, jobs ----------
-const lcb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/local.js"), "utf8"), lcb); } catch (e) { console.log("local.js:", e.message); }
+const lcb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/local.js"), "utf8"), lcb); } catch (e) { dataErr("local.js", e); }
 const LC = lcb.window.LOCAL || { dogparks: [], swim: [], schools: [], employers: [], help: [] };
 const lcMap = (n, w) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n + ", " + w + ", TX")}`;
 const lcFilters = (ph, cities, types, feats, tl) => `<div class="sb-filters"><input class="cm-search" id="cm-q" type="search" placeholder="${ph}"><div class="tdo-chips" id="cm-city"><button class="chip on" data-v="all">All towns</button>${cities.map(c => `<button class="chip" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="tdo-chips" id="cm-type"${types.length ? "" : " hidden"}><button class="chip on" data-v="all">${tl || "Everything"}</button>${types.map(t => `<button class="chip" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="tdo-chips" id="cm-feat"><button class="chip on" data-v="all">Any</button>${feats.map(f => `<button class="chip" data-v="${f[0]}">${esc(f[1])}</button>`).join("")}</div></div>`;
@@ -948,7 +950,7 @@ ${guideExtras("school-calendars")}
 </div></section>`;
 }
 // ---------- Churches + Daily Bible ----------
-const fab = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/faith.js"), "utf8"), fab); } catch (e) { console.log("faith.js:", e.message); }
+const fab = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/faith.js"), "utf8"), fab); } catch (e) { dataErr("faith.js", e); }
 const FA = fab.window.FAITH || { churches: [], bible: [] };
 const CH_FEATS = [["nursery", "Kids care during service"], ["school", "Private school"], ["preschool", "Preschool / Day Out"], ["spanish", "Spanish service"], ["lang", "Other languages"]];
 const CH_DENOMS = ["Baptist", "Catholic", "Methodist", "Non-denominational", "Lutheran", "Episcopal", "Presbyterian", "Church of Christ", "Assemblies of God", "Latter-day Saints", "Other"];
@@ -1034,7 +1036,7 @@ const gDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { mont
 const gList = a => { a = [...new Set(a)]; return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1]; };
 const gByCity = (items, name = x => x.n) => [...new Set(items.map(x => x.city))].map(c => `${c}: ${gList(items.filter(x => x.city === c).map(name))}`).join(". ");
 // ---------- Local government guide ("Who runs the 254") ----------
-const gvb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/gov.js"), "utf8"), gvb); } catch (e) { console.log("gov.js:", e.message); }
+const gvb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/gov.js"), "utf8"), gvb); } catch (e) { dataErr("gov.js", e); }
 const GV = gvb.window.GOV || { updated: "2026-11-22", places: [] };
 const gvE = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const gvA = (u, t) => u ? `<a href="${gvE(u)}" target="_blank" rel="noopener">${t} ↗</a>` : "";
@@ -1220,13 +1222,13 @@ const guideExtras = k => { const g = GUIDES[k]; return `${faqHtml("Common <span>
 const guideLd = k => { const g = GUIDES[k], towns = [...new Set(g.towns())];
   return [faqLd(g.faq()), { "@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + g.url + "#page", url: SITE + g.url, name: g.name, inLanguage: "en-US", dateModified: g.date(), isPartOf: { "@type": "WebSite", name: NAME, url: SITE }, publisher: { "@type": "NewsMediaOrganization", name: NAME, url: SITE }, about: { "@type": "Place", name: "Central Texas (254 area code)" }, spatialCoverage: towns.map(t => ({ "@type": "City", name: t, containedInPlace: { "@type": "State", name: "Texas" } })) }]; };
 // ---------- Breaking banner ----------
-const bsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/breaking.js"), "utf8"), bsb); } catch (e) { console.log("breaking.js:", e.message); }
+const bsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/breaking.js"), "utf8"), bsb); } catch (e) { dataErr("breaking.js", e); }
 const BR = bsb.window.BREAKING || {};
 const breakingBar = () => BR.on && BR.text && Date.parse(BR.until) > Date.now() ? `<div class="br-bar" data-until="${esc(BR.until)}"><div class="wrap"><span class="br-tag">${esc(BR.label || "Breaking")}</span>${BR.url ? `<a href="${esc(BR.url)}">${esc(BR.text)} →</a>` : `<span>${esc(BR.text)}</span>`}</div></div>` : "";
 // ---------- Navigation groups + Advertise ----------
 const NAV_MAIN = ["latest", "business", "growth", "real-estate", "markets", "government"];
 const NAV_GROUPS = [
-  ["Business & Growth", [["Coming to the 254", "/coming-to-the-254/"], ["Biggest Projects of 2026", "/biggest-projects-2026/"], ["254 Incentive Tracker", "/incentives/"], ["Development Tracker", "/development-tracker/"], ["The 254 Ledger", "/letters/"], ["Top 254 Companies", "/top-companies/"], ["Largest Employers", "/largest-employers/"], ["Jobs & Who's Hiring", "/jobs/"], ["Commercial Projects", "/build/"]]],
+  ["Business & Growth", [["Coming to the 254", "/coming-to-the-254/"], ["Biggest Projects of 2026", "/biggest-projects-2026/"], ["254 Incentive Tracker", "/incentives/"], ["Development Tracker", "/development-tracker/"], ["The 254 Ledger", "/letters/"], ["Top 254 Companies", "/top-companies/"], ["Largest Employers", "/largest-employers/"], ["Aerospace & Space", "/aerospace/"], ["Jobs & Who's Hiring", "/jobs/"], ["Commercial Projects", "/build/"]]],
   ["Data & Government", [["254 Housing Dashboard", "/real-estate/"], ["Markets & Rates", "/markets/"], ["Who Runs the 254", "/local-government/"], ["Search", "/search/"]]],
   ["About", [["Send a Confidential Tip", "/tips/"], ["Podcast", "/podcast/"], ["Editorial Standards", "/standards/"], ["Advertise", "/advertise/"], ["Contact", "/contact/"]]]
 ];
@@ -1369,7 +1371,7 @@ ${isBell(x.city) ? GROWTH_PARTNER(x.city, false) : ""}
   return { html, crumbs, faq: [[q, ans]] };
 }
 // ---------- Top 254 Companies in the 254 ----------
-const cosb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/companies.js"), "utf8"), cosb); } catch (e) { console.log("companies.js:", e.message); }
+const cosb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/companies.js"), "utf8"), cosb); } catch (e) { dataErr("companies.js", e); }
 const CO = cosb.window.COMPANIES || { updated: "", items: [] };
 // The 254 Portrait
 const ppsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/people.js"), "utf8"), ppsb); } catch (e) { }
@@ -1871,7 +1873,7 @@ simple("about/index.html", "/about/", `About ${NAME} | The Business Journal for 
 <section class="block"><div class="wrap prose">
 <h2>What we cover</h2><ul><li><b>Economic development:</b> incentive deals, tax breaks, EDC land and job deals, and new industrial parks.</li><li><b>Industrial and major projects:</b> plants, data centers, warehouses, energy, hospitals and roads.</li><li><b>Business:</b> openings, closings, expansions, layoffs and the region's big employers.</li><li><b>Major money:</b> sales tax, budgets, bonds, tax rates, big contracts, land and commercial real estate.</li><li><b>Real estate:</b> home prices, mortgage rates and the housing market.</li><li><b>Government that moves money:</b> the council, county and EDC votes behind all of it.</li></ul>
 <p>Our coverage area is Bell, McLennan, Coryell and Lampasas counties: Waco, Temple, Killeen, Belton, Harker Heights, Copperas Cove and the towns around them, treated as one regional economy.</p>
-<h2>What we publish</h2><ul><li><b>Daily news</b> built on filings, agendas, court records and official releases.</li><li><a href="/coming-to-the-254/">Coming to the 254</a>: every opening and major project, with dollars, status and dates.</li><li><a href="/biggest-projects-2026/">Biggest Projects of 2026</a>: the region's largest projects, ranked by dollar value.</li><li><a href="/incentives/">254 Incentive Tracker</a>: every tax break and incentive deal we can document, with the jobs promised and the record behind it.</li><li><a href="/largest-employers/">Largest Employers</a>: who employs the 254, from official city reports.</li><li><a href="/real-estate/">254 Housing Dashboard</a>: daily mortgage rates and monthly local home prices.</li><li><b>Agenda Watch</b> every Monday: the week's votes that involve money or development.</li><li><b>Monthly reports</b> on sales tax, construction and jobs.</li><li><a href="/letters/">The 254 Ledger</a> every Thursday: founder Jake Ruse's letter on the Central Texas economy, the one place for his analysis and opinion.</li></ul>
+<h2>What we publish</h2><ul><li><b>Daily news</b> built on filings, agendas, court records and official releases.</li><li><a href="/coming-to-the-254/">Coming to the 254</a>: every opening and major project, with dollars, status and dates.</li><li><a href="/biggest-projects-2026/">Biggest Projects of 2026</a>: the region's largest projects, ranked by dollar value.</li><li><a href="/incentives/">254 Incentive Tracker</a>: every tax break and incentive deal we can document, with the jobs promised and the record behind it.</li><li><a href="/largest-employers/">Largest Employers</a>: who employs the 254, from official city reports.</li><li><a href="/aerospace/">Aerospace and Space in the 254</a>: SpaceX McGregor, L3Harris Waco and the aerospace makers around them.</li><li><a href="/real-estate/">254 Housing Dashboard</a>: daily mortgage rates and monthly local home prices.</li><li><b>Agenda Watch</b> every Monday: the week's votes that involve money or development.</li><li><b>Monthly reports</b> on sales tax, construction and jobs.</li><li><a href="/letters/">The 254 Ledger</a> every Thursday: founder Jake Ruse's letter on the Central Texas economy, the one place for his analysis and opinion.</li></ul>
 <h2>How we report</h2><ul><li><b>Public records first.</b> Other outlets are tips; when one broke a story, we credit and link it.</li><li><b>Straight down the middle.</b> No political lean, no opinions in news stories, and every side's position stated fairly.</li><li><b>In our own words.</b> We don't copy other outlets' stories, and we don't quote people unless the quote comes from our own reporting.</li><li><b>Every story shows its work.</b> Sources are linked at the bottom, and public records are labeled.</li></ul>
 <h2>Who it's for</h2><p>Business owners, developers, brokers, contractors, bankers, economic development and city leaders, and anyone in the 254 who wants to know what's being built and why.</p>
 <h2>Our owner's business interests</h2><p>Founder Jake Ruse works in commercial HVAC and real estate in Central Texas, and 254 Build &amp; Facilities earns money by connecting commercial projects with local contractors. When a story involves a company, project or person Jake has a business relationship with, we say so in the story. Business interests and sponsors never change what we report or how.</p>
@@ -1886,7 +1888,7 @@ simple("contact/index.html", "/contact/", `Contact & News Tips | ${NAME}`, `Send
 <label>Topic <select name="topic" id="topic"><option value="tip">News tip</option><option value="podcast">Podcast guest</option><option value="advertise">Advertising</option><option value="other">Something else</option></select></label>
 <label>Message <textarea name="message" required></textarea></label><div><button class="btn" type="submit">Send</button></div></form></div></section>`);
 // ---------- Business data products: Biggest Projects, Incentive Tracker, Largest Employers, Tips ----------
-{ const load = f => { const sb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/" + f), "utf8"), sb); } catch (e) { console.log(f + ":", e.message); } return sb.window; };
+{ const load = f => { const sb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/" + f), "utf8"), sb); } catch (e) { dataErr(f, e); } return sb.window; };
   const INC = load("incentives.js").INCENTIVES || { updated: "", items: [] }, EMP = load("employers.js").EMPLOYERS || { updated: "", areas: [] };
   const usd = v => v == null ? "" : v >= 1e9 ? "$" + (v / 1e9).toFixed(v % 1e9 ? 1 : 0) + " billion" : v >= 1e6 ? "$" + (v / 1e6).toFixed(v % 1e6 && v < 1e8 ? 1 : 0).replace(/\.0$/, "") + " million" : "$" + Math.round(v).toLocaleString("en-US");
   const num = v => v == null ? "" : Number(v).toLocaleString("en-US");
@@ -1928,6 +1930,36 @@ simple("contact/index.html", "/contact/", `Contact & News Tips | ${NAME}`, `Send
       hero("The 254 List", "Largest Employers <span>in the 254</span>", "The top employers in each Central Texas city, with the employee counts each city publishes in its official financial report.", crumbs) +
       `<section class="block"><div class="wrap"><div class="city-nav">${A.map(a => `<a href="#${a.id}">${esc(a.area)}</a>`).join("")}</div>${A.map(a => `<h2 class="list-head" id="${a.id}">${esc(a.area)} <span>(${esc(a.county)} County)</span></h2>${tbl(["Rank", "Employer", "Employees", "Industry"], a.rows.map((r, i) => `<tr><td>${i + 1}</td><th scope="row">${esc(r[0])}</th><td>${num(r[1])}</td><td>${esc(r[2])}</td></tr>`))}<p class="hs-note">Source: ${ext(a.src[0], a.src[1])} (${esc(a.asOf)}).${a.note ? " " + esc(a.note) : ""}</p>`).join("")}
 <p class="hs-note">Copperas Cove and Coryell County don't publish a principal employers list we could find. Updated ${esc(gDate(EMP.updated))}. See also <a href="/top-companies/">Top 254 Companies</a> and <a href="/jobs/">Jobs &amp; Who's Hiring</a>.</p>${faqHtml("Common <span>questions</span>", faq)}</div></section>`, false, "business", [crumbsLd(crumbs), faqLd(faq)]);
+  }
+  // Aerospace and Space in the 254
+  { const AE = load("aerospace.js").AEROSPACE || { updated: "", items: [] }, IT = AE.items, url = "/aerospace/", crumbs = [["Home", "/"], ["Business", "/business/"], ["Aerospace and Space in the 254", url]];
+    const rx = x => new RegExp(x.kw, "i");
+    const link = (t, u) => /^\//.test(u) ? `<a href="${esc(u)}">${esc(t)}</a>` : ext(t, u);
+    const news = x => ALL.filter(s => rx(x).test(s.title + " " + s.dek)).slice(0, 4);
+    const trk = x => CM.items.filter(c => rx(x).test(c.n + " " + c.d));
+    const inc = x => INC.items.filter(i => rx(x).test(i.company + " " + i.project));
+    const allNews = ALL.filter(s => IT.some(x => rx(x).test(s.title + " " + s.dek))).slice(0, 8);
+    const kinds = ["Space", "Aircraft", "Parts & materials"].filter(k => IT.some(x => x.kind === k));
+    const card = x => { const co = x.co && CO.items.find(c => c.id === x.co), n = news(x), t = trk(x), i = inc(x);
+      return `<article class="cm-card" id="${esc(x.id)}"><h3>${esc(x.n)}</h3><p class="hs-note">${esc(x.city)}, ${esc(x.county)} County · ${esc(x.where)}</p><p>${esc(x.what)}</p>` +
+        (x.facts.length ? `<ul>${x.facts.map(f => `<li><b>${esc(f[0])}:</b> ${esc(f[1])} <small>(${link(f[2], f[3])})</small></li>`).join("")}</ul>` : "") +
+        (i.length ? `<p><b>Incentives:</b> ${i.map(r => `<a href="/incentives/#${esc(r.id)}">${esc(r.type)}${r.value ? ", " + usd(r.value) : ""} (${esc(r.status.toLowerCase())})</a>`).join("; ")}</p>` : "") +
+        (t.length ? `<p><b>On our tracker:</b> ${t.map(c => `<a href="${c.url}">${esc(c.n)}</a> (${esc(c.status)})`).join("; ")}</p>` : "") +
+        `<p><b>Latest news:</b> ${n.length ? n.map(s => `<a href="${s.url}">${esc(s.title)}</a> <small>(${esc(gDate(s.date))})</small>`).join("<br>") : "No stories yet. We watch county, city and state records for this site."}</p>` +
+        (co ? `<p><a href="${co.url}">Company profile</a></p>` : "") + `</article>`; };
+    const sx = IT.find(x => x.kind === "Space"), big = IT.find(x => x.id === "l3harris-waco");
+    const faq = [["Does SpaceX have a site in Central Texas?", sx ? `Yes. ${esc(sx.n)} in ${esc(sx.city)}, in ${esc(sx.county)} County, is SpaceX's rocket engine test site. Every Merlin and Raptor engine is test-fired there before flight.` : "Not on our list yet."],
+      ["What aerospace companies are in the 254?", `${IT.length} on our list: ${IT.map(x => esc(x.n) + " (" + esc(x.city) + ")").join(", ")}.`],
+      ["What is the largest aerospace employer in the 254?", big ? `${esc(big.n)} in ${esc(big.city)}, with ${esc(big.facts[0][1])}.` : "Employer counts are on our Largest Employers page."],
+      ["Where do these facts come from?", "City financial reports, state construction filings, state incentive awards and the companies' own published fact sheets and location pages, linked beside each number. We don't estimate jobs or dollars."],
+      ["How do I tell you about an aerospace project?", `Send it with a link to the record on our <a href="/tips/">tip page</a>.`]];
+    simple("aerospace/index.html", url, `Aerospace and Space in Central Texas | ${NAME}`, `SpaceX McGregor, L3Harris Waco, SeAH Superalloy and the other aerospace and space companies in the 254, with jobs, investment and the latest news.`,
+      hero("The 254 List", "Aerospace and Space <span>in the 254</span>", `Rocket engines in McGregor, military aircraft in Waco, and the metals and parts that go into them. ${IT.length} companies, with the numbers from their records and every story we've written about them.`, crumbs) +
+      `<section class="block"><div class="wrap"><div class="city-nav">${IT.map(x => `<a href="#${esc(x.id)}">${esc(x.n)}</a>`).join("")}</div>` +
+      kinds.map(k => `<h2 class="list-head">${esc(k)}</h2>` + `<div class="cm-grid">${IT.filter(x => x.kind === k).map(card).join("")}</div>`).join("") +
+      (allNews.length ? `<h2 class="list-head">Latest <span>aerospace news</span></h2><ul>${allNews.map(s => `<li><a href="${s.url}">${esc(s.title)}</a> <small>(${esc(gDate(s.date))})</small></li>`).join("")}</ul>` : "") +
+      `<p class="hs-note">Updated ${esc(gDate(AE.updated))}. See also <a href="/coming-to-the-254/">Coming to the 254</a>, the <a href="/incentives/">254 Incentive Tracker</a> and <a href="/largest-employers/">Largest Employers</a>. Know about an aerospace or space project? <a href="/tips/">Send a confidential tip</a>.</p>${faqHtml("Common <span>questions</span>", faq)}</div></section>`, false, "business",
+      [crumbsLd(crumbs), faqLd(faq), { "@context": "https://schema.org", "@type": "ItemList", name: "Aerospace and space companies in Central Texas", itemListElement: IT.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.n, url: abs(url + "#" + x.id) })) }]);
   }
   // Confidential tips
   simple("tips/index.html", "/tips/", `Send a Confidential Business Tip | ${NAME}`, `Know about a deal, a new business, a closing or a project before it's public? Send 254 Texas Insider a confidential tip. We protect our sources.`,
@@ -2088,6 +2120,7 @@ pages["llms.txt"] = `# ${NAME}
 - [Biggest Projects of 2026](${SITE}/biggest-projects-2026/): the largest development and industrial projects in the 254, ranked by dollar value from public records
 - [254 Incentive Tracker](${SITE}/incentives/): tax abatements, Chapter 380/381 agreements, EDC grants and state awards for Central Texas companies, with jobs, investment and record links
 - [Largest Employers in the 254](${SITE}/largest-employers/): top employers by city with employee counts from official city financial reports
+- [Aerospace and Space in the 254](${SITE}/aerospace/): SpaceX's McGregor rocket engine test site, L3Harris Waco aircraft modification center, SeAH Superalloy Temple, MarathonNorco and Howmet in Waco, with jobs, investment, incentives and latest news
 - [Confidential tips](${SITE}/tips/): send a business tip
 - [254 Build & Facilities](${SITE}/build/): commercial project requests, public bid board and facility manager resources
 - City pages: ${CITIES.map(c => `[${c.name}](${SITE}${c.url})`).join(", ")}
@@ -2187,6 +2220,7 @@ pages[INDEXNOW_KEY + ".txt"] = INDEXNOW_KEY;
   if (add.length) { pages["sitemap.xml"] = pages["sitemap.xml"].replace("</urlset>", add.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${latest}</lastmod></url>`).join("\n") + "\n</urlset>"); console.log("SEO check: added to sitemap:", add.join(", ")); }
   const llms = pages["llms.txt"] || "";
   for (const g of Object.values(GUIDES)) if (!llms.includes(SITE + g.url)) warn.push(g.url + ": missing from llms.txt");
+  if (DATA_ERRORS.length) { warn.unshift(...DATA_ERRORS); process.exitCode = 1; }
   console.log(`SEO check: ${warn.length ? warn.length + " to fix" : "all pages pass"}`); warn.forEach(w => console.log("  - " + w));
 }
 
