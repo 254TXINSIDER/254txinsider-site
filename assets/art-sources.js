@@ -96,4 +96,5 @@ window.ART = {
   "hike-cedar-pollen-season": { big: "Cedar season", label: "Trails & Hiking" },
   "hike-trail-right-of-way": { big: "Who yields", label: "Trails & Hiking" },
   "golf-which-club-find-your-yardages": { big: "Know Your Yardages", label: "Golf in the 254" },
+  "hike-find-your-way-trail-maze": { big: "Find your way", label: "Trails & Hiking" },
 };
