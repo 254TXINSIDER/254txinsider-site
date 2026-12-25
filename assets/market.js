@@ -2,12 +2,12 @@
 // Rates: Mortgage News Daily (daily index, weekdays) and Freddie Mac PMMS (weekly, Thursdays).
 // Local: Realtor.com metro data via FRED (monthly). Austin: Unlock MLS / Austin Board of REALTORS (monthly). National: NAR (monthly).
 window.MARKET = {
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   rates: {
-    daily: { label: "Daily 30-yr fixed", v: 7.42, chg: 0.01, asOf: "Dec 23, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
-    daily15: { label: "Daily 15-yr fixed", v: 6.93, chg: 0.01, asOf: "Dec 23, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
-    weekly: { label: "Freddie Mac 30-yr avg", v: 7.15, prev: 7.23, yearAgo: 6.21, asOf: "Dec 17, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] },
-    weekly15: { label: "Freddie Mac 15-yr avg", v: 6.55, prev: 6.51, yearAgo: 5.47, asOf: "Dec 17, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] }
+    daily: { label: "Daily 30-yr fixed", v: 7.42, chg: 0.00, asOf: "Dec 24, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    daily15: { label: "Daily 15-yr fixed", v: 6.93, chg: 0.00, asOf: "Dec 24, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
+    weekly: { label: "Freddie Mac 30-yr avg", v: 7.21, prev: 7.15, yearAgo: 6.18, asOf: "Dec 24, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] },
+    weekly15: { label: "Freddie Mac 15-yr avg", v: 6.59, prev: 6.55, yearAgo: 5.50, asOf: "Dec 24, 2026", src: ["Freddie Mac PMMS", "https://www.freddiemac.com/pmms"] }
   },
   local: [
     { name: "Killeen-Temple metro", sub: "Bell, Coryell & Lampasas counties", month: "Oct 2026",
@@ -24,7 +24,7 @@ window.MARKET = {
     stats: [["Median existing-home price", 409400, "$", -0.1], ["Annual sales pace", "3.49M", "", -14.7, "lowest since July 2010"], ["Months of supply", 5.2, "", null, "1.50M homes for sale"], ["Median days on market", 39, "", null, "35 in October"]],
     src: ["National Association of REALTORS", "https://nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november"] },
   takeaways: {
-    buyers: "Rates are still above 7%. Freddie Mac's weekly 30-year average dipped to 7.15% on Dec. 17, still about a point higher than a year ago, and the daily index was 7.42% on Dec. 23. U.S. home sales fell in November to their slowest pace since 2010. 254 prices are softer than a year ago and homes are sitting 77 to 79 days. That gives buyers room to negotiate on price, repairs and closing costs. Get pre-approved and compare at least three lenders.",
+    buyers: "Rates are still above 7%. Freddie Mac's weekly 30-year average rose to 7.21% on Dec. 24, about a point higher than a year ago, and the daily index held at 7.42% on Dec. 24. U.S. home sales fell in November to their slowest pace since 2010. 254 prices are softer than a year ago and homes are sitting 77 to 79 days. That gives buyers room to negotiate on price, repairs and closing costs. Get pre-approved and compare at least three lenders.",
     sellers: "More competition and longer market times mean pricing right on day one matters. List prices in Killeen-Temple are down about 7% from a year ago. Expect buyers to ask for concessions.",
     owners: "Values have flattened, not crashed. If you locked a rate under 5%, there is little reason to refinance now. Watch your 2027 appraisal notice in the spring and protest if it's out of line with nearby sales."
   },
