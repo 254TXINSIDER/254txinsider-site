@@ -97,4 +97,5 @@ window.ART = {
   "hike-trail-right-of-way": { big: "Who yields", label: "Trails & Hiking" },
   "golf-which-club-find-your-yardages": { big: "Know Your Yardages", label: "Golf in the 254" },
   "hike-find-your-way-trail-maze": { big: "Find your way", label: "Trails & Hiking" },
+  "hike-take-kids-hiking": { big: "Kids on trail", label: "Trails & Hiking" },
 };
