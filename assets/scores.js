@@ -11,148 +11,8 @@ window.SCORES = {
       "n": "Football",
       "g": "Boys",
       "season": "August to December",
-      "status": "playoffs",
+      "status": "off",
       "note": "UIL regional finals (4A, 3A, 2A) and six-man state semifinals are Friday, Dec. 4, at 7 p.m. UMHB plays at Wisconsin-Whitewater Dec. 5 at noon Central in the D-III third round. No. 2 seed Tarleton State hosts Montana Dec. 5 in the FCS second round. Baylor finished 6-6 after a 30-27 loss at Houston and named UTSA's Jeff Traylor head coach Nov. 29; bowl picks are Dec. 6.",
-      "tracker": {
-        "round": "Regional finals and six-man state semifinals, Friday, Dec. 4",
-        "next": "All five games kick off at 7 p.m. Friday, Dec. 4 (Dave Campbell's, Tyler Morning Telegraph, AP pairings)",
-        "alive": [
-          {
-            "t": "Stephenville",
-            "c": "4A-I",
-            "r": "13-0",
-            "n": "Region III final vs. Stafford (11-2), 7 p.m. Fri., Dec. 4, Reeves Stadium, Round Rock"
-          },
-          {
-            "t": "Robinson",
-            "c": "4A-II",
-            "r": "11-2",
-            "n": "Region IV final vs. Wimberley (12-0), 7 p.m. Fri., Dec. 4, Hutto Memorial Stadium"
-          },
-          {
-            "t": "Lorena",
-            "c": "3A-I",
-            "r": "11-2",
-            "n": "Region III final vs. Columbus (13-0), 7 p.m. Fri., Dec. 4, Tigerland Stadium, College Station"
-          },
-          {
-            "t": "Bremond",
-            "c": "2A-II",
-            "r": "13-0",
-            "n": "Region IV final vs. La Villa (12-1), 7 p.m. Fri., Dec. 4, Memorial Stadium, Victoria"
-          },
-          {
-            "t": "Mount Calm",
-            "c": "6-Man D-II",
-            "r": "12-1",
-            "n": "State semifinal vs. Strawn (11-2), 7 p.m. Fri., Dec. 4, Wildcat Stadium, Godley"
-          }
-        ],
-        "out": [
-          {
-            "t": "La Vega",
-            "c": "4A-II",
-            "r": "12-1",
-            "n": "Lost to Wimberley, regional semifinal (published final scores differ)"
-          },
-          {
-            "t": "Cameron Yoe",
-            "c": "3A-I",
-            "r": "11-2",
-            "n": "Lost 62-21 to Lorena, regional semifinal"
-          },
-          {
-            "t": "Whitney",
-            "c": "3A-I",
-            "r": "11-2",
-            "n": "Lost 59-42 to Gunter, regional semifinal"
-          },
-          {
-            "t": "Rosebud-Lott",
-            "c": "2A-I",
-            "r": "11-2",
-            "n": "Lost 48-14 to Shiner, regional semifinal"
-          },
-          {
-            "t": "Goldthwaite",
-            "c": "2A-II",
-            "r": "12-1",
-            "n": "Lost 12-7 to Santo, regional semifinal"
-          },
-          {
-            "t": "Aquilla",
-            "c": "6-Man D-I",
-            "r": "12-1",
-            "n": "Lost 115-90 to Union Hill, state quarterfinal"
-          },
-          {
-            "t": "Waco Valor Prep",
-            "c": "TAPPS 6-Man D-II",
-            "r": "",
-            "n": "STATE CHAMPION: beat Keller Harvest 68-44 for a second straight title"
-          },
-          {
-            "t": "Central Texas Christian (Temple)",
-            "c": "TAPPS 11-Man D-IV",
-            "r": "9-3",
-            "n": "Lost 55-22 to Dallas First Baptist, state final"
-          },
-          {
-            "t": "China Spring",
-            "c": "4A-I",
-            "r": "4-8",
-            "n": "Lost 36-12 to Stafford, area round"
-          },
-          {
-            "t": "Crawford",
-            "c": "2A-II",
-            "r": "",
-            "n": "Lost 46-23 to Wellington, area round"
-          },
-          {
-            "t": "San Saba",
-            "c": "2A-I",
-            "r": "",
-            "n": "Lost 55-3 to Muenster, area round"
-          },
-          {
-            "t": "Oglesby",
-            "c": "6-Man D-I",
-            "r": "",
-            "n": "Lost 100-86 to Union Hill, area round"
-          },
-          {
-            "t": "Belton",
-            "c": "5A-II",
-            "r": "8-4",
-            "n": "Lost 57-14 to South Oak Cliff, area round"
-          },
-          {
-            "t": "Axtell",
-            "c": "2A-I",
-            "r": "",
-            "n": "Lost 28-16 to De Leon, area round"
-          },
-          {
-            "t": "Harker Heights",
-            "c": "",
-            "r": "",
-            "n": "Lost 31-27 to Red Oak, bi-district"
-          },
-          {
-            "t": "Killeen Ellison",
-            "c": "",
-            "r": "",
-            "n": "Lost 31-21 to Midlothian Heritage, bi-district"
-          },
-          {
-            "t": "Lake Belton",
-            "c": "",
-            "r": "",
-            "n": "Lost 55-0 to North Crowley, bi-district"
-          }
-        ]
-      },
       "games": [
         {
           "d": "2026-11-28",
@@ -275,78 +135,15 @@ window.SCORES = {
           "where": "Florence, Ala."
         }
       ],
-      "up": [
-        {
-          "d": "2026-12-04",
-          "lv": "HS",
-          "t1": "Stephenville",
-          "t2": "Stafford",
-          "time": "7 p.m.",
-          "where": "Reeves Stadium, Round Rock",
-          "note": "4A-I Region III final"
-        },
-        {
-          "d": "2026-12-04",
-          "lv": "HS",
-          "t1": "Robinson",
-          "t2": "Wimberley",
-          "time": "7 p.m.",
-          "where": "Hutto Memorial Stadium",
-          "note": "4A-II Region IV final"
-        },
-        {
-          "d": "2026-12-04",
-          "lv": "HS",
-          "t1": "Lorena",
-          "t2": "Columbus",
-          "time": "7 p.m.",
-          "where": "Tigerland Stadium, College Station",
-          "note": "3A-I Region III final"
-        },
-        {
-          "d": "2026-12-04",
-          "lv": "HS",
-          "t1": "Bremond",
-          "t2": "La Villa",
-          "time": "7 p.m.",
-          "where": "Memorial Stadium, Victoria",
-          "note": "2A-II Region IV final"
-        },
-        {
-          "d": "2026-12-04",
-          "lv": "HS",
-          "t1": "Mount Calm",
-          "t2": "Strawn",
-          "time": "7 p.m.",
-          "where": "Wildcat Stadium, Godley",
-          "note": "Six-man D-II state semifinal"
-        },
-        {
-          "d": "2026-12-05",
-          "lv": "College",
-          "t1": "UMHB",
-          "t2": "Wisconsin-Whitewater",
-          "time": "Noon CT",
-          "where": "Whitewater, Wis.",
-          "note": "NCAA D-III third round"
-        },
-        {
-          "d": "2026-12-05",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "t2": "Montana",
-          "time": "TBA (ESPN+)",
-          "where": "Memorial Stadium, Stephenville",
-          "note": "FCS playoffs second round; Tarleton is the No. 2 seed"
-        }
-      ]
+      "up": [],
+      "when": "Season is complete. Back in August."
     },
     {
       "k": "volleyball",
       "n": "Volleyball",
       "g": "Girls",
       "season": "August to November",
-      "status": "season",
+      "status": "off",
       "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-10) is a No. 5 seed in the NCAA Tournament and opens against Eastern Kentucky Friday, Dec. 4, at 3:30 p.m. Central in West Lafayette, Ind.",
       "games": [
         {
@@ -407,17 +204,8 @@ window.SCORES = {
           "where": "Curtis Culwell Center, Garland"
         }
       ],
-      "up": [
-        {
-          "d": "2026-12-04",
-          "lv": "College",
-          "t1": "Baylor",
-          "t2": "Eastern Kentucky",
-          "time": "3:30 p.m.",
-          "where": "West Lafayette, Ind.",
-          "note": "NCAA first round; ESPN+"
-        }
-      ]
+      "up": [],
+      "when": "Season is complete. Back in August."
     },
     {
       "k": "basketball-boys",
@@ -505,24 +293,7 @@ window.SCORES = {
           "where": "Foster Pavilion, Waco"
         }
       ],
-      "up": [
-        {
-          "d": "2026-11-30",
-          "lv": "College",
-          "t1": "UMHB",
-          "t2": "Hendrix",
-          "time": "6 p.m.",
-          "where": "Mayborn Campus Center, Belton"
-        },
-        {
-          "d": "2026-12-05",
-          "lv": "College",
-          "t1": "Baylor",
-          "t2": "Memphis",
-          "time": "11 a.m.",
-          "where": "Check Baylor Athletics for site"
-        }
-      ]
+      "up": []
     },
     {
       "k": "basketball-girls",
@@ -591,25 +362,7 @@ window.SCORES = {
           "note": "Tarleton 2-3"
         }
       ],
-      "up": [
-        {
-          "d": "2026-11-30",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "t2": "East Texas A&M",
-          "time": "7 p.m.",
-          "where": "EECU Center, Stephenville"
-        },
-        {
-          "d": "2026-12-02",
-          "lv": "College",
-          "t1": "Baylor",
-          "t2": "North Texas",
-          "time": "6:30 p.m.",
-          "where": "Denton",
-          "note": "ESPN+"
-        }
-      ]
+      "up": []
     },
     {
       "k": "cross-country",

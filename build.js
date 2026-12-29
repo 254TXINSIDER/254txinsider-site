@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = __dirname, OUT = path.join(ROOT, "dist");
 const SITE = "https://254txinsider.com", NAME = "254 Texas Insider", TAG = "The Pulse of the 254";
-const DESC = "The independent business journal for Central Texas: economic development, industrial projects, deals and real estate in Waco, Temple and Killeen.";
+const DESC = "Independent news for Central Texas: business, growth, real estate, government, schools, sports and things to do in Waco, Temple, Killeen and Belton.";
 const SOC = { youtube: "https://www.youtube.com/@254txinsider", tiktok: "https://www.tiktok.com/@254.texas.insider", instagram: "https://www.instagram.com/254texasinsider", facebook: "https://www.facebook.com/profile.php?id=61594348517050" };
 const SECTIONS = [
   ["latest", "Latest", "Latest News", "Everything new across the 254: Waco, Temple, Killeen, Belton and the rest of Central Texas."],
@@ -25,10 +25,10 @@ const SEC = {}; SECTIONS.forEach(s => SEC[s[0]] = { key: s[0], short: s[1], name
 const DATA_ERRORS = [], dataErr = (f, e) => { DATA_ERRORS.push(`assets/${f} did not load: ${e.message}`); console.log(f + ":", e.message); };
 const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/stories.js"), "utf8"), sandbox);
 const TODAY_CT = process.env.PREVIEW_DATE || new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); // stories dated in the future stay hidden until that morning
-// FOCUS (Jake, Dec. 1, 2026): the site covers business, economic development, growth, real estate, markets and government only.
-// Sections, guides and stories below are removed and their old addresses redirect to the homepage.
-const CUT_CATS = ["sports", "things-to-do", "education", "we-the-people"];
-const CUT_PATHS = ["sports", "scoreboard", "youth-sports", "education", "school-calendars", "things-to-do", "christmas-lights", "trails", "parks", "dog-parks", "swimming", "golf", "visit-waco", "stay", "arts", "churches", "daily-bible", "child-care", "food-help", "holiday-hours", "weather", "traffic", "right-now", "city-services", "we-the-people", "moving-to-fort-hood", "sip-the-254", "home-pros", "downloads"];
+// FOCUS (Jake, Dec. 29, 2026): full community news site again, like WilCo TX Insider: business, growth, real estate, markets,
+// government, education, sports, things to do and community. Paths still listed in CUT_PATHS stay off and redirect to the homepage.
+const CUT_CATS = []; // Dec. 29, 2026: Jake restored the full community model (like WilCo TX Insider); all sections are back.
+const CUT_PATHS = ["holiday-hours", "christmas-lights"]; // still off: holiday.js is stale until the daily run refreshes it; Christmas lights season is over
 // Stories taken down in the Dec. 1, 2026 originality review (retold another outlet's reporting); each redirects to the closest page.
 const REMOVED_STORIES = {"murphy-usa-killeen-1023-s-fort-hood-street-1-million": "/coming-to-the-254/", "estes-temple-terminal-renovation-1-3-million": "/", "jaguar-bess-axtell-battery-storage-operations-building": "/","black-rock-coffee-killeen-stan-schlueter-inspection": "/coming-to-the-254/", "polmer-ttx03-temple-data-center-197-million": "/", "killeen-council-gonzalez-resigns-district-1": "/local-government/", "copperas-cove-place-7-runoff-withdrawal": "/local-government/", "waco-historic-church-2nd-and-clay-venue": "/", "waco-closures-jakes-tea-house-milk-bottle-nicolas-matthew": "/coming-to-the-254/", "mclennan-county-travis-letter-plaque-courthouse": "/", "klean-kuts-n-kicks-killeen-barbershop-sneaker-restoration": "/", "uss-doris-miller-navy-no-plans-rename-keel-dec-5": "/", "wolfs-auto-repair-riesel-fire-still-open": "/", "nidal-hasan-stay-hearing-nov-30-dec-3-execution": "/news/nidal-hasan-execution-stay-killeen-isd-closed-dec-3/", "killeen-impact-fees-update-developers-push-back": "/news/killeen-water-wastewater-impact-fees-dec-8-vote/", "temple-sales-tax-november-2026-up-17-percent-killeen": "/", "queen-hair-salon-copperas-cove-drame-sisters": "/coming-to-the-254/", "killeen-cove-heights-business-roundup-nov-2026": "/coming-to-the-254/", "bell-county-councils-roundup-nov-20": "/local-government/", "waco-school-leaders-legislature-wish-list": "/", "thanksgiving-2026-trash-pickup-closures-254": "/"};
 const CUT_STORIES = sandbox.window.STORIES.filter(s => CUT_CATS.includes(s.cat)).map(s => s.id);
@@ -1226,10 +1226,11 @@ const bsb = { window: {} }; try { vm.runInNewContext(fs.readFileSync(path.join(R
 const BR = bsb.window.BREAKING || {};
 const breakingBar = () => BR.on && BR.text && Date.parse(BR.until) > Date.now() ? `<div class="br-bar" data-until="${esc(BR.until)}"><div class="wrap"><span class="br-tag">${esc(BR.label || "Breaking")}</span>${BR.url ? `<a href="${esc(BR.url)}">${esc(BR.text)} →</a>` : `<span>${esc(BR.text)}</span>`}</div></div>` : "";
 // ---------- Navigation groups + Advertise ----------
-const NAV_MAIN = ["latest", "business", "growth", "real-estate", "markets", "government"];
+const NAV_MAIN = ["latest", "business", "growth", "real-estate", "education", "government", "sports", "things-to-do"];
 const NAV_GROUPS = [
   ["Business & Growth", [["Coming to the 254", "/coming-to-the-254/"], ["Biggest Projects of 2026", "/biggest-projects-2026/"], ["254 Incentive Tracker", "/incentives/"], ["Development Tracker", "/development-tracker/"], ["The 254 Ledger", "/letters/"], ["Top 254 Companies", "/top-companies/"], ["Largest Employers", "/largest-employers/"], ["Aerospace & Space", "/aerospace/"], ["Jobs & Who's Hiring", "/jobs/"], ["Commercial Projects", "/build/"]]],
-  ["Data & Government", [["254 Housing Dashboard", "/real-estate/"], ["Markets & Rates", "/markets/"], ["Who Runs the 254", "/local-government/"], ["Search", "/search/"]]],
+  ["Data & Government", [["254 Housing Dashboard", "/real-estate/"], ["Markets & Rates", "/markets/"], ["Who Runs the 254", "/local-government/"], ["We the People", "/we-the-people/"], ["Search", "/search/"]]],
+  ["Community & Guides", [["Things to Do This Week", "/things-to-do/"], ["Theater & Live Music", "/arts/"], ["Trails & Hiking", "/trails/"], ["Parks & Splash Pads", "/parks/"], ["Sip the 254", "/sip-the-254/"], ["Churches", "/churches/"], ["Daily Bible", "/daily-bible/"], ["School Calendars", "/school-calendars/"], ["Youth Sports", "/youth-sports/"], ["Child Care", "/child-care/"], ["Food Help", "/food-help/"], ["City Services", "/city-services/"], ["Moving to Fort Hood", "/moving-to-fort-hood/"], ["Find a Home Pro", "/home-pros/"]]],
   ["About", [["Send a Confidential Tip", "/tips/"], ["Podcast", "/podcast/"], ["Editorial Standards", "/standards/"], ["Advertise", "/advertise/"], ["Contact", "/contact/"]]]
 ];
 const NAV_MORE = NAV_GROUPS.flatMap(g => g[1]);
@@ -1683,7 +1684,7 @@ function social() { return `<a href="${SOC.tiktok}" target="_blank" rel="noopene
 function footer() {
   const secs = SECTIONS.filter(s => !CUT_CATS.includes(s[0])).map(s => `<a href="${secUrl(s[0])}">${s[2]}</a>`).join("");
   return `<footer class="site-footer"><div class="wrap"><div class="cols">
-<div data-nosnippet><h2 class="fh">${NAME}</h2><p>The business journal for the 254: economic development, industry, real estate and the money moving through Waco, Temple, Killeen and Belton.</p><a class="btn" href="/#newsletter" style="display:inline-block;margin-top:8px;color:#fff">Join free</a></div>
+<div data-nosnippet><h2 class="fh">${NAME}</h2><p>Independent news for the 254: business, growth, real estate, government, schools, sports and things to do across Waco, Temple, Killeen and Belton.</p><a class="btn" href="/#newsletter" style="display:inline-block;margin-top:8px;color:#fff">Join free</a></div>
 <div><h2 class="fh">Sections</h2>${secs}</div>
 <div><h2 class="fh">Company</h2><a href="/about/">About Us</a><a href="/standards/">Editorial Standards</a><a href="/search/">Search</a><a href="/coming-to-the-254/">Coming to the 254</a><a href="/development-tracker/">Bell County Development Tracker</a><a href="/build/">Commercial Build &amp; Facilities</a><a href="/advertise/">Advertise With Us</a><a href="/contact/">Contact Us / News Tips</a><a href="/contact/?topic=podcast">Be on the Podcast</a><a href="/privacy/">Privacy Policy</a><a href="/rss.xml">RSS Feed</a><a href="/sitemap.xml">Sitemap</a></div>
 <div><h2 class="fh">Cities</h2>${CITIES.map(c => `<a href="${c.url}">${c.name}</a>`).join("")}<h2 class="fh" style="margin-top:14px">Follow</h2>${social()}</div>
@@ -1763,7 +1764,7 @@ const pages = {};
       { "@type": "ItemList", name: "Top stories", itemListElement: ALL.slice(0, 10).map((s, i) => ({ "@type": "ListItem", position: i + 1, url: abs(s.url), name: s.title })) }] }]
   }) + header(null) + TICKER + `<main>
 <section class="home-hero"><div class="wrap"><div class="masthead"><p class="mh-est">Established 2026</p><h1 class="mh-title">254 Texas Insider</h1><p class="mh-tag">The Pulse of the 254</p><div class="mh-sub"><span id="mh-date">Central Texas</span><span>The Illustrated Chronicle of Central Texas</span><span>Waco · Temple · Killeen · Belton</span></div></div>
-<p class="home-lede">The independent business journal for Central Texas. We follow the money, projects and decisions shaping the 254, and we build every story from public records.</p>
+<p class="home-lede">Independent news for Central Texas: business, growth, real estate, government, schools, sports and things to do across the 254, with stories built from public records.</p>
 <div class="top-grid"><a class="lead" href="${lead.url}">${art(lead, "lead-img", true)}<span class="cat">${esc(catLabel(lead.cat))}</span><h2>${esc(lead.hed || (lead.title.length > 70 && lead.seo) || lead.title)}</h2><p>${esc(lead.dek)}</p><time datetime="${lead.date}">${fmt(lead.date)} · ${esc(lead.city)}</time></a>
 <div class="rows">${rest.map(s => row(s, true, "side")).join("")}</div></div>${LEDGER().length ? (x => `<a class="lg-home" href="${x.url}">${x.thumb ? `<img src="${x.thumb}" alt="" width="600" height="338" loading="lazy">` : ""}<span><span class="lg-k">The 254 Ledger · No. ${x.no} · This week</span><b>${esc(x.title.replace(/^The 254 Ledger, No\. \d+: /, ""))}</b><span class="lg-d">${esc(x.dek)}</span><span class="lg-by">By Jake Ruse →</span></span></a>`)(LEDGER()[0]) : ""}</div></section>
 <section class="block"><div class="wrap"><div class="home-pros-row">${COMING_PROMO}${BUILD_PROMO}</div>${GP_STRIP}</div></section>
@@ -1868,8 +1869,8 @@ ${SIGNUP("h2")}</main>
 });
 // static pages
 const simple = (file, url, title, desc, inner, noindex, active, ld) => pages[file] = head({ title, desc, url, noindex, ld }) + header(active || null) + "<main>" + inner + "</main>\n" + footer();
-simple("about/index.html", "/about/", `About ${NAME} | The Business Journal for Central Texas`, `${NAME} is the independent business journal for Central Texas: economic development, projects, deals and real estate, from public records.`,
-  `<div class="page-hero"><div class="wrap"><span class="kicker">About</span><h1>The business journal <span>for the 254</span></h1><p>${NAME} is the independent business journal for Central Texas. We follow the money, projects and decisions shaping the 254, and we build every story from public records.</p></div></div>
+simple("about/index.html", "/about/", `About ${NAME} | Independent News for Central Texas`, `${NAME} is independent news for Central Texas: business, growth, real estate, government, schools, sports and community, from public records.`,
+  `<div class="page-hero"><div class="wrap"><span class="kicker">About</span><h1>Independent news <span>for the 254</span></h1><p>${NAME} is independent news for Central Texas: business, growth, real estate, government, schools, sports and community across the 254. We build every story from public records.</p></div></div>
 <section class="block"><div class="wrap prose">
 <h2>What we cover</h2><ul><li><b>Economic development:</b> incentive deals, tax breaks, EDC land and job deals, and new industrial parks.</li><li><b>Industrial and major projects:</b> plants, data centers, warehouses, energy, hospitals and roads.</li><li><b>Business:</b> openings, closings, expansions, layoffs and the region's big employers.</li><li><b>Major money:</b> sales tax, budgets, bonds, tax rates, big contracts, land and commercial real estate.</li><li><b>Real estate:</b> home prices, mortgage rates and the housing market.</li><li><b>Government that moves money:</b> the council, county and EDC votes behind all of it.</li></ul>
 <p>Our coverage area is Bell, McLennan, Coryell and Lampasas counties: Waco, Temple, Killeen, Belton, Harker Heights, Copperas Cove and the towns around them, treated as one regional economy.</p>
@@ -2104,7 +2105,7 @@ ${ALL.map(s => `<item><title>${esc(s.title)}</title><link>${abs(s.url)}</link><g
 `;
 pages["llms.txt"] = `# ${NAME}
 
-> The independent business journal for Central Texas (the 254 area code): economic development, industrial projects, business openings and closings, incentive deals, real estate and the money shaping Bell, McLennan, Coryell and Lampasas counties, including Waco, Temple, Killeen, Belton, Harker Heights and Copperas Cove. Every story is built from public records and links its sources.
+> Independent news for Central Texas (the 254 area code): business and economic development, growth, real estate, government, schools and workforce, sports, things to do and community news across Bell, McLennan, Coryell and Lampasas counties, including Waco, Temple, Killeen, Belton, Harker Heights and Copperas Cove. Every story is built from public records and links its sources.
 
 ## Key pages
 - [Latest news](${SITE}/latest/): newest stories across all sections
