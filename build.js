@@ -28,7 +28,7 @@ const TODAY_CT = process.env.PREVIEW_DATE || new Date().toLocaleDateString("en-C
 // FOCUS (Jake, Dec. 29, 2026): full community news site again, like WilCo TX Insider: business, growth, real estate, markets,
 // government, education, sports, things to do and community. Paths still listed in CUT_PATHS stay off and redirect to the homepage.
 const CUT_CATS = []; // Dec. 29, 2026: Jake restored the full community model (like WilCo TX Insider); all sections are back.
-const CUT_PATHS = ["holiday-hours", "christmas-lights"]; // still off: holiday.js is stale until the daily run refreshes it; Christmas lights season is over
+const CUT_PATHS = ["christmas-lights"]; // still off: Christmas lights season is over (refresh assets/holiday.js each November, then remove)
 // Stories taken down in the Dec. 1, 2026 originality review (retold another outlet's reporting); each redirects to the closest page.
 const REMOVED_STORIES = {"murphy-usa-killeen-1023-s-fort-hood-street-1-million": "/coming-to-the-254/", "estes-temple-terminal-renovation-1-3-million": "/", "jaguar-bess-axtell-battery-storage-operations-building": "/","black-rock-coffee-killeen-stan-schlueter-inspection": "/coming-to-the-254/", "polmer-ttx03-temple-data-center-197-million": "/", "killeen-council-gonzalez-resigns-district-1": "/local-government/", "copperas-cove-place-7-runoff-withdrawal": "/local-government/", "waco-historic-church-2nd-and-clay-venue": "/", "waco-closures-jakes-tea-house-milk-bottle-nicolas-matthew": "/coming-to-the-254/", "mclennan-county-travis-letter-plaque-courthouse": "/", "klean-kuts-n-kicks-killeen-barbershop-sneaker-restoration": "/", "uss-doris-miller-navy-no-plans-rename-keel-dec-5": "/", "wolfs-auto-repair-riesel-fire-still-open": "/", "nidal-hasan-stay-hearing-nov-30-dec-3-execution": "/news/nidal-hasan-execution-stay-killeen-isd-closed-dec-3/", "killeen-impact-fees-update-developers-push-back": "/news/killeen-water-wastewater-impact-fees-dec-8-vote/", "temple-sales-tax-november-2026-up-17-percent-killeen": "/", "queen-hair-salon-copperas-cove-drame-sisters": "/coming-to-the-254/", "killeen-cove-heights-business-roundup-nov-2026": "/coming-to-the-254/", "bell-county-councils-roundup-nov-20": "/local-government/", "waco-school-leaders-legislature-wish-list": "/", "thanksgiving-2026-trash-pickup-closures-254": "/"};
 const CUT_STORIES = sandbox.window.STORIES.filter(s => CUT_CATS.includes(s.cat)).map(s => s.id);
@@ -587,7 +587,7 @@ function holidayHoursPage() {
 <section class="block"><div class="wrap">
 ${HP_SPONSOR}
 <h2 class="list-head" id="trash">Trash pickup <span>&amp; city closures</span></h2>
-<p class="hs-note"><b>Heads up:</b> Killeen runs Thursday trash a day <b>early</b> (Wednesday). Temple, Harker Heights, Waco and Belton run it a day <b>late</b>. Emergency services, 911 and police and fire keep working through every holiday.</p>
+<p class="hs-note"><b>Heads up:</b> ${HP.headsUp ? esc(HP.headsUp) + " " : ""}Emergency services, 911 and police and fire keep working through every holiday.</p>
 <div class="cm-grid">${cities.map(hpCard).join("")}</div>
 <h2 class="list-head" id="stores">Post office, banks, <span>transit &amp; stores</span></h2>
 <div class="cm-grid">${other.map(hpCard).join("")}</div>
