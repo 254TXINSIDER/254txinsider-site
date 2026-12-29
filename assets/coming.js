@@ -4,7 +4,7 @@
 // type: Restaurant | Coffee & Dessert | Retail | Grocery | Fitness | Entertainment | Health | Services | Hotel | Housing | Industrial | Development | Roads | Government
 // status: Now open | Opening soon | Under construction | Permit filed | Announced | Proposed | Closing | Closed
 window.COMING = {
-  updated: "2026-12-28",
+  updated: "2026-12-29",
   items: [
     {"id": "project-bell-temple", "n": "Project Bell (11520 Stallion Rd.)", "type": "Development", "city": "Temple", "where": "11520 Stallion Rd.", "status": "Permit filed", "eta": "TBA (filing)", "d": "A $64 million, 100,000-square-foot new building registered with the state under the name Project Bell; its use and owner have not been announced.", "src": ["Zabalist copy of TDLR filing TABS2027008737", "https://zabalist.com/projects/county/bell"], "story": "/news/project-bell-temple-11520-stallion-road-64-million/", "added": "2026-12-25", "val": 64000000, "hist": [["2026-12-25", "Permit filed", "Added to the Coming to the 254 tracker."]]},
     {"id": "murphy-usa-614-n-valley-mills-waco", "n": "Murphy USA (614 N. Valley Mills Dr.)", "type": "Retail", "city": "Waco", "where": "614 N. Valley Mills Dr.", "status": "Permit filed", "eta": "Sept. 2027 (filing)", "d": "A $3 million Murphy USA fueling station with a 2,800-square-foot store on a 1.37-acre former restaurant lot, owned by SD Apple Properties IV LLC.", "src": ["TDLR filing TABS2027008647", "https://www.tdlr.texas.gov/TABS/Projects/TABS2027008647"], "story": "/news/murphy-usa-waco-614-n-valley-mills-dr-3-million/", "added": "2026-12-24", "val": 3000000, "geo": [31.5292, -97.1755], "hist": [["2026-12-24", "Permit filed", "Added to the Coming to the 254 tracker."]]},
