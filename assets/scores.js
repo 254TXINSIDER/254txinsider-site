@@ -4,138 +4,48 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2026-12-01",
+  "updated": "2026-12-30",
   "sports": [
     {
       "k": "football",
       "n": "Football",
       "g": "Boys",
-      "season": "August to December",
-      "status": "off",
-      "note": "UIL regional finals (4A, 3A, 2A) and six-man state semifinals are Friday, Dec. 4, at 7 p.m. UMHB plays at Wisconsin-Whitewater Dec. 5 at noon Central in the D-III third round. No. 2 seed Tarleton State hosts Montana Dec. 5 in the FCS second round. Baylor finished 6-6 after a 30-27 loss at Houston and named UTSA's Jeff Traylor head coach Nov. 29; bowl picks are Dec. 6.",
+      "season": "August to January (bowls)",
+      "status": "season",
+      "note": "Stephenville won the UIL 4A Division I state title Dec. 19, and Robinson finished 4A Division II state runner-up Dec. 18. Tarleton State's 13-1 season ended in the FCS quarterfinals (38-31 OT loss to South Dakota, Dec. 12), and UMHB's ended in the D-III third round at Wisconsin-Whitewater (24-10, Dec. 5). Baylor (6-6) plays Missouri in the Texas Bowl on New Year's Eve.",
       "games": [
         {
-          "d": "2026-11-28",
-          "lv": "College",
-          "t1": "UMHB",
-          "s1": 35,
-          "t2": "Trinity",
-          "s2": 14,
-          "note": "NCAA D-III second round; UMHB 10-1, at Wisconsin-Whitewater next",
-          "where": "Crusader Stadium, Belton"
-        },
-        {
-          "d": "2026-11-28",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 27,
-          "t2": "No. 17 Houston",
-          "s2": 30,
-          "note": "50-yard FG as time expired; Baylor finishes 6-6, 4-5 Big 12",
-          "where": "TDECU Stadium, Houston"
-        },
-        {
-          "d": "2026-11-27",
+          "d": "2026-12-19",
           "lv": "HS",
           "t1": "Stephenville",
-          "s1": 41,
-          "t2": "Bay City",
-          "s2": 16,
-          "note": "4A-I regional semifinal",
-          "where": "Hutto"
+          "s1": 38,
+          "t2": "Lindale",
+          "s2": 0,
+          "note": "UIL 4A Division I state final; Stephenville state champions",
+          "where": ""
         },
         {
-          "d": "2026-11-27",
+          "d": "2026-12-18",
           "lv": "HS",
           "t1": "Robinson",
-          "s1": 49,
-          "t2": "Brownwood",
-          "s2": 35,
-          "note": "4A-II regional semifinal",
-          "where": "Godley"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Lorena",
-          "s1": 62,
-          "t2": "Cameron Yoe",
-          "s2": 21,
-          "note": "3A-I regional semifinal",
-          "where": "Eagle Stadium, Salado"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Bremond",
-          "s1": 44,
-          "t2": "Junction",
-          "s2": 32,
-          "note": "2A-II regional semifinal",
-          "where": "Cedar Park"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Mount Calm",
-          "s1": 55,
-          "t2": "Ladonia Fannindel",
-          "s2": 6,
-          "note": "Six-man D-II state quarterfinal",
+          "s1": 0,
+          "t2": "Brock",
+          "s2": 41,
+          "note": "UIL 4A Division II state final; Robinson state runner-up",
           "where": ""
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Whitney",
-          "s1": 42,
-          "t2": "Gunter",
-          "s2": 59,
-          "note": "3A-I regional semifinal",
-          "where": "Bedford"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Rosebud-Lott",
-          "s1": 14,
-          "t2": "Shiner",
-          "s2": 48,
-          "note": "2A-I regional semifinal",
-          "where": "House Park, Austin"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Goldthwaite",
-          "s1": 7,
-          "t2": "Santo",
-          "s2": 12,
-          "note": "2A-II regional semifinal",
-          "where": "Dublin"
-        },
-        {
-          "d": "2026-11-27",
-          "lv": "HS",
-          "t1": "Aquilla",
-          "s1": 90,
-          "t2": "Union Hill",
-          "s2": 115,
-          "note": "Six-man D-I state quarterfinal",
-          "where": ""
-        },
-        {
-          "d": "2026-11-21",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 31,
-          "t2": "North Alabama",
-          "s2": 24,
-          "note": "Finished 12-0, outright UAC champion; FCS bracket revealed Nov. 22 on ESPNU",
-          "where": "Florence, Ala."
         }
       ],
-      "up": [],
+      "up": [
+        {
+          "d": "2026-12-31",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Missouri",
+          "time": "6:30 p.m. (ESPN)",
+          "where": "Reliant Stadium, Houston",
+          "note": "Kinder's Texas Bowl"
+        }
+      ],
       "when": "Season is complete. Back in August."
     },
     {
@@ -145,65 +55,7 @@ window.SCORES = {
       "season": "August to November",
       "status": "off",
       "note": "UIL season is over: Clifton won the 3A Division II state title Nov. 20 and Salado was 4A Division I runner-up. No. 20 Baylor (18-10) is a No. 5 seed in the NCAA Tournament and opens against Eastern Kentucky Friday, Dec. 4, at 3:30 p.m. Central in West Lafayette, Ind.",
-      "games": [
-        {
-          "d": "2026-11-27",
-          "lv": "College",
-          "t1": "No. 20 Baylor",
-          "s1": 2,
-          "t2": "Cincinnati",
-          "s2": 3,
-          "note": "25-21, 19-25, 24-26, 25-19, 13-15; Baylor 18-10",
-          "where": "Fifth Third Arena, Cincinnati"
-        },
-        {
-          "d": "2026-11-25",
-          "lv": "College",
-          "t1": "No. 20 Baylor",
-          "s1": 3,
-          "t2": "West Virginia",
-          "s2": 0,
-          "note": "25-22, 25-19, 26-24; Baylor 18-9, 10-7 Big 12",
-          "where": "Hope Coliseum, Morgantown, W.Va."
-        },
-        {
-          "d": "2026-11-22",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 2,
-          "t2": "Arizona State",
-          "s2": 3,
-          "note": "Baylor 17-9, 9-7 Big 12"
-        },
-        {
-          "d": "2026-11-20",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 3,
-          "t2": "Iowa State",
-          "s2": 2
-        },
-        {
-          "d": "2026-11-20",
-          "lv": "HS",
-          "t1": "Clifton",
-          "s1": 3,
-          "t2": "Wall",
-          "s2": 0,
-          "note": "3A-II state final: 25-21, 25-23, 25-19. State champion",
-          "where": "Curtis Culwell Center, Garland"
-        },
-        {
-          "d": "2026-11-20",
-          "lv": "HS",
-          "t1": "Salado",
-          "s1": 0,
-          "t2": "Decatur",
-          "s2": 3,
-          "note": "4A-I state final: 23-25, 21-25, 21-25",
-          "where": "Curtis Culwell Center, Garland"
-        }
-      ],
+      "games": [],
       "up": [],
       "when": "Season is complete. Back in August."
     },
@@ -213,87 +65,389 @@ window.SCORES = {
       "g": "Boys",
       "season": "November to March",
       "status": "season",
-      "note": "High school season is underway. Area scores are added as schools and local media report them.",
+      "note": "District play is underway in high school. Baylor's men (10-3) open Big 12 play Jan. 2 against Kansas State. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
         {
-          "d": "2026-11-27",
+          "d": "2026-12-29",
           "lv": "College",
           "t1": "Baylor",
-          "s1": 69,
-          "t2": "TCU",
-          "s2": 88,
-          "note": "Players Era 16 third-place game; Baylor 5-3",
-          "where": "T-Mobile Arena, Las Vegas"
-        },
-        {
-          "d": "2026-11-26",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 64,
-          "t2": "No. 22 Gonzaga",
-          "s2": 72,
-          "note": "Players Era semifinal; Baylor 5-2",
-          "where": "T-Mobile Arena, Las Vegas"
-        },
-        {
-          "d": "2026-11-24",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 68,
-          "t2": "No. 15 Alabama",
-          "s2": 63,
-          "note": "Players Era, Baylor 5-1",
-          "where": "Las Vegas"
-        },
-        {
-          "d": "2026-11-24",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 87,
-          "t2": "Weber State",
-          "s2": 89,
-          "note": "OT; Tarleton 4-3",
-          "where": "Ogden, Utah"
-        },
-        {
-          "d": "2026-11-24",
-          "lv": "College",
-          "t1": "UMHB",
-          "s1": 62,
-          "t2": "No. 6 UW-Stevens Point",
-          "s2": 79,
-          "where": "Stevens Point, Wis."
-        },
-        {
-          "d": "2026-11-22",
-          "lv": "College",
-          "t1": "UMHB",
-          "s1": 87,
-          "t2": "Aurora",
-          "s2": 80,
-          "where": "Aurora, Ill."
-        },
-        {
-          "d": "2026-11-19",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 51,
-          "t2": "No. 18 USC",
-          "s2": 96,
-          "where": "Los Angeles",
-          "note": "Tarleton 4-2"
-        },
-        {
-          "d": "2026-11-18",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 104,
-          "t2": "Jackson State",
-          "s2": 55,
+          "s1": 112,
+          "t2": "Mississippi Valley State",
+          "s2": 49,
+          "note": "Baylor 10-3; 60th straight non-conference home win",
           "where": "Foster Pavilion, Waco"
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 86,
+          "t2": "North Central (Ill.)",
+          "s2": 68,
+          "note": "UMHB 8-4",
+          "where": "Mayborn Campus Center, Belton"
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 77,
+          "t2": "West Florida",
+          "s2": 70,
+          "note": "Tarleton 10-5",
+          "where": "EECU Center, Stephenville"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 83,
+          "t2": "College of the Ozarks",
+          "s2": 49,
+          "where": "Foster Pavilion, Waco"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 83,
+          "t2": "Stetson",
+          "s2": 76,
+          "where": "DeLand, Fla."
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 67,
+          "t2": "Ohio Northern",
+          "s2": 71,
+          "where": "Daytona Beach, Fla."
+        },
+        {
+          "d": "2026-12-20",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 76,
+          "t2": "Buena Vista",
+          "s2": 60,
+          "where": "Daytona Beach, Fla."
+        },
+        {
+          "d": "2026-12-19",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 79,
+          "t2": "Washington",
+          "s2": 70,
+          "note": "Seattle Holiday Classic",
+          "where": "Climate Pledge Arena, Seattle"
+        },
+        {
+          "d": "2026-12-19",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 68,
+          "t2": "FGCU",
+          "s2": 99,
+          "where": "Fort Myers, Fla."
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "s1": 48,
+          "t2": "Dripping Springs",
+          "s2": 47,
+          "note": "Holiday tournament; Lake Belton 20-2",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "s1": 95,
+          "t2": "Travis",
+          "s2": 33,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Stephenville",
+          "s1": 48,
+          "t2": "Seminole",
+          "s2": 39,
+          "note": "Holiday tournament; Stephenville 18-2",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Stephenville",
+          "s1": 63,
+          "t2": "Wall",
+          "s2": 37,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Midway",
+          "s1": 84,
+          "t2": "Wakeland",
+          "s2": 57,
+          "note": "Holiday tournament; Midway 18-4",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Waco",
+          "s1": 59,
+          "t2": "Wakeland",
+          "s2": 51,
+          "note": "Holiday tournament; Waco 15-7",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 75,
+          "t2": "Coppell",
+          "s2": 63,
+          "note": "Holiday tournament; Chaparral 15-6",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Belton",
+          "s1": 85,
+          "t2": "Austin Bowie",
+          "s2": 62,
+          "note": "William Roberts Memorial Tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Gatesville",
+          "s1": 78,
+          "t2": "Brownwood",
+          "s2": 65,
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Salado",
+          "s1": 65,
+          "t2": "Godley",
+          "s2": 49,
+          "note": "Holiday tournament; Salado 16-3",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Waco",
+          "s1": 65,
+          "t2": "Temple",
+          "s2": 60,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-22",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 73,
+          "t2": "Temple",
+          "s2": 64,
+          "note": "District",
+          "where": "Harker Heights"
+        },
+        {
+          "d": "2026-12-22",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 52,
+          "t2": "Copperas Cove",
+          "s2": 21,
+          "note": "District",
+          "where": ""
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Belton",
+          "s1": 72,
+          "t2": "Killeen",
+          "s2": 40,
+          "note": "District",
+          "where": ""
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Ellison",
+          "s1": 52,
+          "t2": "Shoemaker",
+          "s2": 46,
+          "note": "District; OT",
+          "where": "Shoemaker"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Waco",
+          "s1": 54,
+          "t2": "Legacy Ranch",
+          "s2": 51,
+          "note": "District",
+          "where": "Waco"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 71,
+          "t2": "Clifton",
+          "s2": 28,
+          "note": "District",
+          "where": "Clifton"
+        },
+        {
+          "d": "2026-12-19",
+          "lv": "HS",
+          "t1": "Copperas Cove",
+          "s1": 67,
+          "t2": "Connally",
+          "s2": 42,
+          "note": "Holiday tournament",
+          "where": ""
         }
       ],
-      "up": []
+      "up": [
+        {
+          "d": "2026-12-30",
+          "lv": "College",
+          "t1": "UMHB",
+          "t2": "Augustana (Ill.)",
+          "time": "4 p.m.",
+          "where": "Mayborn Campus Center, Belton"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Kansas State",
+          "time": "11 a.m.",
+          "where": "Foster Pavilion, Waco",
+          "note": "Big 12 opener"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "t2": "North Florida",
+          "time": "4 p.m.",
+          "where": "EECU Center, Stephenville"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Temple",
+          "t2": "Lake Belton",
+          "time": "1:30 p.m.",
+          "where": "Temple"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "t2": "Midway",
+          "time": "1:30 p.m.",
+          "where": "Chaparral"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "t2": "Bryan",
+          "time": "1:30 p.m.",
+          "where": "Bryan"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "t2": "Chaparral",
+          "time": "7 p.m.",
+          "where": "Harker Heights"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Midway",
+          "t2": "Copperas Cove",
+          "time": "7 p.m.",
+          "where": "Midway"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Ellison",
+          "t2": "Killeen",
+          "time": "6:45 p.m.",
+          "where": "Ellison"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "University",
+          "t2": "Waco",
+          "time": "7 p.m.",
+          "where": "University"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Stephenville",
+          "t2": "Salado",
+          "time": "7 p.m.",
+          "where": "Stephenville"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "t2": "Bryan",
+          "time": "7 p.m.",
+          "where": "Lake Belton"
+        },
+        {
+          "d": "2027-01-06",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Texas Tech",
+          "time": "7 p.m.",
+          "where": "United Supermarkets Arena, Lubbock"
+        },
+        {
+          "d": "2027-01-06",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "t2": "Central Arkansas",
+          "time": "7 p.m.",
+          "where": "EECU Center, Stephenville",
+          "note": "UAC opener"
+        }
+      ]
     },
     {
       "k": "basketball-girls",
@@ -301,68 +455,348 @@ window.SCORES = {
       "g": "Girls",
       "season": "November to March",
       "status": "season",
-      "note": "High school season is underway. Area scores are added as schools and local media report them.",
+      "note": "District play is underway in high school. No. 24 Baylor (12-2) hosts Texas Tech Dec. 30. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
         {
-          "d": "2026-11-28",
+          "d": "2026-12-29",
           "lv": "College",
-          "t1": "No. 25 Baylor",
-          "s1": 70,
-          "t2": "Seton Hall",
-          "s2": 60,
-          "note": "Paradise Jam; Baylor finished the event unbeaten",
-          "where": "St. Thomas, U.S. Virgin Islands"
+          "t1": "Tarleton State",
+          "s1": 64,
+          "t2": "North Florida",
+          "s2": 58,
+          "note": "OT; fifth straight win, Tarleton 9-4",
+          "where": "UNF Arena, Jacksonville, Fla."
         },
         {
-          "d": "2026-11-27",
+          "d": "2026-12-29",
           "lv": "College",
-          "t1": "No. 25 Baylor",
-          "s1": 84,
-          "t2": "Penn State",
-          "s2": 56,
-          "note": "Paradise Jam; Baylor 7-1",
-          "where": "St. Thomas, U.S. Virgin Islands"
+          "t1": "UMHB",
+          "s1": 51,
+          "t2": "No. 17 Washington and Lee",
+          "s2": 74,
+          "where": "Marshall, Texas"
         },
         {
-          "d": "2026-11-22",
+          "d": "2026-12-21",
           "lv": "College",
           "t1": "Baylor",
-          "s1": 96,
-          "t2": "Northern Kentucky",
-          "s2": 42,
+          "s1": 82,
+          "t2": "Houston",
+          "s2": 73,
+          "note": "Big 12 opener",
+          "where": "Fertitta Center, Houston"
+        },
+        {
+          "d": "2026-12-18",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 86,
+          "t2": "Tennessee",
+          "s2": 88,
+          "note": "Neutral site",
+          "where": "Bridgestone Arena, Nashville"
+        },
+        {
+          "d": "2026-12-18",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 107,
+          "t2": "Dallas Christian",
+          "s2": 38,
+          "where": "Farmers Branch"
+        },
+        {
+          "d": "2026-12-17",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 67,
+          "t2": "College of Biblical Studies",
+          "s2": 56,
+          "where": "Houston"
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 70,
+          "t2": "Leander",
+          "s2": 20,
+          "note": "Holiday tournament; Chaparral 18-3",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 69,
+          "t2": "First Baptist",
+          "s2": 39,
+          "note": "Holiday tournament; China Spring 19-2",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Midway",
+          "s1": 49,
+          "t2": "Kingwood",
+          "s2": 37,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "s1": 60,
+          "t2": "Kingwood",
+          "s2": 53,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Temple",
+          "s1": 45,
+          "t2": "Belton",
+          "s2": 25,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Shoemaker",
+          "s1": 43,
+          "t2": "Episcopal",
+          "s2": 41,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "University",
+          "s1": 40,
+          "t2": "Robinson",
+          "s2": 19,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 52,
+          "t2": "Jacksboro",
+          "s2": 34,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Copperas Cove",
+          "s1": 45,
+          "t2": "Pflugerville",
+          "s2": 34,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 67,
+          "t2": "Burnet",
+          "s2": 34,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-22",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 62,
+          "t2": "Copperas Cove",
+          "s2": 26,
+          "note": "District",
+          "where": "Chaparral"
+        },
+        {
+          "d": "2026-12-22",
+          "lv": "HS",
+          "t1": "Temple",
+          "s1": 40,
+          "t2": "Harker Heights",
+          "s2": 39,
+          "note": "District",
+          "where": "Temple"
+        },
+        {
+          "d": "2026-12-22",
+          "lv": "HS",
+          "t1": "Midway",
+          "s1": 53,
+          "t2": "Bryan",
+          "s2": 38,
+          "note": "District",
+          "where": "Bryan"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Shoemaker",
+          "s1": 48,
+          "t2": "Ellison",
+          "s2": 16,
+          "note": "District",
+          "where": "Ellison"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Killeen",
+          "s1": 41,
+          "t2": "Belton",
+          "s2": 30,
+          "note": "District",
+          "where": ""
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 47,
+          "t2": "Glen Rose",
+          "s2": 37,
+          "where": "Glen Rose"
+        },
+        {
+          "d": "2026-12-18",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 75,
+          "t2": "Whitney",
+          "s2": 28,
+          "where": ""
+        }
+      ],
+      "up": [
+        {
+          "d": "2026-12-30",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Texas Tech",
+          "time": "6 p.m.",
           "where": "Foster Pavilion, Waco"
         },
         {
-          "d": "2026-11-21",
+          "d": "2026-12-31",
           "lv": "College",
           "t1": "Tarleton State",
-          "s1": 61,
-          "t2": "Nicholls",
-          "s2": 57,
-          "note": "OT",
-          "where": "Thibodaux, La."
+          "t2": "Jacksonville",
+          "time": "1 p.m.",
+          "where": "Swisher Gymnasium, Jacksonville, Fla."
         },
         {
-          "d": "2026-11-20",
+          "d": "2027-01-02",
           "lv": "College",
           "t1": "Baylor",
-          "s1": 69,
-          "t2": "USC",
-          "s2": 78,
-          "where": "Intuit Dome, Inglewood, Calif."
+          "t2": "Colorado",
+          "time": "5 p.m.",
+          "where": "CU Events Center, Boulder, Colo."
         },
         {
-          "d": "2026-11-19",
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "t2": "Temple",
+          "time": "1:30 p.m.",
+          "where": "Lake Belton"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Midway",
+          "t2": "Chaparral",
+          "time": "7 p.m.",
+          "where": "Midway"
+        },
+        {
+          "d": "2027-01-02",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "t2": "Bryan",
+          "time": "1:30 p.m.",
+          "where": "Harker Heights"
+        },
+        {
+          "d": "2027-01-03",
           "lv": "College",
           "t1": "Tarleton State",
-          "s1": 58,
-          "t2": "Louisiana",
-          "s2": 63,
-          "where": "Away",
-          "note": "Tarleton 2-3"
+          "t2": "Stetson",
+          "time": "1 p.m.",
+          "where": "EECU Center, Stephenville"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "t2": "Harker Heights",
+          "time": "7 p.m.",
+          "where": "Chaparral"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Copperas Cove",
+          "t2": "Midway",
+          "time": "7 p.m.",
+          "where": "Copperas Cove"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Killeen",
+          "t2": "Ellison",
+          "time": "7 p.m.",
+          "where": "Killeen"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "Shoemaker",
+          "t2": "Legacy Ranch",
+          "time": "7 p.m.",
+          "where": "Shoemaker"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "HS",
+          "t1": "China Spring",
+          "t2": "Connally",
+          "time": "6:30 p.m.",
+          "where": "China Spring"
+        },
+        {
+          "d": "2027-01-05",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "t2": "FGCU",
+          "time": "7 p.m.",
+          "where": "EECU Center, Stephenville"
+        },
+        {
+          "d": "2027-01-06",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "BYU",
+          "time": "7 p.m.",
+          "where": "Foster Pavilion, Waco"
         }
-      ],
-      "up": []
+      ]
     },
     {
       "k": "cross-country",
