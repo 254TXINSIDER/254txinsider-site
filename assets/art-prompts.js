@@ -155,5 +155,6 @@ window.ART_PROMPTS = {
   "copperas-cove-transfer-station-truck-wash-1-million": "A city garbage truck being rinsed inside a simple metal truck wash bay at a Central Texas solid waste transfer station on a bright morning, water spray and puddles, a worker seen from behind holding a hose, no logos or text.",
   "mcc-cameron-hall-pool-house-waco-1-million": "A small modern pool house beside a blue swimming pool on a Central Texas college property at golden hour, live oak trees and a lawn, patio chairs, no people's faces, no logos or text.",
   "baylor-missouri-texas-bowl-dec-31-2026": "A huge domed football stadium in Houston on New Year's Eve night, the field lit and empty before kickoff, fireworks over the city skyline outside, no logos, team marks or text.",
-  "254-new-years-weekend-guide-2027": "A Central Texas New Year's Day scene: hikers seen from behind on a limestone trail through cedar and live oaks at a state park, morning sun, a family walking together, no faces, no logos or text."
+  "254-new-years-weekend-guide-2027": "A Central Texas New Year's Day scene: hikers seen from behind on a limestone trail through cedar and live oaks at a state park, morning sun, a family walking together, no faces, no logos or text.",
+  "fort-hood-power-plant-data-center-army-lease-feb-2-2027": "Open Central Texas grassland at the edge of a large Army post at sunset, a chain-link fence in the foreground, distant transmission towers and a low industrial power plant silhouette on the horizon, no people, no logos, insignia or text."
 };
