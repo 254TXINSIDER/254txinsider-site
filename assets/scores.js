@@ -4,7 +4,7 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sports": [
     {
       "k": "football",
@@ -67,6 +67,16 @@ window.SCORES = {
       "status": "season",
       "note": "District play is underway in high school. Baylor's men (10-3) open Big 12 play Jan. 2 against Kansas State. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
+        {
+          "d": "2026-12-30",
+          "lv": "College",
+          "t1": "UMHB",
+          "s1": 70,
+          "t2": "Augustana (Ill.)",
+          "s2": 61,
+          "note": "Mary Hardin-Baylor Tournament, Belton",
+          "where": ""
+        },
         {
           "d": "2026-12-29",
           "lv": "College",
@@ -151,6 +161,96 @@ window.SCORES = {
           "t2": "FGCU",
           "s2": 99,
           "where": "Fort Myers, Fla."
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 71,
+          "t2": "St. Paul (Shiner)",
+          "s2": 61,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 79,
+          "t2": "The Woodlands Cooper",
+          "s2": 60,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 95,
+          "t2": "Onalaska",
+          "s2": 55,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "La Vega",
+          "s1": 61,
+          "t2": "Sherman",
+          "s2": 37,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Copperas Cove",
+          "s1": 48,
+          "t2": "Texas Lions Academy",
+          "s2": 85,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Waco",
+          "s1": 73,
+          "t2": "Clear Lake",
+          "s2": 80,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Midway",
+          "s1": 46,
+          "t2": "Lufkin",
+          "s2": 79,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 41,
+          "t2": "Eastern Hills",
+          "s2": 42,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 68,
+          "t2": "Covenant Classical",
+          "s2": 80,
+          "note": "Holiday tournament",
+          "where": ""
         },
         {
           "d": "2026-12-29",
@@ -334,14 +434,6 @@ window.SCORES = {
       ],
       "up": [
         {
-          "d": "2026-12-30",
-          "lv": "College",
-          "t1": "UMHB",
-          "t2": "Augustana (Ill.)",
-          "time": "4 p.m.",
-          "where": "Mayborn Campus Center, Belton"
-        },
-        {
           "d": "2027-01-02",
           "lv": "College",
           "t1": "Baylor",
@@ -455,8 +547,18 @@ window.SCORES = {
       "g": "Girls",
       "season": "November to March",
       "status": "season",
-      "note": "District play is underway in high school. No. 24 Baylor (12-2) hosts Texas Tech Dec. 30. High school scores come from MaxPreps pages updated by the schools.",
+      "note": "District play is underway in high school. Baylor (13-2, 2-0 Big 12) beat Texas Tech 68-46 on Dec. 30 and plays at Colorado Jan. 2. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
+        {
+          "d": "2026-12-30",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 68,
+          "t2": "Texas Tech",
+          "s2": 46,
+          "note": "Big 12, Foster Pavilion; Baylor 13-2, 2-0",
+          "where": ""
+        },
         {
           "d": "2026-12-29",
           "lv": "College",
@@ -513,6 +615,96 @@ window.SCORES = {
           "t2": "College of Biblical Studies",
           "s2": 56,
           "where": "Houston"
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Killeen",
+          "s1": 39,
+          "t2": "Ellison",
+          "s2": 33,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Killeen",
+          "s1": 35,
+          "t2": "Shoemaker",
+          "s2": 34,
+          "note": "KISD Classic",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 48,
+          "t2": "Austin Royals HomeSchool",
+          "s2": 21,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 40,
+          "t2": "Glenn",
+          "s2": 59,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 52,
+          "t2": "Ponder",
+          "s2": 39,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 68,
+          "t2": "Live Oak Classical",
+          "s2": 33,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Salado",
+          "s1": 44,
+          "t2": "Bishop",
+          "s2": 35,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 38,
+          "t2": "San Saba",
+          "s2": 43,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 41,
+          "t2": "St. John XXIII",
+          "s2": 55,
+          "note": "Holiday tournament",
+          "where": ""
         },
         {
           "d": "2026-12-29",
@@ -684,14 +876,6 @@ window.SCORES = {
         }
       ],
       "up": [
-        {
-          "d": "2026-12-30",
-          "lv": "College",
-          "t1": "Baylor",
-          "t2": "Texas Tech",
-          "time": "6 p.m.",
-          "where": "Foster Pavilion, Waco"
-        },
         {
           "d": "2026-12-31",
           "lv": "College",

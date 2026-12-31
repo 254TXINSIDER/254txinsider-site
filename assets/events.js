@@ -1,8 +1,9 @@
 // Things to Do data for Temple, Belton, Salado and Waco. Updated daily.
 // events: s/e = start/end dates (YYYY-MM-DD); cats: kids, date, night, free. Past events hide automatically.
 window.EVENTS = {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   events: [
+    {"t":"Chipping of the Green: Christmas tree recycling","city":"Waco","s":"2027-01-09","e":"2027-01-09","time":"8 a.m.-noon","where":"Cobbs Recycling Center, 4201 Trice Ave., Waco","cats":["free"],"d":"Bring your bare, real Christmas tree and the city turns it into mulch; open to everyone and staff help unload.","url":"https://www.waco-texas.com/News/Holiday-Recycling"},
     {"t":"First Day Hike at Mother Neff State Park","city":"Moody","s":"2027-01-01","e":"2027-01-01","time":"10 a.m.-3 p.m.","where":"Mother Neff State Park, 1921 Park Road 14, Moody","cats":["kids"],"d":"A self-paced New Year's Day walk in Texas' first state park with stops on park history, birding, geocaching and Dutch-oven cooking; $2 a person, free for kids 12 and under.","url":"https://tpwd.texas.gov/calendar/mother-neff/first-day-hike-2026"},
     {"t":"Waco Striders New Year's Fun Run","city":"Waco","s":"2027-01-01","e":"2027-01-01","time":"11 a.m.","where":"Indian Spring Park, 101 N. University Parks Dr., Waco","cats":["free","kids"],"d":"The local running club's free, untimed 5K to start the year.","url":"https://runsignup.com/Race/TX/Waco/WacoStridersNewYearSFunRun"},
     {"t":"New Year 5K, 10K and Half Marathon","city":"Temple","s":"2027-01-02","e":"2027-01-02","time":"8 a.m.","where":"James Wilson Park, 2205 Curtis B. Elliott Dr., Temple","cats":["kids"],"d":"A small New Year's race with three distances on a park course; $30 to $65.","url":"https://runsignup.com/Race/TX/Temple/JamesWilsonPark122023"},
