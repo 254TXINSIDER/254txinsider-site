@@ -4,16 +4,26 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "sports": [
     {
       "k": "football",
       "n": "Football",
       "g": "Boys",
       "season": "August to January (bowls)",
-      "status": "season",
-      "note": "Stephenville won the UIL 4A Division I state title Dec. 19, and Robinson finished 4A Division II state runner-up Dec. 18. Tarleton State's 13-1 season ended in the FCS quarterfinals (38-31 OT loss to South Dakota, Dec. 12), and UMHB's ended in the D-III third round at Wisconsin-Whitewater (24-10, Dec. 5). Baylor (6-6) plays Missouri in the Texas Bowl on New Year's Eve.",
+      "status": "off",
+      "note": "Baylor lost 31-28 to Missouri in the Texas Bowl on Dec. 31 to finish 6-7. Stephenville won the UIL 4A Division I state title Dec. 19, and Robinson finished 4A Division II state runner-up Dec. 18.",
       "games": [
+        {
+          "d": "2026-12-31",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 28,
+          "t2": "Missouri",
+          "s2": 31,
+          "note": "Kinder's Texas Bowl; Baylor finishes 6-7",
+          "where": "Reliant Stadium, Houston"
+        },
         {
           "d": "2026-12-19",
           "lv": "HS",
@@ -35,17 +45,7 @@ window.SCORES = {
           "where": ""
         }
       ],
-      "up": [
-        {
-          "d": "2026-12-31",
-          "lv": "College",
-          "t1": "Baylor",
-          "t2": "Missouri",
-          "time": "6:30 p.m. (ESPN)",
-          "where": "Reliant Stadium, Houston",
-          "note": "Kinder's Texas Bowl"
-        }
-      ],
+      "up": [],
       "when": "Season is complete. Back in August."
     },
     {
@@ -80,22 +80,22 @@ window.SCORES = {
         {
           "d": "2026-12-29",
           "lv": "College",
-          "t1": "Baylor",
-          "s1": 112,
-          "t2": "Mississippi Valley State",
-          "s2": 49,
-          "note": "Baylor 10-3; 60th straight non-conference home win",
-          "where": "Foster Pavilion, Waco"
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "College",
           "t1": "UMHB",
           "s1": 86,
           "t2": "North Central (Ill.)",
           "s2": 68,
           "note": "UMHB 8-4",
           "where": "Mayborn Campus Center, Belton"
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "College",
+          "t1": "Baylor",
+          "s1": 112,
+          "t2": "Mississippi Valley State",
+          "s2": 49,
+          "note": "Baylor 10-3; 60th straight non-conference home win",
+          "where": "Foster Pavilion, Waco"
         },
         {
           "d": "2026-12-28",
@@ -110,11 +110,11 @@ window.SCORES = {
         {
           "d": "2026-12-21",
           "lv": "College",
-          "t1": "Baylor",
-          "s1": 83,
-          "t2": "College of the Ozarks",
-          "s2": 49,
-          "where": "Foster Pavilion, Waco"
+          "t1": "UMHB",
+          "s1": 67,
+          "t2": "Ohio Northern",
+          "s2": 71,
+          "where": "Daytona Beach, Fla."
         },
         {
           "d": "2026-12-21",
@@ -128,11 +128,11 @@ window.SCORES = {
         {
           "d": "2026-12-21",
           "lv": "College",
-          "t1": "UMHB",
-          "s1": 67,
-          "t2": "Ohio Northern",
-          "s2": 71,
-          "where": "Daytona Beach, Fla."
+          "t1": "Baylor",
+          "s1": 83,
+          "t2": "College of the Ozarks",
+          "s2": 49,
+          "where": "Foster Pavilion, Waco"
         },
         {
           "d": "2026-12-20",
@@ -146,6 +146,15 @@ window.SCORES = {
         {
           "d": "2026-12-19",
           "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 68,
+          "t2": "FGCU",
+          "s2": 99,
+          "where": "Fort Myers, Fla."
+        },
+        {
+          "d": "2026-12-19",
+          "lv": "College",
           "t1": "Baylor",
           "s1": 79,
           "t2": "Washington",
@@ -154,41 +163,12 @@ window.SCORES = {
           "where": "Climate Pledge Arena, Seattle"
         },
         {
-          "d": "2026-12-19",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 68,
-          "t2": "FGCU",
-          "s2": 99,
-          "where": "Fort Myers, Fla."
-        },
-        {
           "d": "2026-12-30",
           "lv": "HS",
-          "t1": "Robinson",
-          "s1": 71,
-          "t2": "St. Paul (Shiner)",
-          "s2": 61,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "Robinson",
-          "s1": 79,
-          "t2": "The Woodlands Cooper",
-          "s2": 60,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "Lorena",
-          "s1": 95,
-          "t2": "Onalaska",
-          "s2": 55,
+          "t1": "Copperas Cove",
+          "s1": 48,
+          "t2": "Texas Lions Academy",
+          "s2": 85,
           "note": "Holiday tournament",
           "where": ""
         },
@@ -205,70 +185,109 @@ window.SCORES = {
         {
           "d": "2026-12-30",
           "lv": "HS",
-          "t1": "Copperas Cove",
-          "s1": 48,
-          "t2": "Texas Lions Academy",
-          "s2": 85,
+          "t1": "Lorena",
+          "s1": 95,
+          "t2": "Onalaska",
+          "s2": 55,
           "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 79,
+          "t2": "The Woodlands Cooper",
+          "s2": 60,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 71,
+          "t2": "St. Paul (Shiner)",
+          "s2": 61,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 59,
+          "t2": "Cleburne",
+          "s2": 57,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Temple",
+          "s1": 49,
+          "t2": "Everman",
+          "s2": 71,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Gatesville",
+          "s1": 78,
+          "t2": "Brownwood",
+          "s2": 65,
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Belton",
+          "s1": 85,
+          "t2": "Austin Bowie",
+          "s2": 62,
+          "note": "William Roberts Memorial Tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 75,
+          "t2": "Coppell",
+          "s2": 63,
+          "note": "Holiday tournament; Chaparral 15-6",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
           "t1": "Waco",
-          "s1": 73,
-          "t2": "Clear Lake",
-          "s2": 80,
-          "note": "Holiday tournament",
+          "s1": 59,
+          "t2": "Wakeland",
+          "s2": 51,
+          "note": "Holiday tournament; Waco 15-7",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
           "t1": "Midway",
-          "s1": 46,
-          "t2": "Lufkin",
-          "s2": 79,
-          "note": "Holiday tournament",
+          "s1": 84,
+          "t2": "Wakeland",
+          "s2": 57,
+          "note": "Holiday tournament; Midway 18-4",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
-          "t1": "Lorena",
-          "s1": 41,
-          "t2": "Eastern Hills",
-          "s2": 42,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Robinson",
-          "s1": 68,
-          "t2": "Covenant Classical",
-          "s2": 80,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Lake Belton",
-          "s1": 48,
-          "t2": "Dripping Springs",
-          "s2": 47,
-          "note": "Holiday tournament; Lake Belton 20-2",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Lake Belton",
-          "s1": 95,
-          "t2": "Travis",
-          "s2": 33,
+          "t1": "Stephenville",
+          "s1": 63,
+          "t2": "Wall",
+          "s2": 37,
           "note": "Holiday tournament",
           "where": ""
         },
@@ -285,10 +304,40 @@ window.SCORES = {
         {
           "d": "2026-12-29",
           "lv": "HS",
-          "t1": "Stephenville",
-          "s1": 63,
-          "t2": "Wall",
-          "s2": 37,
+          "t1": "Lake Belton",
+          "s1": 95,
+          "t2": "Travis",
+          "s2": 33,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "s1": 48,
+          "t2": "Dripping Springs",
+          "s2": 47,
+          "note": "Holiday tournament; Lake Belton 20-2",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Robinson",
+          "s1": 68,
+          "t2": "Covenant Classical",
+          "s2": 80,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 41,
+          "t2": "Eastern Hills",
+          "s2": 42,
           "note": "Holiday tournament",
           "where": ""
         },
@@ -296,59 +345,20 @@ window.SCORES = {
           "d": "2026-12-29",
           "lv": "HS",
           "t1": "Midway",
-          "s1": 84,
-          "t2": "Wakeland",
-          "s2": 57,
-          "note": "Holiday tournament; Midway 18-4",
+          "s1": 46,
+          "t2": "Lufkin",
+          "s2": 79,
+          "note": "Holiday tournament",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
           "t1": "Waco",
-          "s1": 59,
-          "t2": "Wakeland",
-          "s2": 51,
-          "note": "Holiday tournament; Waco 15-7",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Chaparral",
-          "s1": 75,
-          "t2": "Coppell",
-          "s2": 63,
-          "note": "Holiday tournament; Chaparral 15-6",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Belton",
-          "s1": 85,
-          "t2": "Austin Bowie",
-          "s2": 62,
-          "note": "William Roberts Memorial Tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Gatesville",
-          "s1": 78,
-          "t2": "Brownwood",
-          "s2": 65,
-          "where": ""
-        },
-        {
-          "d": "2026-12-28",
-          "lv": "HS",
-          "t1": "Salado",
-          "s1": 65,
-          "t2": "Godley",
-          "s2": 49,
-          "note": "Holiday tournament; Salado 16-3",
+          "s1": 73,
+          "t2": "Clear Lake",
+          "s2": 80,
+          "note": "Holiday tournament",
           "where": ""
         },
         {
@@ -362,14 +372,14 @@ window.SCORES = {
           "where": ""
         },
         {
-          "d": "2026-12-22",
+          "d": "2026-12-28",
           "lv": "HS",
-          "t1": "Harker Heights",
-          "s1": 73,
-          "t2": "Temple",
-          "s2": 64,
-          "note": "District",
-          "where": "Harker Heights"
+          "t1": "Salado",
+          "s1": 65,
+          "t2": "Godley",
+          "s2": 49,
+          "note": "Holiday tournament; Salado 16-3",
+          "where": ""
         },
         {
           "d": "2026-12-22",
@@ -382,24 +392,24 @@ window.SCORES = {
           "where": ""
         },
         {
-          "d": "2026-12-21",
+          "d": "2026-12-22",
           "lv": "HS",
-          "t1": "Belton",
-          "s1": 72,
-          "t2": "Killeen",
-          "s2": 40,
+          "t1": "Harker Heights",
+          "s1": 73,
+          "t2": "Temple",
+          "s2": 64,
           "note": "District",
-          "where": ""
+          "where": "Harker Heights"
         },
         {
           "d": "2026-12-21",
           "lv": "HS",
-          "t1": "Ellison",
-          "s1": 52,
-          "t2": "Shoemaker",
-          "s2": 46,
-          "note": "District; OT",
-          "where": "Shoemaker"
+          "t1": "Lorena",
+          "s1": 71,
+          "t2": "Clifton",
+          "s2": 28,
+          "note": "District",
+          "where": "Clifton"
         },
         {
           "d": "2026-12-21",
@@ -414,12 +424,22 @@ window.SCORES = {
         {
           "d": "2026-12-21",
           "lv": "HS",
-          "t1": "Lorena",
-          "s1": 71,
-          "t2": "Clifton",
-          "s2": 28,
+          "t1": "Ellison",
+          "s1": 52,
+          "t2": "Shoemaker",
+          "s2": 46,
+          "note": "District; OT",
+          "where": "Shoemaker"
+        },
+        {
+          "d": "2026-12-21",
+          "lv": "HS",
+          "t1": "Belton",
+          "s1": 72,
+          "t2": "Killeen",
+          "s2": 40,
           "note": "District",
-          "where": "Clifton"
+          "where": ""
         },
         {
           "d": "2026-12-19",
@@ -550,6 +570,16 @@ window.SCORES = {
       "note": "District play is underway in high school. Baylor (13-2, 2-0 Big 12) beat Texas Tech 68-46 on Dec. 30 and plays at Colorado Jan. 2. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
         {
+          "d": "2026-12-31",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 63,
+          "t2": "Jacksonville",
+          "s2": 74,
+          "note": "",
+          "where": ""
+        },
+        {
           "d": "2026-12-30",
           "lv": "College",
           "t1": "Baylor",
@@ -562,21 +592,21 @@ window.SCORES = {
         {
           "d": "2026-12-29",
           "lv": "College",
+          "t1": "UMHB",
+          "s1": 51,
+          "t2": "No. 17 Washington and Lee",
+          "s2": 74,
+          "where": "Marshall, Texas"
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "College",
           "t1": "Tarleton State",
           "s1": 64,
           "t2": "North Florida",
           "s2": 58,
           "note": "OT; fifth straight win, Tarleton 9-4",
           "where": "UNF Arena, Jacksonville, Fla."
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "College",
-          "t1": "UMHB",
-          "s1": 51,
-          "t2": "No. 17 Washington and Lee",
-          "s2": 74,
-          "where": "Marshall, Texas"
         },
         {
           "d": "2026-12-21",
@@ -591,6 +621,15 @@ window.SCORES = {
         {
           "d": "2026-12-18",
           "lv": "College",
+          "t1": "Tarleton State",
+          "s1": 107,
+          "t2": "Dallas Christian",
+          "s2": 38,
+          "where": "Farmers Branch"
+        },
+        {
+          "d": "2026-12-18",
+          "lv": "College",
           "t1": "Baylor",
           "s1": 86,
           "t2": "Tennessee",
@@ -599,80 +638,12 @@ window.SCORES = {
           "where": "Bridgestone Arena, Nashville"
         },
         {
-          "d": "2026-12-18",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 107,
-          "t2": "Dallas Christian",
-          "s2": 38,
-          "where": "Farmers Branch"
-        },
-        {
-          "d": "2026-12-17",
-          "lv": "College",
-          "t1": "UMHB",
-          "s1": 67,
-          "t2": "College of Biblical Studies",
-          "s2": 56,
-          "where": "Houston"
-        },
-        {
           "d": "2026-12-30",
           "lv": "HS",
-          "t1": "Killeen",
-          "s1": 39,
-          "t2": "Ellison",
-          "s2": 33,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "Killeen",
-          "s1": 35,
-          "t2": "Shoemaker",
-          "s2": 34,
-          "note": "KISD Classic",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "Harker Heights",
-          "s1": 48,
-          "t2": "Austin Royals HomeSchool",
-          "s2": 21,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "Harker Heights",
-          "s1": 40,
-          "t2": "Glenn",
-          "s2": 59,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "China Spring",
-          "s1": 52,
-          "t2": "Ponder",
-          "s2": 39,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-30",
-          "lv": "HS",
-          "t1": "China Spring",
-          "s1": 68,
-          "t2": "Live Oak Classical",
-          "s2": 33,
+          "t1": "Robinson",
+          "s1": 38,
+          "t2": "San Saba",
+          "s2": 43,
           "note": "Holiday tournament",
           "where": ""
         },
@@ -689,80 +660,90 @@ window.SCORES = {
         {
           "d": "2026-12-30",
           "lv": "HS",
-          "t1": "Robinson",
-          "s1": 38,
-          "t2": "San Saba",
-          "s2": 43,
+          "t1": "China Spring",
+          "s1": 68,
+          "t2": "Live Oak Classical",
+          "s2": 33,
           "note": "Holiday tournament",
           "where": ""
         },
         {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Harker Heights",
-          "s1": 41,
-          "t2": "St. John XXIII",
-          "s2": 55,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Chaparral",
-          "s1": 70,
-          "t2": "Leander",
-          "s2": 20,
-          "note": "Holiday tournament; Chaparral 18-3",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
+          "d": "2026-12-30",
           "lv": "HS",
           "t1": "China Spring",
-          "s1": 69,
-          "t2": "First Baptist",
+          "s1": 52,
+          "t2": "Ponder",
           "s2": 39,
-          "note": "Holiday tournament; China Spring 19-2",
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 40,
+          "t2": "Glenn",
+          "s2": 59,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 48,
+          "t2": "Austin Royals HomeSchool",
+          "s2": 21,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Killeen",
+          "s1": 35,
+          "t2": "Shoemaker",
+          "s2": 34,
+          "note": "KISD Classic",
+          "where": ""
+        },
+        {
+          "d": "2026-12-30",
+          "lv": "HS",
+          "t1": "Killeen",
+          "s1": 39,
+          "t2": "Ellison",
+          "s2": 33,
+          "note": "Holiday tournament",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
-          "t1": "Midway",
-          "s1": 49,
-          "t2": "Kingwood",
-          "s2": 37,
-          "note": "M.T. Rice tournament",
+          "t1": "Salado",
+          "s1": 28,
+          "t2": "Hudson",
+          "s2": 49,
+          "note": "",
           "where": ""
         },
         {
           "d": "2026-12-29",
           "lv": "HS",
-          "t1": "Lake Belton",
-          "s1": 60,
-          "t2": "Kingwood",
-          "s2": 53,
-          "note": "M.T. Rice tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Temple",
-          "s1": 45,
-          "t2": "Belton",
-          "s2": 25,
-          "note": "M.T. Rice tournament",
-          "where": ""
-        },
-        {
-          "d": "2026-12-29",
-          "lv": "HS",
-          "t1": "Shoemaker",
-          "s1": 43,
-          "t2": "Episcopal",
+          "t1": "Salado",
+          "s1": 70,
+          "t2": "West",
           "s2": 41,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lorena",
+          "s1": 52,
+          "t2": "Jacksboro",
+          "s2": 34,
           "note": "Holiday tournament",
           "where": ""
         },
@@ -779,9 +760,99 @@ window.SCORES = {
         {
           "d": "2026-12-29",
           "lv": "HS",
-          "t1": "Lorena",
-          "s1": 52,
-          "t2": "Jacksboro",
+          "t1": "Shoemaker",
+          "s1": 43,
+          "t2": "Episcopal",
+          "s2": 41,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Temple",
+          "s1": 45,
+          "t2": "Belton",
+          "s2": 25,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Lake Belton",
+          "s1": 60,
+          "t2": "Kingwood",
+          "s2": 53,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Midway",
+          "s1": 49,
+          "t2": "Kingwood",
+          "s2": 37,
+          "note": "M.T. Rice tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 69,
+          "t2": "First Baptist",
+          "s2": 39,
+          "note": "Holiday tournament; China Spring 19-2",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Chaparral",
+          "s1": 70,
+          "t2": "Leander",
+          "s2": 20,
+          "note": "Holiday tournament; Chaparral 18-3",
+          "where": ""
+        },
+        {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 41,
+          "t2": "St. John XXIII",
+          "s2": 55,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Salado",
+          "s1": 44,
+          "t2": "Buna",
+          "s2": 48,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Belton",
+          "s1": 46,
+          "t2": "Lovejoy",
+          "s2": 44,
+          "note": "",
+          "where": ""
+        },
+        {
+          "d": "2026-12-28",
+          "lv": "HS",
+          "t1": "Harker Heights",
+          "s1": 67,
+          "t2": "Burnet",
           "s2": 34,
           "note": "Holiday tournament",
           "where": ""
@@ -797,24 +868,14 @@ window.SCORES = {
           "where": ""
         },
         {
-          "d": "2026-12-28",
-          "lv": "HS",
-          "t1": "Harker Heights",
-          "s1": 67,
-          "t2": "Burnet",
-          "s2": 34,
-          "note": "Holiday tournament",
-          "where": ""
-        },
-        {
           "d": "2026-12-22",
           "lv": "HS",
-          "t1": "Chaparral",
-          "s1": 62,
-          "t2": "Copperas Cove",
-          "s2": 26,
+          "t1": "Midway",
+          "s1": 53,
+          "t2": "Bryan",
+          "s2": 38,
           "note": "District",
-          "where": "Chaparral"
+          "where": "Bryan"
         },
         {
           "d": "2026-12-22",
@@ -829,22 +890,21 @@ window.SCORES = {
         {
           "d": "2026-12-22",
           "lv": "HS",
-          "t1": "Midway",
-          "s1": 53,
-          "t2": "Bryan",
-          "s2": 38,
+          "t1": "Chaparral",
+          "s1": 62,
+          "t2": "Copperas Cove",
+          "s2": 26,
           "note": "District",
-          "where": "Bryan"
+          "where": "Chaparral"
         },
         {
           "d": "2026-12-21",
           "lv": "HS",
-          "t1": "Shoemaker",
-          "s1": 48,
-          "t2": "Ellison",
-          "s2": 16,
-          "note": "District",
-          "where": "Ellison"
+          "t1": "China Spring",
+          "s1": 47,
+          "t2": "Glen Rose",
+          "s2": 37,
+          "where": "Glen Rose"
         },
         {
           "d": "2026-12-21",
@@ -859,11 +919,12 @@ window.SCORES = {
         {
           "d": "2026-12-21",
           "lv": "HS",
-          "t1": "China Spring",
-          "s1": 47,
-          "t2": "Glen Rose",
-          "s2": 37,
-          "where": "Glen Rose"
+          "t1": "Shoemaker",
+          "s1": 48,
+          "t2": "Ellison",
+          "s2": 16,
+          "note": "District",
+          "where": "Ellison"
         },
         {
           "d": "2026-12-18",
@@ -876,14 +937,6 @@ window.SCORES = {
         }
       ],
       "up": [
-        {
-          "d": "2026-12-31",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "t2": "Jacksonville",
-          "time": "1 p.m.",
-          "where": "Swisher Gymnasium, Jacksonville, Fla."
-        },
         {
           "d": "2027-01-02",
           "lv": "College",
