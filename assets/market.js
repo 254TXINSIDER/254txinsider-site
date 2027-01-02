@@ -2,7 +2,7 @@
 // Rates: Mortgage News Daily (daily index, weekdays) and Freddie Mac PMMS (weekly, Thursdays).
 // Local: Realtor.com metro data via FRED (monthly). Austin: Unlock MLS / Austin Board of REALTORS (monthly). National: NAR (monthly).
 window.MARKET = {
-  updated: "2027-01-01",
+  updated: "2027-01-02",
   rates: {
     daily: { label: "Daily 30-yr fixed", v: 7.51, chg: 0.07, asOf: "Dec 31, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },
     daily15: { label: "Daily 15-yr fixed", v: 7.01, chg: 0.06, asOf: "Dec 31, 2026", src: ["Mortgage News Daily", "https://www.mortgagenewsdaily.com/mortgage-rates/mnd"] },

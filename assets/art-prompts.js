@@ -167,5 +167,7 @@ window.ART_PROMPTS = {
   "simmonsville-missionary-baptist-church-killeen-2-5-million": "A modest brick church building site on a quiet Central Texas residential street on a clear morning, a cleared lot with survey stakes and a live oak nearby, no people, no logos, signs or text.",
   "baylor-missouri-texas-bowl-final-31-28": "An empty domed football stadium in the evening after a game, the field lit and the seats empty, no logos, team marks or text.",
   "tstc-waco-electrical-construction-degree-spring-2027": "A technical college training lab with wall panels of electrical conduit, breaker boxes and wiring, a student seen from behind working with insulated gloves, no logos or text.",
-  "things-to-do-254-january-2027": "A downtown Central Texas street on a crisp January evening with string lights, a small outdoor ice rink and a historic brick theater, a few people seen from behind walking, no logos, signs or text."
+  "things-to-do-254-january-2027": "A downtown Central Texas street on a crisp January evening with string lights, a small outdoor ice rink and a historic brick theater, a few people seen from behind walking, no logos, signs or text.",
+  "midtex-farm-ranch-show-waco-jan-5-6-2027": "A large indoor livestock and farm show hall in Central Texas in winter, rows of green and red tractors, hay bales and vendor booths, a few people in jackets seen from behind, no logos, signs or text.",
+  "lake-belton-boys-basketball-20-2-temple-district-jan-2": "An empty high school gym in Central Texas on a winter afternoon, polished wood court, folded bleachers and a basketball resting on the center line, no logos, team marks or text."
 };

@@ -4,7 +4,7 @@
 //   games: [{ d, lv ("HS" | "College"), t1, s1, t2, s2, note, where }]          (finals; t1 = the 254 team)
 //   up:    [{ d, lv, t1, t2, time, where, note }] }                            (upcoming)
 window.SCORES = {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "sports": [
     {
       "k": "football",
@@ -65,7 +65,7 @@ window.SCORES = {
       "g": "Boys",
       "season": "November to March",
       "status": "season",
-      "note": "District play is underway in high school. Baylor's men (10-3) open Big 12 play Jan. 2 against Kansas State. High school scores come from MaxPreps pages updated by the schools.",
+      "note": "District play is underway in high school; Lake Belton (20-2) plays at Temple Jan. 2. Baylor's men (10-3) open Big 12 play Jan. 2 against Kansas State. High school scores come from MaxPreps pages updated by the schools.",
       "games": [
         {
           "d": "2026-12-30",
@@ -362,6 +362,16 @@ window.SCORES = {
           "where": ""
         },
         {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "Temple",
+          "s1": 82,
+          "t2": "San Angelo Lake View",
+          "s2": 77,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
           "d": "2026-12-28",
           "lv": "HS",
           "t1": "Waco",
@@ -558,6 +568,24 @@ window.SCORES = {
           "time": "7 p.m.",
           "where": "EECU Center, Stephenville",
           "note": "UAC opener"
+        },
+        {
+          "d": "2027-01-08",
+          "lv": "HS",
+          "t1": "Temple",
+          "t2": "Bryan",
+          "time": "7 p.m.",
+          "where": "Bryan",
+          "note": "District"
+        },
+        {
+          "d": "2027-01-09",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "t2": "Little Rock",
+          "time": "",
+          "where": "EECU Center, Stephenville",
+          "note": "UAC; doubleheader with the women"
         }
       ]
     },
@@ -617,25 +645,6 @@ window.SCORES = {
           "s2": 73,
           "note": "Big 12 opener",
           "where": "Fertitta Center, Houston"
-        },
-        {
-          "d": "2026-12-18",
-          "lv": "College",
-          "t1": "Tarleton State",
-          "s1": 107,
-          "t2": "Dallas Christian",
-          "s2": 38,
-          "where": "Farmers Branch"
-        },
-        {
-          "d": "2026-12-18",
-          "lv": "College",
-          "t1": "Baylor",
-          "s1": 86,
-          "t2": "Tennessee",
-          "s2": 88,
-          "note": "Neutral site",
-          "where": "Bridgestone Arena, Nashville"
         },
         {
           "d": "2026-12-30",
@@ -828,6 +837,16 @@ window.SCORES = {
           "where": ""
         },
         {
+          "d": "2026-12-29",
+          "lv": "HS",
+          "t1": "China Spring",
+          "s1": 54,
+          "t2": "Iowa Park",
+          "s2": 29,
+          "note": "Holiday tournament",
+          "where": ""
+        },
+        {
           "d": "2026-12-28",
           "lv": "HS",
           "t1": "Salado",
@@ -925,15 +944,6 @@ window.SCORES = {
           "s2": 16,
           "note": "District",
           "where": "Ellison"
-        },
-        {
-          "d": "2026-12-18",
-          "lv": "HS",
-          "t1": "Lorena",
-          "s1": 75,
-          "t2": "Whitney",
-          "s2": 28,
-          "where": ""
         }
       ],
       "up": [
@@ -1032,6 +1042,33 @@ window.SCORES = {
           "t2": "BYU",
           "time": "7 p.m.",
           "where": "Foster Pavilion, Waco"
+        },
+        {
+          "d": "2027-01-08",
+          "lv": "HS",
+          "t1": "China Spring",
+          "t2": "Gatesville",
+          "time": "6:15 p.m.",
+          "where": "Gatesville",
+          "note": ""
+        },
+        {
+          "d": "2027-01-09",
+          "lv": "College",
+          "t1": "Baylor",
+          "t2": "Kansas",
+          "time": "7:30 p.m.",
+          "where": "Allen Fieldhouse, Lawrence, Kan.",
+          "note": "Big 12"
+        },
+        {
+          "d": "2027-01-09",
+          "lv": "College",
+          "t1": "Tarleton State",
+          "t2": "Eastern Kentucky",
+          "time": "",
+          "where": "EECU Center, Stephenville",
+          "note": "UAC opener"
         }
       ]
     },
